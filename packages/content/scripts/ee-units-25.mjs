@@ -50,6 +50,14 @@ export const units = [
         errEn: "The mistake is to divide all 5 V by 430 ohm and get 0.0116 A, as if the diode were a conductor with no drop.",
         limUk: "0,7 В є навчальною сталою для кремнію поблизу 10 мА. Інший струм, інша температура і діод Шотткі змінюють спад. Формула це не виводить, а приймає.",
         limEn: "0.7 V is a classroom constant for silicon near 10 mA. Another current, another temperature, and a Schottky diode change the drop. The formula does not derive it; it assumes it.",
+        lab: {
+          kind: "drop",
+          vin: 5,
+          vdrop: 0.7,
+          r: 430,
+          uk: "Зберіть модель сталого спаду: 5 В, спад 0,7 В і 430 Ом. Сервер перевіряє струм 0,01 А. Спад заданий ідеальним джерелом 0,7 В, не кривою діода SPICE. Межа моделі: сталий спад і сталий опір.",
+          en: "Build the constant-drop model: 5 V, a 0.7 V drop, and 430 ohm. The server checks the current of 0.01 A. The drop is an ideal 0.7 V source, not a SPICE diode curve. Model limit: a constant drop and a constant resistance.",
+        },
         nums: [
           num(0.7, "V", "Який прямий спад прийнято в моделі цього модуля, у вольтах?", "What forward drop does this module's model assume, in volts?"),
           num(4.3, "V", "Скільки вольт лишається на резисторі при джерелі 5 В і спаді діода 0,7 В?", "How many volts remain on the resistor for a 5 V source and a diode drop of 0.7 V?"),
@@ -516,6 +524,14 @@ export const units = [
         errEn: "The mistake is still to write 5.1 V on the 100 ohm load. For that current the 220 ohm ballast is too small a supply path and too large a resistance.",
         limUk: "Ідеальний обрив не описує м'яке коліно. Реальна напруга проходить ділянку між дільником і Vz, а не стрибає миттєво з однієї формули в іншу.",
         limEn: "An ideal open circuit does not describe a soft knee. A real voltage travels through the region between the divider and Vz; it does not jump instantly from one formula to the other.",
+        lab: {
+          kind: "divider",
+          vin: 12,
+          r1: 220,
+          r2: 100,
+          uk: "Зберіть коло, яке відпустило стабілітрон: 12 В, баласт 220 Ом, навантаження 100 Ом. Вузол out має дати 3,75 В, нижче за 5,1 В. Стабілітрон у цій схемі розімкнений. Межа моделі: два омічні опори й ідеальне джерело.",
+          en: "Build the circuit that has released the Zener: 12 V, a 220 ohm ballast, and a 100 ohm load. Node out must read 3.75 V, below 5.1 V. The Zener is open in this schematic. Model limit: two ohmic resistors and an ideal source.",
+        },
         nums: [
           num(vCollapsed, "V", "Напруга дільника 220 Ом і 100 Ом від 12 В, коли стабілітрон відпустив, у вольтах?", "Voltage of the 220 ohm and 100 ohm divider from 12 V after the Zener has dropped out, in volts?"),
           num(5.1, "V", "Поріг, нижче якого цей результат підтверджує відпускання, у вольтах?", "Threshold below which that result confirms dropout, in volts?"),

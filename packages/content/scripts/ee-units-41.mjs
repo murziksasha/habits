@@ -172,6 +172,13 @@ export const units = [
         errEn: "The mistake is to reverse a coil current in the same nanosecond as the voltage command, or to compute resistor power from the first harmonic alone and call that the whole power.",
         limUk: "Прямокутний струм є властивістю резистора без індуктивності виводів. Навіть короткий дріт має індуктивність, тож ідеальний стрибок струму є межею моделі, а не осцилограмою.",
         limEn: "A square current is a property of a resistor with no lead inductance. Even a short wire has inductance, so an ideal current step is a limit of the model, not an oscillogram.",
+        lab: {
+          kind: "source",
+          vin: 48,
+          r: 12,
+          uk: "Зберіть резистор уроку під діючим значенням прямокутника: 48 В і 12 Ом. Сервер перевіряє струм 4 А. Котушка і діод моста в цю схему не входять. Межа моделі: опір без індуктивності виводів, струм повторює напругу.",
+          en: "Build the lesson resistor at the square-wave RMS: 48 V and 12 ohm. The server checks the current of 4 A. The coil and the bridge diode are not in this schematic. Model limit: resistance with no lead inductance, so the current follows the voltage.",
+        },
         nums: [
           num(iSquare, "A", "Діючий струм прямокутника ±48 В на 12 Ом, в амперах?", "RMS current of a ±48 V square in 12 Ω, in amperes?"),
           num(pSquare, "W", "Потужність цього резистора, у ватах?", "Power in that resistor, in watts?"),

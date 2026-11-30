@@ -192,4 +192,73 @@ describe("explain in your own words", () => {
     expect(stuffed.correct).toBe(false);
     expect(stuffed.tooShort).toBe(true);
   });
+
+  it("accepts a numeric restatement that never uses the planted stem", () => {
+    const sampleUk =
+      "9+1 = 10, тож частка входу 1/10. 18 пФ / 9 = 2 пФ. Обидва добутки дають 18·10⁻⁶ Ом·Ф. Помилка — поставити в наконечник 10 МОм і чекати ослаблення рівно 10, або підібрати ємність 18 пФ, таку саму, як на вході. Саме слово щуп фіксує модель цього уроку і відділяє її від характерної помилки, яку тут розібрано.";
+    const sampleEn =
+      "9+1 = 10, so the input keeps 1/10. 18 pF / 9 = 2 pF. Both products give 18·10⁻⁶ Ω·F. The mistake is to put 10 MΩ in the tip and expect an attenuation of exactly 10, or to choose 18 pF, the same capacitance as the input. The word probe names the model of this lesson and separates it from the mistake worked here.";
+    const rubric = {
+      keyIdeas: [{ labelUk: "щуп", labelEn: "probe", anyOf: ["щуп", "probe"] }],
+      minWords: 20,
+      passRatio: 1,
+      sampleAnswers: [sampleUk, sampleEn],
+    };
+    const paraphrase =
+      "Резистор 9 МОм стоїть послідовно з входом 1 МОм, тож 9+1 дає 10 і на вході лишається частка 1/10. Ємність 18 пФ ділиться на 9 і дає 2 пФ. Обидва добутки однакові. Межа в тому, що не можна ставити 10 МОм у верхнє плече або брати ємність 18 пФ, таку саму, як на вході приладу.";
+    expect(paraphrase.includes("щуп")).toBe(false);
+    expect(gradeExplanation(paraphrase, { keyIdeas: rubric.keyIdeas, minWords: 20, passRatio: 1 }).correct).toBe(false);
+    const graded = gradeExplanation(paraphrase, rubric);
+    expect(graded.correct).toBe(true);
+    expect(graded.paraphrase).toBe(true);
+    expect(graded.missing).toEqual([]);
+    const viaGrade = gradeExercise(
+      { id: "ee-probe", type: "explain", sampleAnswerUk: sampleUk, sampleAnswerEn: sampleEn, ...rubric },
+      { text: paraphrase },
+    );
+    expect(viaGrade.correct).toBe(true);
+    expect(viaGrade.meta?.paraphrase).toBe(true);
+    expect(JSON.stringify(viaGrade.meta)).not.toContain("фіксує модель");
+    expect(gradeExplanation(sampleUk, rubric).paraphrase).toBe(false);
+    const cardinals =
+      "Nine megohms sit in series with one megohm, so nine plus one makes ten and the input keeps one tenth. Eighteen picofarads divided by nine leave two picofarads. Both products agree. The limit is that ten megohms in the upper arm, or the same capacitance as the input, is outside this worked case.";
+    expect(gradeExplanation(cardinals, rubric).correct).toBe(true);
+    const bare = "9 1 10 18 2 9 1 10 18 2 9 10 18 2 1 9 10 2 9 1";
+    expect(gradeExplanation(bare, rubric).correct).toBe(false);
+    const cooking =
+      "I boiled potatoes and carrots then added salt pepper and herbs before serving dinner to the family after a long walk outside tonight in the kitchen.";
+    expect(gradeExplanation(cooking, rubric).correct).toBe(false);
+  });
+
+  it("treats a comma decimal and a dot decimal as the same worked number", () => {
+    const rubric = {
+      keyIdeas: [{ labelUk: "щуп", labelEn: "probe", anyOf: ["щуп", "probe"] }],
+      minWords: 12,
+      passRatio: 1,
+      sampleAnswers: ["The first drop is 10,1 volts and the second drop is 2,5 volts in this divider example."],
+    };
+    const learner =
+      "A divider example gives 10.1 volts on the first drop and 2.5 volts on the second drop of the worked case.";
+    const graded = gradeExplanation(learner, rubric);
+    expect(graded.correct).toBe(true);
+    expect(graded.paraphrase).toBe(true);
+  });
+
+  it("accepts shared technical words and still rejects a pure synonym", () => {
+    const sample = "A closure keeps the outer bindings after return so the function can read them later from the enclosing scope.";
+    const rubric = {
+      keyIdeas: [{ labelUk: "замикання", labelEn: "closure", anyOf: ["замик", "closure"] }],
+      minWords: 12,
+      passRatio: 1,
+      sampleAnswers: [sample],
+    };
+    const reused =
+      "The function keeps outer bindings after return and can read them later from the enclosing scope in this example.";
+    expect(reused.includes("closure")).toBe(false);
+    expect(gradeExplanation(reused, rubric).correct).toBe(true);
+    const synonym =
+      "An inner procedure retains caller links once the caller has finished running its body completely today.";
+    expect(gradeExplanation(synonym, rubric).correct).toBe(false);
+    expect(gradeExplanation(`${"electron ".repeat(20)}`, { ...rubric, minWords: 20, sampleAnswers: [sample] }).correct).toBe(false);
+  });
 });

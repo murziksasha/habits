@@ -178,20 +178,21 @@ export function CircuitEditor({
       "resistor",
       "capacitor",
       "inductor",
-      "vdc",
-      "vac",
-      "vpulse",
+      "dc_voltage",
+      "ac_voltage",
+      "pulse_voltage",
+      "sine_voltage",
       "diode",
-      "zener",
-      "led",
       "bjt_npn",
-      "nmos",
       "opamp",
       "ground",
       "switch",
     ],
     []
   );
+
+  const partName = (type: string) =>
+    t.circuitLab.parts[type as keyof typeof t.circuitLab.parts] ?? COMPONENT_REGISTRY[type]?.label ?? type;
 
   // Check if Ground is present
   const hasGround = useMemo(() => {
@@ -769,7 +770,7 @@ export function CircuitEditor({
                     <span className="w-5 h-5 rounded bg-slate-800 text-cyan-400 flex items-center justify-center font-mono font-bold text-[10px]">
                       {def.defaultPrefix || "+"}
                     </span>
-                    <span className="truncate">{def.label}</span>
+                    <span className="truncate">{partName(key)}</span>
                   </button>
                 );
               })}
@@ -955,7 +956,7 @@ export function CircuitEditor({
             {selectedComp && !readOnly && (
               <div className="flex flex-wrap items-center gap-3 p-3 bg-slate-900 border border-slate-800 rounded-xl">
                 <span className="text-xs font-bold text-slate-300">
-                  {selectedComp.id} ({COMPONENT_REGISTRY[selectedComp.type]?.label})
+                  {selectedComp.id} ({partName(selectedComp.type)})
                 </span>
 
                 <div className="flex items-center gap-1.5 text-xs">

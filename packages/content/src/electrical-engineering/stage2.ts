@@ -1,6 +1,6 @@
 import type { UnitContent } from "../types.js";
 import { createUnit } from "./helpers.js";
-import { concept, dividerLab, exam, explain, mcq, num, taught } from "./lesson-kit.js";
+import { concept, dividerLab, exam, explain, mcq, num, parallelPairLab, seriesTripleLab, taught } from "./lesson-kit.js";
 import { stage2RestUnits } from "./stage2-rest.js";
 
 export const stage2Units: UnitContent[] = [
@@ -23,6 +23,7 @@ export const stage2Units: UnitContent[] = [
         num("ee-07-l1-n2-v2", "У тому самому колі яка напруга на резисторі 300 Ом, у вольтах?", "In that same circuit, what is the voltage on the 300 Ω resistor, in volts?", 9, "V"),
         mcq("ee-07-l1-q-v2", "Перетин двох ліній без точки означає…", "Two lines crossing without a dot mean…", ["лінії не з’єднані", "лінії завжди з’єднані", "там джерело", "там коротке замикання"], ["the lines are not joined", "the lines are always joined", "a source is there", "a short circuit is there"], 0),
         explain("ee-07-l1-x-v2", "Поясніть, чому лінія на схемі — це не виміряна довжина дроту.", "Explain why a schematic line is not a measured length of wire.", "вузол", "node", "Лінія задає спільний вузол: виводи мають одну напругу в ідеальній моделі. Довжина і опір дроту на такому кресленні не намальовані, поки їх не додадуть окремим елементом.", "A line names a shared node: the pins have one voltage in the ideal model. The length and resistance of the wire are not drawn until they are added as their own element."),
+        dividerLab("ee-07-l1-lab-v2", "Зберіть коло уроку: 12 В, зверху 100 Ом, знизу 300 Ом. Вузол out має дати 9 В. Межа моделі: ідеальна лінія без опору.", "Build the lesson circuit: 12 V, 100 Ω on top and 300 Ω below. Node out must read 9 V. Model limit: an ideal line with no resistance.", 12, 100, 300),
       ]),
       taught("ee-07-l2", "Вузол, вітка, контур і земля", "Node, branch, loop, and ground", 2, [
         concept(
@@ -127,6 +128,7 @@ export const stage2Units: UnitContent[] = [
         num("ee-08-l1-n2-v2", "12 В на цьому еквіваленті. Струм в амперах?", "12 V across that equivalent. Current in amperes?", 0.02, "A"),
         mcq("ee-08-l1-q-v2", "У послідовному з'єднанні однаковий…", "In a series connection, what is shared?", ["струм", "напруга на кожному", "опір кожного", "колір"], ["the current", "the voltage on each", "the resistance of each", "the colour"], 0),
         explain("ee-08-l1-x-v2", "Поясніть, чому напруги послідовних резисторів додаються до напруги джерела.", "Explain why the voltages of series resistors add up to the source voltage.", "контур", "loop", "Обхід контуру повертає в ту саму точку, тож сума падінь дорівнює напрузі джерела. Для 2,4 В, 3,6 В і 6 В сума якраз 12 В.", "Walking the loop returns to the same point, so the drops add up to the source voltage. For 2.4 V, 3.6 V and 6 V the sum is exactly 12 V."),
+        seriesTripleLab("ee-08-l1-lab-v2", "Зберіть 12 В і послідовно 120 Ом, 180 Ом, 300 Ом. На нижніх 300 Ом має бути 6 В. Межа моделі: один контур без внутрішнього опору джерела.", "Build 12 V and 120 Ω, 180 Ω, 300 Ω in series. The bottom 300 Ω must read 6 V. Model limit: one loop and no source resistance.", 12, 120, 180, 300),
       ]),
       taught("ee-08-l2", "Два паралельні резистори", "Two resistors in parallel", 2, [
         concept(
@@ -142,6 +144,7 @@ export const stage2Units: UnitContent[] = [
         num("ee-08-l2-n2-v2", "12 В на цій парі. Сумарний струм в амперах?", "12 V across this pair. Total current in amperes?", 0.1, "A"),
         mcq("ee-08-l2-q-v2", "Два однакові опори паралельно дають…", "Two equal resistances in parallel give…", ["половину одного", "суму", "нуль", "подвоєння"], ["half of one", "the sum", "zero", "double"], 0),
         explain("ee-08-l2-x-v2", "Поясніть, чому паралельний еквівалент менший за кожен з опорів.", "Explain why the parallel equivalent is smaller than each resistance.", "струм", "current", "Гілки додають струми при тій самій напрузі. Більший сумарний струм при тій самій напрузі означає менший еквівалентний опір. Саме тому паралель пропускає більше, ніж одна гілка.", "The branches add their currents at the same voltage. A larger total current at the same voltage means a smaller equivalent resistance."),
+        parallelPairLab("ee-08-l2-lab-v2", "Зберіть 12 В на паралельних 200 Ом і 300 Ом. Сумарний струм має бути 0,1 А. Межа моделі: спільна напруга і немає опору шин.", "Build 12 V across 200 Ω in parallel with 300 Ω. The total current must be 0.1 A. Model limit: one shared voltage and no bus resistance.", 12, 200, 300),
       ]),
       taught("ee-08-l3", "Три паралельні гілки", "Three parallel branches", 2, [
         concept(

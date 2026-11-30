@@ -1409,6 +1409,17 @@ const doc = {
         },
       },
     },
+    "/me/streak-shield/use": {
+      post: {
+        tags: ["me"],
+        summary: "Spend or decline a streak shield after a missed day",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "shieldsLeft, streakProtected, character" },
+          "400": { description: "invalid_input" },
+        },
+      },
+    },
     "/quests/daily": {
       get: {
         tags: ["engagement"],

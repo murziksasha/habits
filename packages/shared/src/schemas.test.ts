@@ -58,12 +58,36 @@ describe("loginSchema", () => {
 });
 
 describe("submitLessonSchema", () => {
-  it("accepts answers array", () => {
+  it("accepts the lesson-submit body without a lesson id", () => {
     const r = submitLessonSchema.safeParse({
-      lessonId: "11111111-1111-1111-1111-111111111111",
-      answers: [{ exerciseId: "e1", answer: 0 }],
+      answers: [
+        {
+          exerciseId: "e1",
+          answer: { sans: ["e4"] },
+          wrongAttempts: 1,
+          hintsUsed: 2,
+          solutionRevealed: false,
+          confidence: 2,
+        },
+      ],
+      idempotencyKey: "e2e-rep-1",
+      usedHint: true,
     });
     expect(r.success).toBe(true);
+  });
+
+  it("accepts an empty answer list", () => {
+    expect(submitLessonSchema.safeParse({ answers: [] }).success).toBe(true);
+  });
+
+  it("rejects a non-object answer row and a bad idempotency key", () => {
+    expect(submitLessonSchema.safeParse({ answers: ["nope"] }).success).toBe(false);
+    expect(
+      submitLessonSchema.safeParse({
+        answers: [],
+        idempotencyKey: "has spaces",
+      }).success,
+    ).toBe(false);
   });
 });
 

@@ -97,6 +97,15 @@ export const units = [
         errEn: "The mistake is to take half of 10 V only because both magnitudes are 100 ohm, and to drop the minus sign of the imaginary part.",
         limUk: "Дільник у фазорах описує усталений режим однієї частоти. На іншій частоті j100 Ом уже має інше значення, бо реактанс залежить від частоти.",
         limEn: "A phasor divider describes the steady state at one frequency. At another frequency j100 ohm is a different number, because reactance depends on frequency.",
+        lab: {
+          kind: "ac-div",
+          vpeak: 10,
+          r: 100,
+          x: 100,
+          freq: 50,
+          uk: "Зберіть комплексний дільник: фазор 10 В, зверху +j100 Ом на 50 Гц, знизу 100 Ом. Модуль вузла out має бути близько 7,07 В. Межа моделі: одна котушка і один омічний резистор на одній частоті.",
+          en: "Build the complex divider: a 10 V phasor, +j100 ohm on top at 50 Hz, and 100 ohm below. The magnitude at node out must be about 7.07 V. Model limit: one inductor and one ohmic resistor at one frequency.",
+        },
         nums: [
           num({ real: 5, imag: -5 }, "V", "Вихід дільника Z1=j100 Ом, Z2=100 Ом, вхід 10 В. Дайте комплексну напругу.", "Output of the divider Z1=j100 ohm, Z2=100 ohm, input 10 V. Give the complex voltage."),
           num(vMag, "V", "Модуль тієї самої вихідної напруги, у вольтах?", "Magnitude of that same output voltage, in volts?"),
@@ -375,6 +384,13 @@ export const units = [
         errEn: "The mistake is to treat a large reactive power as proof of heavy heating. Heating comes from the real component and from losses, not from the energy exchange itself.",
         limUk: "Нульові втрати є властивістю ідеальної моделі. Реальна котушка має опір проводу, тому її коефіцієнт не дорівнює нулю.",
         limEn: "Zero loss is a property of the ideal model. A real coil has winding resistance, so its factor is not zero.",
+        lab: {
+          kind: "source",
+          vin: 100,
+          r: 50,
+          uk: "Зберіть активну гілку уроку: 100 В і 50 Ом. Сервер перевіряє струм 2 А. Ідеальна котушка з тієї самої пари напруга-струм у цю схему не входить. Межа моделі: сталий опір на постійній напрузі.",
+          en: "Build the resistive branch of the lesson: 100 V and 50 ohm. The server checks the current of 2 A. The ideal inductor from the same voltage-current pair is not in this schematic. Model limit: constant resistance at a steady voltage.",
+        },
         nums: [
           num(200, "W", "Активна потужність 100 В і 2 А на резисторі, у ватах?", "Real power of 100 V and 2 A in a resistor, in watts?"),
           num(0, "W", "Активна потужність ідеальної котушки при 100 В і 2 А, у ватах?", "Real power of an ideal inductor at 100 V and 2 A, in watts?"),
@@ -473,6 +489,15 @@ export const units = [
         errEn: "The mistake is to believe the coil voltage cannot exceed the 10 V source. In series resonance it can.",
         limUk: "Велика напруга на конденсаторі вимагає, щоб його допустима напруга була не нижчою за I·X, а не за напругу джерела. Ізоляція, обрана лише за джерелом, пробивається.",
         limEn: "The large capacitor voltage requires a rating of at least I·X, not merely the source voltage. Insulation chosen only for the source breaks down.",
+        lab: {
+          kind: "ac-rlc",
+          vpeak: 10,
+          r: 10,
+          c: 1e-6,
+          freq: 1000,
+          uk: "Зберіть послідовний контур уроку на 1000 Гц: джерело 10 В, R = 10 Ом, конденсатор 1 мкФ і індуктивність резонансу з ним. Сервер перевіряє модуль напруги на конденсаторі, який дорівнює напрузі на котушці I·X. Межа моделі: зосереджені L і C, резонанс саме на 1000 Гц.",
+          en: "Build the lesson series loop at 1000 Hz: a 10 V source, R = 10 ohm, a 1 µF capacitor, and the inductance that resonates with it. The server checks the capacitor-node magnitude, which equals the coil voltage I·X. Model limit: lumped L and C, resonant at 1000 Hz.",
+        },
         nums: [
           num(qFactor, "1", "Добротність контуру при R = 10 Ом. Дайте безрозмірне число.", "Quality factor of the loop at R = 10 ohm. Give the dimensionless number."),
           num(xL, "V", "Напруга на котушці при джерелі 10 В на резонансі, у вольтах?", "Coil voltage with a 10 V source at resonance, in volts?"),

@@ -27,7 +27,7 @@ Primary journeys:
 
 Deep tracks (`typescript`, `html_semantics`, `css_layout`, `qa_theory`, `js_*`, `react_*`, `sql_*`, `node_*`, `express_*`) are **Core content** but **not** primary nav entries — reach via `/learn`, `/courses`, `/programming`.
 
-`electrical_engineering` stays one course at `/courses/electrical_engineering`: 10 stages, 60 units, 360 lessons including 60 exams, seven graded circuit lab cards, and three capstones. Electrical machines are part of this course, not a separate electromechanics slug. The lab is `/courses/electrical_engineering/lab` and is linked from the course page. It is not a new primary-nav slot. Version 2, its model boundaries, and publication policy are specified in [the course document](./courses/electrical_engineering.md). Publication requires review; seed/content sync does not republish a course moved back to draft. This document does not assert the live publication state of any instance.
+`electrical_engineering` stays one course at `/courses/electrical_engineering`: 10 stages, 60 units, 360 lessons including 60 exams, twenty-nine graded circuit lab cards, and three capstones. Electrical machines are part of this course, not a separate electromechanics slug. The lab is `/courses/electrical_engineering/lab` and is linked from the course page. It is not a new primary-nav slot. Version 2, its model boundaries, and publication policy are specified in [the course document](./courses/electrical_engineering.md). Publication requires review; seed/content sync does not republish a course moved back to draft. This document does not assert the live publication state of any instance.
 
 Skill tracks `sysadmin` and `devops` are accessed via `/learn` and `/courses`, not a new primary-nav slot. `sysadmin` covers workstation and SOHO administration, Linux console, local service troubleshooting, and local container operations (Podman/rootless Docker, systemd unit integration). `devops` owns the delivery pipeline, CI/CD, registries, infrastructure-as-code, orchestration (Kubernetes, AWS), observability, and on-call reliability runbooks. Per-course depth is `SPEC/courses/`.
 
@@ -337,13 +337,16 @@ Delivered after the review of `2bc27f6`:
 - **Review queue:** a failed `/review` request shows a retry state. `?from=exam` names the missed skill, links one short practice, and returns to the interrupted exam. The queue and mixed practice skip unpublished or hidden courses.
 - **Lab draft:** a successful project save writes the returned revision into the account-scoped local draft. Logout clears the project list and does not restore another account's draft.
 - **Attempt marks:** hint, solution, and wrong-attempt counts are stored with the lesson and restored into the submit payload after reload.
-- **Locale:** electrical match cards have `pairsEn`. Laboratory chrome, criterion labels, and save errors use the shared `circuitLab` strings.
+- **Locale:** electrical match cards have `pairsEn`. Laboratory chrome, criterion labels, palette part names, and save errors use the shared `circuitLab` strings. The match keyboard hint uses `lesson.matchKeys`.
+- **Streak shield:** a missed day with shields left asks on the dashboard and the lesson summary (`POST /me/streak-shield/use`). Lesson submit no longer spends a shield by itself. `POST /admin/ops/push-reengage` accepts `x-cron-secret` as well as an admin session. Lesson submit bodies are Zod-checked. API logs redact secret-shaped meta keys.
+- **Explain restatement:** `gradeExplanation` accepts a long answer that misses the planted stems when it restates the sample's worked numbers (Ukrainian and English cardinals, comma decimals) or reuses enough of one sample's technical words. A bare number list, keyword padding, and a pure synonym essay still fail. The sample is not returned in the grade and is not sent to the tutor. See [SPEC 92](./92-deep-learning-2.md).
+- **Early DC labs:** modules 5–8 now have a graded `circuit_lab` on the lesson's own numbers (one resistor, power example, series node, three-resistor loop, parallel pair). The reference schematic passes SPICE, and changing R1 fails.
+- **Later circuit labs:** modules whose lesson already states a lumped network now have a graded card on those numbers: power balance (`ee-10-l4`), nodal join (`ee-11-l1`), wiper divider (`ee-13-l4`), sine on one resistor (`ee-19-l4`), series RL (`ee-21-l3`), reactance divider (`ee-22-l2`), resistive power branch (`ee-23-l5`), series resonance (`ee-24-l2`, capacitor-node magnitude I·X at 1000 Hz), constant diode drop (`ee-25-l1`), Zener dropout divider (`ee-27-l4`), square-wave resistor (`ee-41-l4`, 48 V and 12 Ω), fault loop (`ee-52-l1`), resistive line (`ee-53-l1`, 230 V, 0.3 Ω, 11.2 Ω, far end 224 V), and sealed DC coil (`ee-54-l1`). The reference passes SPICE, and changing R1 fails. The constant-drop card uses an ideal 0.7 V source, not a SPICE diode curve. The line card does not add a second resistor for the return conductor.
 
 Still open:
 
-- A graded lab in every module.
-- A grader that accepts a paraphrase without the sample's wording.
-- Browser walkthrough of the full lesson and lab flow in UK and EN on desktop and mobile. Unit tests do not replace that check.
+- A graded lab in modules that still have no honest lumped circuit: modules 1–4, and later modules whose lesson is charge, a formula, a device curve, a machine, or a measurement error rather than a network the existing grader can check. Modules 24, 41, and 53 now have one card. Do not copy the divider into a module whose lesson is a different circuit.
+- Browser walkthrough of the full lesson and lab flow in UK and EN on desktop and mobile. Unit tests do not replace that check. The streak-shield card, the explain restatement check, and the palette labels have not had that walkthrough.
 
 Run migration `0041_last_practiced_at` before the new column is read in a live database.
 

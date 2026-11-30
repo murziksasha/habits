@@ -532,15 +532,26 @@ export function gradeExercise(
     case "explain": {
       const raw = answer as string | { text?: string } | null;
       const text = typeof raw === "string" ? raw : String(raw?.text ?? "");
+      const sampleAnswers = [exercise.sampleAnswerUk, exercise.sampleAnswerEn].filter(
+        (value): value is string => typeof value === "string" && value.trim().length > 0,
+      );
       const g = gradeExplanation(text, {
         keyIdeas: (exercise.keyIdeas as ExplainKeyIdea[]) ?? [],
         minWords: exercise.minWords as number | undefined,
         passRatio: exercise.passRatio as number | undefined,
+        ...(sampleAnswers.length ? { sampleAnswers } : {}),
       });
       return {
         correct: g.correct,
         partial: g.partial,
-        meta: { explain: true, matched: g.matched, missing: g.missing, words: g.words, tooShort: g.tooShort },
+        meta: {
+          explain: true,
+          matched: g.matched,
+          missing: g.missing,
+          words: g.words,
+          tooShort: g.tooShort,
+          ...(g.paraphrase ? { paraphrase: true } : {}),
+        },
       };
     }
     case "concept": {

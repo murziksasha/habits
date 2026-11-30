@@ -95,11 +95,7 @@ export function MatchExercise({
       <h2 className="text-xl font-black" id={`ex-prompt-${exercise.id}`}>
         {prompt}
       </h2>
-      <p className="text-xs font-bold text-ink-muted">
-        {locale === "en"
-          ? "Keys: 1–9 left then right · Esc clear · Backspace undo · Enter check"
-          : "Клавіші: 1–9 ліво/право · Esc скинути · Backspace · Enter"}
-      </p>
+      <p className="text-xs font-bold text-ink-muted">{t.lesson.matchKeys}</p>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2" role="list" aria-label="left">
           {pairs.map((p) => {

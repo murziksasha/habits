@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { z } from "zod";
 import { and, desc, eq, gte, ne, sql } from "drizzle-orm";
 import { activityEvents, characters, parentStudentLinks, users } from "@eduforge/db";
 import { requireStepUp } from "../../auth.js";
@@ -75,10 +76,15 @@ adminOpsRoutes.get("/ops/summary", async (c) => {
   });
 });
 
+const pushReengageBody = z.object({
+  days: z.number().int().min(1).max(30).default(3),
+});
+
 adminOpsRoutes.post("/ops/push-reengage", async (c) => {
   const body = await c.req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
-  const days = Math.min(30, Math.max(1, Number(body.days ?? 3)));
-  const result = await runInactivePushReengage(days);
+  const parsed = pushReengageBody.safeParse(body && typeof body === "object" ? body : {});
+  if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
+  const result = await runInactivePushReengage(parsed.data.days);
   return c.json({ ok: true, ...result });
 });
 

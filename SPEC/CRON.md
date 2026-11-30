@@ -11,6 +11,8 @@ Batch jobs for digests, reminders, and re-engagement. Prefer **HTTPS** + secret 
 
 If `CRON_SECRET` is unset and `NODE_ENV !== production`, some endpoints allow open calls (dev only).
 
+`POST /admin/ops/push-reengage` accepts `x-cron-secret` without an admin session. Other `/admin/*` routes still require an admin session (and MFA when enforced). Do not run this against real learners without an explicit go-ahead.
+
 Set in env: `CRON_SECRET=` (see `.env.example`).
 
 ## Recommended schedule (UTC)

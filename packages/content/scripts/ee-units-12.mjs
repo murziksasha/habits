@@ -103,9 +103,15 @@ export const units = [
         errEn: "The mistake is to give the load the full 6 V, as if Rth were not in the current path.",
         limUk: "Формула для сталого опору навантаження. Нелінійне навантаження вимагає робочої точки, а не одного ділення.",
         limEn: "The formula is for a constant load resistance. A nonlinear load needs an operating point, not one division.",
+        lab: {
+          kind: "loaded",
+          uk: "Зберіть інший дільник: 12 В, обидва плеча по 4 кОм і навантаження 4 кОм. Вузол out має дати 4 В. Межа моделі: сталі омічні опори й ідеальне джерело, без опору вольтметра. Це не приклад 6 В і 1800 Ом.",
+          en: "Build a different divider: 12 V, both arms 4 kΩ, and a 4 kΩ load. Node out must read 4 V. Model limit: constant ohmic resistances and an ideal source, with no voltmeter resistance. This is not the 6 V and 1800 ohm example.",
+        },
         nums: [
           num(vl, "V", "Vth = 6 В, Rth = 1200 Ом, RL = 1800 Ом. Напруга навантаження у вольтах?", "Vth = 6 V, Rth = 1200 ohm, RL = 1800 ohm. Load voltage in volts?"),
           num(vl / rl, "A", "Струм цього навантаження в амперах?", "Current of this load in amperes?"),
+          num(6, "V", "Інші числа: Vth = 8 В, Rth = 2 кОм, RL = 6 кОм. Напруга навантаження у вольтах?", "Different numbers: Vth = 8 V, Rth = 2 kΩ, RL = 6 kΩ. Load voltage in volts?"),
         ],
         mcq: {
           uk: "Rth у колі навантаження…",
@@ -190,9 +196,15 @@ export const units = [
         errEn: "The mistake is to accept the work when the output matches at one specified load.",
         limUk: "Аргумент стосується лінійного резистивного еквівалента. Стабілізатор із зворотним зв'язком навмисно тримає напругу, і його перевіряють інакше: струмом і межею входу.",
         limEn: "The argument is about a linear resistive equivalent. A feedback regulator is meant to hold the voltage, and it is tested differently: by current and by the input limit.",
+        lab: {
+          kind: "fix",
+          uk: "У схемі RTH стоїть помилкові 500 Ом. Змініть лише RTH так, щоб на 1800 Ом було 3,6 В від джерела 6 В. Не замінюйте вихід новим джерелом. Межа моделі: один лінійний резистивний еквівалент, не стабілізатор.",
+          en: "RTH is a wrong 500 ohm. Change only RTH so that 1800 ohm reads 3.6 V from the 6 V source. Do not replace the output with a new source. Model limit: one linear resistive equivalent, not a regulator.",
+        },
         nums: [
           num(vlOther, "V", "Vth = 6 В, Rth = 1200 Ом, RL = 1200 Ом. Справжня напруга у вольтах?", "Vth = 6 V, Rth = 1200 ohm, RL = 1200 ohm. True voltage in volts?"),
           num(3.6, "V", "Ідеальне джерело 3,6 В на тому самому RL = 1200 Ом. Яку напругу воно втримає, у вольтах?", "An ideal 3.6 V source on the same RL = 1200 ohm. What voltage does it hold, in volts?"),
+          num(5, "V", "Інший еквівалент: Vth = 10 В, Rth = 1 кОм, RL = 1 кОм. Справжня напруга у вольтах?", "A different equivalent: Vth = 10 V, Rth = 1 kΩ, RL = 1 kΩ. True voltage in volts?"),
         ],
         mcq: {
           uk: "Збіг на одному навантаженні…",
@@ -344,6 +356,14 @@ export const units = [
         errEn: "The mistake is to read 30% as a position from the top end and get 7 V.",
         limUk: "Доріжка ідеально лінійна і не навантажена. Реальний повзунок має опір контакту, а шкала може бути логарифмічною.",
         limEn: "The track is perfectly linear and unloaded. A real wiper has contact resistance, and the scale may be logarithmic.",
+        lab: {
+          kind: "divider",
+          vin: 10,
+          r1: 7000,
+          r2: 3000,
+          uk: "Зберіть ненавантажений повзунок: 10 В, зверху 7 кОм, знизу 3 кОм (30% доріжки 10 кОм від низу). Вузол out має дати 3 В. Межа моделі: повзунок не забирає струм.",
+          en: "Build the unloaded wiper: 10 V, 7 kΩ on top and 3 kΩ below (30% of a 10 kΩ track from the bottom). Node out must read 3 V. Model limit: the wiper draws no current.",
+        },
         nums: [
           num(3, "V", "10 В на лінійному потенціометрі, повзунок на 30% від низу. Вихід у вольтах?", "10 V across a linear potentiometer, wiper at 30% from the bottom. Output in volts?"),
           num(0.001, "A", "Струм доріжки 10 кОм від 10 В, якщо повзунок не навантажений, в амперах?", "Track current of 10 kΩ from 10 V if the wiper is unloaded, in amperes?"),

@@ -15,6 +15,7 @@ import {
   resolveExamVariantId,
   selectExamVariantExercises,
   stripExamSolutions,
+  submitLessonSchema,
 } from "@eduforge/shared";
 import { lessonCountsAsCurrentMastery } from "../services/certificate-rules.js";
 
@@ -380,6 +381,12 @@ courseRoutes.get("/:slug/lessons/:lessonId", optionalAuth, async (c) => {
   });
 });
 
+function readLessonSubmitBody(body: unknown) {
+  const raw =
+    body && typeof body === "object" && !Array.isArray(body) ? body : { answers: [] };
+  return submitLessonSchema.safeParse(raw);
+}
+
 courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => {
   const user = c.get("user");
   const lessonId = c.req.param("lessonId") as string;
@@ -396,10 +403,9 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
     }
 
     const body = await c.req.json<Record<string, unknown>>().catch(() => null);
-    const answers = (body?.answers ?? []) as {
-      exerciseId: string;
-      answer: unknown;
-    }[];
+    const parsedBody = readLessonSubmitBody(body);
+    if (!parsedBody.success) return c.json({ error: "invalid_input" }, 400);
+    const answers = parsedBody.data.answers;
 
     const {
       getDurableIdempotentResponse,
@@ -408,7 +414,7 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
       saveDurableIdempotentResponse,
     } = await import("../services/idempotency.js");
     const idem = normalizeIdempotencyKey(
-      body?.idempotencyKey ?? c.req.header("idempotency-key"),
+      parsedBody.data.idempotencyKey ?? c.req.header("idempotency-key"),
     );
     const scope = `lesson-submit:${lessonId.slice(0, 48)}`;
     const requestHash = idem
@@ -434,7 +440,7 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
       lessonId,
       courseSlug: slug,
       answers,
-      usedHint: Boolean(body?.usedHint),
+      usedHint: parsedBody.data.usedHint === true,
     });
 
     if (!result.ok) {
@@ -481,10 +487,9 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
   }
 
   const body = await c.req.json<Record<string, unknown>>().catch(() => null);
-  const answers = (body?.answers ?? []) as {
-    exerciseId: string;
-    answer: unknown;
-  }[];
+  const parsedBody = readLessonSubmitBody(body);
+  if (!parsedBody.success) return c.json({ error: "invalid_input" }, 400);
+  const answers = parsedBody.data.answers;
 
   const storedExercises =
     (lesson.exercises as { id: string; type: string; examVariant?: string; [k: string]: unknown }[]) ?? [];

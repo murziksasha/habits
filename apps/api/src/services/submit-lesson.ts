@@ -342,29 +342,20 @@ export async function submitLesson(
   let dailyCapReached = false;
   const grantedRewards: GrantedRewardItem[] = [];
 
+  let streakDecisionRequired = false;
   if (character) {
     const streakResult = applyStreakOnActivity({
       lastActiveDate: character.lastActiveDate,
       today,
       streakDays: character.streakDays ?? 0,
       streakFreezes: character.streakFreezes ?? 0,
+      shieldChoice: "ask",
     });
-    streak = streakResult.streakDays;
-    freezesLeft = streakResult.streakFreezes;
-    streakProtected = streakResult.protected;
-    if (streakResult.protected) {
-      await notifyUser(db, user.id, {
-        type: "streak",
-        titleUk: "🛡️ Щит серії спрацював!",
-        titleEn: "🛡️ Streak shield used!",
-        bodyUk: `Серію ${streak} днів збережено. Залишилось щитів: ${freezesLeft}`,
-        bodyEn: `Your ${streak}-day streak was saved. Shields left: ${freezesLeft}`,
-        href: "/shop",
-      });
-      await logActivity(db, user.id, "streak_shield_used", {
-        streakDays: streak,
-        freezesLeft,
-      });
+    streakDecisionRequired = streakResult.decisionRequired;
+    if (!streakResult.decisionRequired) {
+      streak = streakResult.streakDays;
+      freezesLeft = streakResult.streakFreezes;
+      streakProtected = streakResult.protected;
     }
 
     const prevLevel = character.globalLevel;
@@ -389,9 +380,13 @@ export async function submitLesson(
         globalXp: xpPatch.globalXp,
         globalLevel: xpPatch.globalLevel,
         progression: xpPatch.progression,
-        streakDays: streak,
-        streakFreezes: freezesLeft,
-        lastActiveDate: today,
+        ...(streakDecisionRequired
+          ? {}
+          : {
+              streakDays: streak,
+              streakFreezes: freezesLeft,
+              lastActiveDate: today,
+            }),
         dailyXp,
         dailyXpDate: today,
       })
@@ -650,6 +645,9 @@ export async function submitLesson(
       streakProtected,
       streakDays: streak,
       streakFreezes: freezesLeft,
+      streakShieldChoice: streakDecisionRequired
+        ? { required: true as const, streakDays: streak, shieldsLeft: freezesLeft }
+        : { required: false as const },
       newAchievements,
       certificate: certificate
         ? { code: certificate.code, titleUk: certificate.titleUk }

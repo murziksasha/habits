@@ -222,9 +222,15 @@ export const units = [
         errEn: "The mistake is to put 5 V at the end of the first second, or to compute τ as R/C.",
         limUk: "Джерело ідеальне, C лінійна, ключ миттєвий. Внутрішній опір джерела додається до R.",
         limEn: "The source is ideal, C is linear, and the switch is instantaneous. Source resistance adds to R.",
+        lab: {
+          kind: "rc",
+          uk: "Передбачте напругу кола 12 В, 1 кОм і 1 мкФ біля 1 мс. Сервер потім подвоїть ємність і перевірить повільнішу криву. Межа моделі: коло першого порядку й ідеальне джерело. Показ біля 1 мс не є кінцевими 12 В і не є прикладом на 5 В.",
+          en: "Predict the voltage of a 12 V, 1 kΩ, 1 µF circuit near 1 ms. The server then doubles the capacitance and checks the slower curve. Model limit: a first-order circuit and an ideal source. The reading near 1 ms is not the final 12 V and is not the 5 V example.",
+        },
         nums: [
           num(1, "s", "R = 10 кОм, C = 100 мкФ. τ у секундах?", "R = 10 kΩ, C = 100 µF. τ in seconds?"),
           num(vCh, "V", "Заряд від 0 до 5 В за час t = τ. Напруга у вольтах?", "Charge from 0 toward 5 V for a time t = τ. Voltage in volts?"),
+          num(12 * (1 - Math.exp(-1)), "V", "Інше джерело: заряд від 0 до 12 В за час t = τ. Напруга у вольтах?", "A different source: charge from 0 toward 12 V for a time t = τ. Voltage in volts?"),
         ],
         mcq: {
           uk: "τ кола RC — це…",
