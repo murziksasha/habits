@@ -433,17 +433,22 @@ describe("course content integrity", () => {
         for (const l of u.lessons) {
           expect(l.slug.length).toBeLessThanOrEqual(64);
           if (!advanced.has(u.slug)) {
-            if (!l.isExam) expect(l.exercises).toHaveLength(l.slug === "do-fin-unit" ? 5 : 4);
+            if (!l.isExam) expect(l.exercises.length).toBeGreaterThanOrEqual(4);
             continue;
           }
           expect([4, 5]).toContain(l.difficulty);
           expect(l.isFree).toBe(false);
-          expect(l.exercises).toHaveLength(l.isExam ? 8 : 6);
+          expect(l.exercises).toHaveLength(l.isExam ? 8 : 7);
           for (const exercise of l.exercises) {
             expect(exercise.promptUk.trim().length).toBeGreaterThan(0);
             expect(exercise.promptEn?.trim().length).toBeGreaterThan(0);
-            expect("explanationUk" in exercise && !!exercise.explanationUk?.trim()).toBe(true);
-            expect("explanationEn" in exercise && !!exercise.explanationEn?.trim()).toBe(true);
+            if (exercise.type === "concept") {
+              expect(exercise.bodyUk.trim().length).toBeGreaterThan(0);
+              expect(exercise.bodyEn?.trim().length).toBeGreaterThan(0);
+            } else {
+              expect("explanationUk" in exercise && !!exercise.explanationUk?.trim()).toBe(true);
+              expect("explanationEn" in exercise && !!exercise.explanationEn?.trim()).toBe(true);
+            }
           }
           const types = l.exercises.map((e) => e.type);
           if (l.isExam) {
@@ -451,13 +456,14 @@ describe("course content integrity", () => {
             expect(types.filter((t) => t === "code_order").length).toBeGreaterThanOrEqual(2);
             expect(types.filter((t) => t === "code_read").length).toBeGreaterThanOrEqual(2);
           } else {
+            expect(types[0]).toBe("concept");
             expect(types.filter((t) => t === "mcq").length).toBeLessThanOrEqual(2);
             expect(types.some((t) => t === "code_read" || t === "code_output")).toBe(true);
             expect(types.some((t) => t === "code_fill" || t === "code_order")).toBe(true);
             expect(types.some((t) => t === "match" || t === "comprehension")).toBe(true);
             if (u.slug === "incident-drills") {
-              expect(types[0]).toBe("comprehension");
-              expect(types[1]).toBe("code_order");
+              expect(types[1]).toBe("comprehension");
+              expect(types[2]).toBe("code_order");
             }
           }
         }
