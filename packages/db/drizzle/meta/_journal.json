@@ -351,6 +351,13 @@
             "when": 1798711232694,
             "tag": "0049_fsrs_shadow_fields",
             "breakpoints": true
+        },
+        {
+            "idx": 50,
+            "version": "7",
+            "when": 1798712051424,
+            "tag": "0050_webauthn_credentials",
+            "breakpoints": true
         }
     ]
 }
