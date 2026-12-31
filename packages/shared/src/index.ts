@@ -57,3 +57,5 @@ export * from "./study-schedule.js";
 
 export * from "./fsrs.js";
 export * from "./fsrs-rollout.js";
+
+export * from "./voice-dialogues.js";
