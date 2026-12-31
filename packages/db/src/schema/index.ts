@@ -1,9 +1,6 @@
 /**
- * Table definitions live in `tables.ts` (single module avoids circular FK issues).
- * Domain barrels (`identity.ts`, `learning.ts`, …) re-export subsets for readable imports:
- *   import { users } from "@eduforge/db/schema/identity"  // optional path
- * Main package still: import { users } from "@eduforge/db"
- *
- * Do not re-export domain namespaces here — drizzle `schema` object must only contain tables/enums.
+ * Domain-split Drizzle schema.
+ * Definitions live in domain modules (identity, learning, chess, classroom, engagement, social, tools, ops).
+ * Main package still re-exports every table/enum flat: import { users } from "@eduforge/db".
  */
 export * from "./tables.js";
