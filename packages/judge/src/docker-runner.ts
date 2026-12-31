@@ -8,8 +8,8 @@ const MAX_TIMEOUT = 10_000;
 const MAX_SOURCE = 64_000;
 
 const IMAGES: Record<JudgeLang, string> = {
-  javascript: "node:22-alpine",
-  typescript: "node:22-alpine",
+  javascript: "node:26-alpine",
+  typescript: "node:26-alpine",
   python: "python:3.12-alpine",
   bash: "bash:5.2",
 };
