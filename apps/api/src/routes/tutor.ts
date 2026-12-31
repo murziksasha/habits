@@ -6,7 +6,8 @@ import { z } from "zod";
 import { authMiddleware, type AuthedUser } from "../auth.js";
 import { db } from "../db.js";
 import { rateLimit } from "../rate-limit.js";
-import { xaiChat, xaiConfigured } from "../xai.js";
+import { configuredTutorProviders, fallbackTutor, tutorTimeoutMs, xaiChat, xaiConfigured } from "../xai.js";
+import { consumeTutorBudget, isTutorBudgetEnforced } from "../services/tutor-budget.js";
 
 type Vars = { user: AuthedUser };
 
@@ -78,8 +79,11 @@ On call: керований Postgres або StatefulSet, сумісні expand-c
 tutorRoutes.get("/status", authMiddleware, async (c) => {
   return c.json({
     aiEnabled: xaiConfigured(),
-    model: process.env.XAI_MODEL ?? "grok-4.5",
+    model: process.env.XAI_MODEL ?? "grok-4.7",
     provider: "spacexai-xai",
+    providers: configuredTutorProviders(),
+    timeoutMs: tutorTimeoutMs(),
+    budgetEnforced: isTutorBudgetEnforced(),
   });
 });
 
@@ -197,7 +201,15 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
     })),
   ];
 
-  const result = await xaiChat(messages);
+  const budget = await consumeTutorBudget(user.id);
+  const result = budget.allowed
+    ? await xaiChat(messages)
+    : {
+        text: fallbackTutor(messages) + "\n\n_(Daily AI limit reached — local tutor)_",
+        model: "fallback-local",
+        source: "fallback" as const,
+        degraded: true,
+      };
 
   await db.insert(tutorMessages).values({
     userId: user.id,
@@ -211,5 +223,7 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
     reply: result.text,
     model: result.model,
     source: result.source,
+    ...(result.degraded ? { degraded: true } : {}),
+    ...(!budget.allowed ? { budgetExceeded: true } : {}),
   });
 });
