@@ -1,6 +1,6 @@
 # Course depth
 
-One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,580 lessons including 535 exams, and 13 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
+One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,592 lessons including 547 exams, and 13 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
 
 Electrical engineering also has an in-app SPICE laboratory and seven graded circuit exercise cards; these are not ForgeBoard packs and are not counted in the Local Lab column.
 
@@ -12,7 +12,7 @@ Update in the same change as `packages/content`. See `SPEC/CONTENT-DX.md`.
 | [`chess`](./chess.md) | chess | 34 | 189 | 24 | — | Rules, tactics, openings as ideas, middlegame, full endgames, famous games, and live play. |
 | [`typing`](./typing.md) | skill | 7 | 87 | 8 | — | Build speed and accuracy with touch typing drills. |
 | [`speed_reading`](./speed_reading.md) | skill | 8 | 60 | 9 | — | RSVP, chunking, and reading comprehension. |
-| [`logic`](./logic.md) | skill | 14 | 78 | 3 | — | Sequences, patterns, and critical thinking puzzles. |
+| [`logic`](./logic.md) | skill | 14 | 90 | 15 | — | Sequences, patterns, and critical thinking puzzles. |
 | [`programming`](./programming.md) | code | 10 | 85 | 10 | — | Mimo-style path: HTML → CSS → JS → TypeScript → React → Git → Node → Express → SQL → QA. + unit exams. |
 | [`typescript`](./typescript.md) | deep | 19 | 71 | 19 | M3 (`forgeboard-m3-ts`) | Full TypeScript course: primitives to generics, narrowing, and utility types. Unit exams after each se... |
 | [`html_semantics`](./html_semantics.md) | deep | 14 | 52 | 14 | M1 (`forgeboard-m1-a11y`) | Semantic markup: landmarks, outline, accessible forms & validation, focus management, native <dialog>,... |
