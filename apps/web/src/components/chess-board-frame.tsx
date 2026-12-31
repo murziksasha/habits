@@ -287,7 +287,8 @@ export function ChessBoardFrame({
   );
 
   const handleDragBegin = useCallback(
-    (_piece: unknown, sourceSquare: Square) => {
+    (sourceSquare: Square | null) => {
+      if (!sourceSquare) return;
       if (!interactive || endReason) return;
       const turn = game.turn();
       const isMyTurn = turn === viewer;
@@ -309,7 +310,8 @@ export function ChessBoardFrame({
   );
 
   const handlePieceDrop = useCallback(
-    (sourceSquare: Square, targetSquare: Square): boolean => {
+    (sourceSquare: Square, targetSquare: Square | null): boolean => {
+      if (!targetSquare) return false;
       if (!interactive || endReason) return false;
       const turn = game.turn();
       const isMyTurn = turn === viewer;
@@ -328,7 +330,8 @@ export function ChessBoardFrame({
   );
 
   const isDraggablePiece = useCallback(
-    ({ piece, sourceSquare }: { piece: string; sourceSquare: Square }) => {
+    ({ piece, square: sourceSquare }: { piece: string; square: Square | null }) => {
+      if (!sourceSquare) return false;
       if (!interactive || endReason || mode === "explore") return false;
       const turn = game.turn();
       const isMyTurn = turn === viewer;
@@ -445,24 +448,31 @@ export function ChessBoardFrame({
         }}
       >
         <Chessboard
-          position={fen === "start" ? undefined : fen}
-          boardOrientation={orientation}
-          boardWidth={currentWidth}
-          onBoardWidthChange={setCurrentWidth}
-          arePiecesDraggable={interactive && mode !== "explore" && !endReason}
-          isDraggablePiece={isDraggablePiece}
-          onPieceDragBegin={handleDragBegin}
-          onPieceDrop={handlePieceDrop}
-          onPieceClick={(_piece, square) => handleSquareClick(square)}
-          onSquareClick={(square) => handleSquareClick(square)}
-          customSquareStyles={customSquareStyles}
-          onPromotionCheck={() => false}
-          customArrows={arrows}
-          areArrowsAllowed={false}
-          animationDuration={reducedMotion ? 0 : 200}
-          customLightSquareStyle={squareTheme.light}
-          customDarkSquareStyle={squareTheme.dark}
-          showBoardNotation={prefs.coordinates}
+          options={{
+            position: fen === "start" ? undefined : fen,
+            boardOrientation: orientation,
+            allowDragging: interactive && mode !== "explore" && !endReason,
+            canDragPiece: ({ piece, square }) =>
+              isDraggablePiece({ piece: piece.pieceType, square: square as Square | null }),
+            onPieceDrag: ({ square }) => handleDragBegin(square as Square | null),
+            onPieceDrop: ({ sourceSquare, targetSquare }) =>
+              handlePieceDrop(sourceSquare as Square, targetSquare as Square | null),
+            onPieceClick: ({ square }) => {
+              if (square) handleSquareClick(square as Square);
+            },
+            onSquareClick: ({ square }) => handleSquareClick(square as Square),
+            squareStyles: customSquareStyles,
+            allowDrawingArrows: false,
+            arrows: (arrows ?? []).map(([startSquare, endSquare, color]) => ({
+              startSquare,
+              endSquare,
+              color: color ?? "rgb(255, 170, 0)",
+            })),
+            animationDurationInMs: reducedMotion ? 0 : 200,
+            lightSquareStyle: squareTheme.light,
+            darkSquareStyle: squareTheme.dark,
+            showNotation: prefs.coordinates,
+          }}
         />
 
         {/* Promotion picker (queen, rook, bishop, knight) */}
