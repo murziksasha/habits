@@ -1,6 +1,6 @@
 # Course depth
 
-One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,569 lessons including 524 exams, and 13 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
+One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,574 lessons including 529 exams, and 13 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
 
 Electrical engineering also has an in-app SPICE laboratory and seven graded circuit exercise cards; these are not ForgeBoard packs and are not counted in the Local Lab column.
 
@@ -10,7 +10,7 @@ Update in the same change as `packages/content`. See `SPEC/CONTENT-DX.md`.
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | [`english`](./english.md) | skill | 45 | 249 | 30 | — | A1–C1 English for Ukrainian speakers: foundations, communication, deep grammar, pronunciation, vocabulary, and exam skills. |
 | [`chess`](./chess.md) | chess | 34 | 189 | 24 | — | Rules, tactics, openings as ideas, middlegame, full endgames, famous games, and live play. |
-| [`typing`](./typing.md) | skill | 7 | 82 | 3 | — | Build speed and accuracy with touch typing drills. |
+| [`typing`](./typing.md) | skill | 7 | 87 | 8 | — | Build speed and accuracy with touch typing drills. |
 | [`speed_reading`](./speed_reading.md) | skill | 8 | 54 | 3 | — | RSVP, chunking, and reading comprehension. |
 | [`logic`](./logic.md) | skill | 14 | 78 | 3 | — | Sequences, patterns, and critical thinking puzzles. |
 | [`programming`](./programming.md) | code | 10 | 85 | 10 | — | Mimo-style path: HTML → CSS → JS → TypeScript → React → Git → Node → Express → SQL → QA. + unit exams. |

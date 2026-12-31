@@ -80,6 +80,8 @@ const base = {
   id: z.string().min(1).max(128),
   promptUk: z.string().min(1).max(8000),
   promptEn: z.string().max(8000).optional(),
+  explanationUk: z.string().max(4000).optional(),
+  explanationEn: z.string().max(4000).optional(),
   contentVersion: z.string().max(16).optional(),
   examVariant: z.enum(["A", "B", "C"]).optional(),
 };

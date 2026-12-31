@@ -46,6 +46,7 @@ import { expandAppliedCapstones } from "./expansion/applied-capstones.js";
 import { expandAiStackCapstones } from "./expansion/ai-stack-capstones.js";
 import { expandCoreTransfer } from "./expansion/core-transfer.js";
 import { expandTyping } from "./expansion/typing-exp.js";
+import { expandTypingDepth } from "./expansion/typing-depth.js";
 import { expandSpeedReading } from "./expansion/speed-reading-exp.js";
 import { expandLogic } from "./expansion/logic-exp.js";
 import { expandJsFundamentals } from "./expansion/js-fundamentals-exp.js";
@@ -79,7 +80,7 @@ import { expandAppliedAlgorithms } from "./expansion/applied-algorithms-exp.js";
 /** Skill tracks: promptEn filled via skill-prompt-en map when missing in source. */
 export const englishContent = normalizeCourseLocales(expandFoundationTransfer(expandEnglishDeep(expandEnglish(englishRaw))));
 export const chessContent = normalizeCourseLocales(applyChessUpgrade(expandFoundationTransfer(expandChessDeep(expandChess(chessRaw)))));
-export const typingContent = normalizeCourseLocales(expandFoundationTransfer(expandTyping(typingRaw)));
+export const typingContent = normalizeCourseLocales(expandTypingDepth(expandFoundationTransfer(expandTyping(typingRaw))));
 export const speedReadingContent = normalizeCourseLocales(expandFoundationTransfer(expandSpeedReading(speedReadingRaw)));
 export const logicContent = normalizeCourseLocales(expandFoundationTransfer(expandLogic(logicRaw)));
 export const programmingContent = normalizeCourseLocales(attachConceptCards(expandCoreTransfer(expandProgramming(programmingRaw)), programmingConceptCards));

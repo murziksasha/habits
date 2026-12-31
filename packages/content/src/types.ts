@@ -332,6 +332,8 @@ type ExerciseBody =
 export type Exercise = ExerciseBody & {
   contentVersion?: string;
   examVariant?: "A" | "B" | "C";
+  explanationUk?: string;
+  explanationEn?: string;
 };
 
 export type LessonContent = {
