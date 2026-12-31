@@ -56,3 +56,4 @@ export * from "./chess-bot-unlocks.js";
 export * from "./study-schedule.js";
 
 export * from "./fsrs.js";
+export * from "./fsrs-rollout.js";
