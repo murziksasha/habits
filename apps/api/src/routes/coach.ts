@@ -18,7 +18,7 @@ coachRoutes.post("/hint", authMiddleware, async (c) => {
   const rl = await rateLimit({ key: `coach:${ip}`, limit: 60, windowMs: 60_000 });
   if (!rl.ok) return c.json({ error: "rate_limited", retryAfterSec: rl.retryAfterSec }, 429);
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = hintSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

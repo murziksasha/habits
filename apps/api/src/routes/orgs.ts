@@ -55,7 +55,7 @@ const createOrgSchema = z.object({
 
 orgRoutes.post("/", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createOrgSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -147,7 +147,7 @@ orgRoutes.post("/:id/classes", authMiddleware, async (c) => {
     return c.json({ error: "forbidden" }, 403);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createClassSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -166,7 +166,7 @@ orgRoutes.post("/:id/classes", authMiddleware, async (c) => {
 
 orgRoutes.post("/classes/join", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const code = String(body.inviteCode ?? "")
     .trim()
     .toUpperCase();
@@ -265,7 +265,7 @@ orgRoutes.get("/classes/:classId", authMiddleware, async (c) => {
 orgRoutes.post("/:id/members", authMiddleware, async (c) => {
   const user = c.get("user");
   const id = c.req.param("id") as string;
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const targetUserId = String(body.userId ?? "");
   const role = body.role === "teacher" ? "teacher" : "student";
 

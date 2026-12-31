@@ -395,7 +395,7 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
       return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
     }
 
-    const body = await c.req.json().catch(() => null);
+    const body = await c.req.json<Record<string, unknown>>().catch(() => null);
     const answers = (body?.answers ?? []) as {
       exerciseId: string;
       answer: unknown;
@@ -480,7 +480,7 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
     return c.json({ error: "not_found" }, 404);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const answers = (body?.answers ?? []) as {
     exerciseId: string;
     answer: unknown;

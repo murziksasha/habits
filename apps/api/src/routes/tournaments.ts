@@ -76,7 +76,7 @@ const createSchema = z.object({
 
 tournamentRoutes.post("/", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -225,7 +225,7 @@ tournamentRoutes.post("/:id/pair", authMiddleware, async (c) => {
 tournamentRoutes.post("/:id/pairings/:pairingId/result", authMiddleware, async (c) => {
   const user = c.get("user");
   const pairingId = c.req.param("pairingId") as string;
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const result = body.result as string;
   if (!["1-0", "0-1", "1/2-1/2"].includes(result)) {
     return c.json({ error: "invalid_result" }, 400);

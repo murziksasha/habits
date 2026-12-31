@@ -58,7 +58,7 @@ commentRoutes.post("/lesson/:lessonId", authMiddleware, async (c) => {
   });
   if (!lesson) return c.json({ error: "not_found" }, 404);
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = postSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

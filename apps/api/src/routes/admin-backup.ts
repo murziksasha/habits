@@ -119,7 +119,7 @@ adminBackupRoutes.post("/undo", async (c) => {
   const actor = c.get("user");
   let confirm: unknown;
   try {
-    const body = await c.req.json();
+    const body = await c.req.json<Record<string, unknown>>();
     confirm = (body as { confirm?: unknown }).confirm;
   } catch {
     return c.json({ error: "confirm_required" }, 400);

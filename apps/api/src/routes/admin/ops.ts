@@ -76,7 +76,7 @@ adminOpsRoutes.get("/ops/summary", async (c) => {
 });
 
 adminOpsRoutes.post("/ops/push-reengage", async (c) => {
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
   const days = Math.min(30, Math.max(1, Number(body.days ?? 3)));
   const result = await runInactivePushReengage(days);
   return c.json({ ok: true, ...result });
@@ -84,7 +84,7 @@ adminOpsRoutes.post("/ops/push-reengage", async (c) => {
 
 /** Weekly build/lesson quest nudge (in-app notify + best-effort push). */
 adminOpsRoutes.post("/ops/weekly-quest-remind", async (c) => {
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
   const limit = Math.min(800, Math.max(50, Number(body.limit ?? 300)));
   const { runWeeklyQuestRemind } = await import("../../services/weekly-quest-remind.js");
   const result = await runWeeklyQuestRemind(limit);

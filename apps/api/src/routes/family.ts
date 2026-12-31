@@ -103,7 +103,7 @@ familyRoutes.get("/me", authMiddleware, async (c) => {
 /** Open a family group. Any logged-in user can open a family group. */
 familyRoutes.post("/activate", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const seats = Math.min(
     10,
     Math.max(2, Number(body.seats ?? FAMILY_DEFAULT_SEATS) || FAMILY_DEFAULT_SEATS),
@@ -194,7 +194,7 @@ familyRoutes.post("/claim", authMiddleware, async (c) => {
   if (!rl.ok) {
     return c.json({ error: "rate_limited", retryAfter: rl.retryAfterSec }, 429);
   }
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const code = String(body?.inviteCode ?? "").trim().toUpperCase();
   if (!code) return c.json({ error: "missing_code" }, 400);
 

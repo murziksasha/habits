@@ -52,7 +52,7 @@ const userPatchSchema = z.object({
 adminUsersRoutes.patch("/users/:id", async (c) => {
   const actor = c.get("user");
   const id = c.req.param("id") as string;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = userPatchSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   if (parsed.data.role) {
@@ -126,7 +126,7 @@ adminUsersRoutes.post("/users/:id/password", async (c) => {
   const id = c.req.param("id") as string;
   if (id === actor.id) return c.json({ error: "self_target" }, 400);
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = passwordSchema.safeParse(body?.password);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -223,7 +223,7 @@ adminUsersRoutes.delete("/users/:id", async (c) => {
   const target = await db.query.users.findFirst({ where: eq(users.id, id) });
   if (!target) return c.json({ error: "not_found" }, 404);
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const confirmEmail = typeof body?.confirmEmail === "string" ? body.confirmEmail.trim() : "";
   if (!confirmEmail || confirmEmail.toLowerCase() !== target.email.toLowerCase()) {
     return c.json({ error: "confirm_mismatch" }, 400);

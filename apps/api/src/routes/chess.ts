@@ -124,7 +124,7 @@ chessRoutes.post("/games/bot", authMiddleware, async (c) => {
   const user = c.get("user");
   const limited = await rateLimit({ key: `botgame:${user.id}`, limit: 20, windowMs: 60_000 });
   if (!limited.ok) return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
-  const body = (await c.req.json().catch(() => null)) as {
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as {
     sans?: unknown;
     playerColor?: unknown;
     botLevel?: unknown;
@@ -229,7 +229,7 @@ chessRoutes.post("/personal-puzzles/:id/attempt", authMiddleware, async (c) => {
     where: and(eq(chessPersonalPuzzles.id, c.req.param("id") ?? ""), eq(chessPersonalPuzzles.userId, user.id)),
   });
   if (!row) return c.json({ error: "not_found" }, 404);
-  const body = (await c.req.json().catch(() => null)) as { sans?: unknown; revealed?: unknown; wrongAttempts?: unknown } | null;
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as { sans?: unknown; revealed?: unknown; wrongAttempts?: unknown } | null;
   const ex = personalExercise(row).exercise;
   const g = gradeExercise(ex as Parameters<typeof gradeExercise>[0], { sans: body?.sans, revealed: body?.revealed }, { userId: user.id });
   const next = await applyPersonalAttempt(row, g.correct, body?.wrongAttempts);
@@ -300,7 +300,7 @@ chessRoutes.post("/openings/:repertoire/lines/:lineKey/attempt", authMiddleware,
   const rep = getRepertoire(repId);
   const line = rep ? findOpeningLine(repId, lineKey) : undefined;
   if (!rep || !line) return c.json({ error: "not_found" }, 404);
-  const body = (await c.req.json().catch(() => null)) as { tries?: unknown } | null;
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as { tries?: unknown } | null;
   const g = gradeOpeningAttempt(rep, line, body?.tries);
   if (!g.valid) return c.json({ error: "invalid_attempt" }, 400);
   const prev = await db.query.chessOpeningLines.findFirst({
@@ -376,7 +376,7 @@ chessRoutes.post("/puzzles/:id/attempt", authMiddleware, async (c) => {
   const limited = await rateLimit({ key: `puzzles:${user.id}`, limit: 40, windowMs: 60_000 });
   if (!limited.ok) return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
   const exerciseId = (c.req.param("id") ?? "").slice(0, 128);
-  const body = (await c.req.json().catch(() => null)) as {
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as {
     sans?: unknown;
     hintsUsed?: unknown;
     revealed?: unknown;
@@ -513,7 +513,7 @@ chessRoutes.post("/drills/:exerciseId/move", optionalAuth, async (c) => {
   if (!limited.ok) return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
   const ex = await findDrillExercise(c.req.param("exerciseId") ?? "");
   if (!ex) return c.json({ error: "not_found" }, 404);
-  const body = (await c.req.json().catch(() => null)) as
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as
     | { token?: unknown; move?: { from?: unknown; to?: unknown; promotion?: unknown } }
     | null;
   const move = body?.move;
@@ -544,7 +544,7 @@ chessRoutes.put("/prefs", authMiddleware, async (c) => {
   const user = c.get("user");
   const limited = await rateLimit({ key: `chessprefs:${user.id}`, limit: 30, windowMs: 60_000 });
   if (!limited.ok) return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
-  const body = (await c.req.json().catch(() => null)) as unknown;
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as unknown;
   if (!body || typeof body !== "object" || Array.isArray(body)) return c.json({ error: "invalid_prefs" }, 400);
   const [row] = await db.select({ prefs: users.chessPrefs }).from(users).where(eq(users.id, user.id)).limit(1);
   const prefs = normalizeChessBoardPrefs(body, normalizeChessBoardPrefs(row?.prefs));
