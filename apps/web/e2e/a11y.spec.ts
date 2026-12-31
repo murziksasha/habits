@@ -26,3 +26,10 @@ for (const route of PUBLIC_ROUTES) {
     ).toEqual([]);
   });
 }
+
+test("keyboard tab navigation reaches interactive controls on /login", async ({ page }) => {
+  await page.goto("/login", { waitUntil: "domcontentloaded" });
+  await page.keyboard.press("Tab");
+  const activeTag = await page.evaluate(() => document.activeElement?.tagName ?? "");
+  expect(["A", "BUTTON", "INPUT"]).toContain(activeTag);
+});

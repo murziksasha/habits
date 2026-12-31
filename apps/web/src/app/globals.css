@@ -229,3 +229,14 @@ html.lesson-focus .lesson-check-bar {
     margin: 8mm;
   }
 }
+
+/* Accessible skip-to-content link (visible on keyboard focus) */
+.ef-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+}
+.ef-skip-link:focus {
+  left: 0.5rem;
+}
