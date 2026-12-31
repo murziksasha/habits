@@ -34,7 +34,7 @@ export async function syncPathBadges(userId: string): Promise<{
     bySlug[r.slug] = r.completedLessons ?? 0;
   }
 
-  let progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
+  const progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
   const { progression: next, newlyUnlocked } = unlockPathBadges(progression, bySlug);
   if (newlyUnlocked.length === 0) {
     return { newlyUnlocked: [], pathBadges: next.pathBadges ?? [] };

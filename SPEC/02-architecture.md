@@ -24,7 +24,7 @@
 
 ```
 apps/
-  web/                 Next.js UI (Ukrainian)
+  web/                 Next.js UI (Ukrainian & English, uk/en)
   api/                 REST API (Hono)
   realtime/            Chess WebSocket service
 packages/

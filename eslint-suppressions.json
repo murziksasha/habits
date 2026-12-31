@@ -22,9 +22,6 @@
   "apps/api/src/routes/character.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
-    },
-    "prefer-const": {
-      "count": 2
     }
   },
   "apps/api/src/routes/circuits.ts": {
@@ -57,18 +54,8 @@
       "count": 1
     }
   },
-  "apps/api/src/routes/oauth.ts": {
-    "prefer-const": {
-      "count": 2
-    }
-  },
   "apps/api/src/security-gates.test.ts": {
     "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "apps/api/src/services/path-badges.ts": {
-    "prefer-const": {
       "count": 1
     }
   },
@@ -123,11 +110,6 @@
       "count": 1
     }
   },
-  "apps/web/src/components/circuit/katex-math.tsx": {
-    "no-useless-escape": {
-      "count": 1
-    }
-  },
   "apps/web/src/components/exercises/chess.tsx": {
     "no-useless-assignment": {
       "count": 1
@@ -145,11 +127,6 @@
   },
   "apps/web/src/lib/auth-context.tsx": {
     "no-useless-assignment": {
-      "count": 1
-    }
-  },
-  "apps/web/src/lib/certificate-export.ts": {
-    "no-useless-escape": {
       "count": 1
     }
   },
@@ -393,11 +370,6 @@
       "count": 1
     }
   },
-  "packages/content/src/locale/python-for-ai.ts": {
-    "no-useless-escape": {
-      "count": 66
-    }
-  },
   "packages/content/src/node-fundamentals.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -428,26 +400,6 @@
       "count": 1
     }
   },
-  "packages/judge/src/local-runner.ts": {
-    "no-useless-escape": {
-      "count": 1
-    }
-  },
-  "packages/judge/src/queue.ts": {
-    "preserve-caught-error": {
-      "count": 1
-    }
-  },
-  "packages/shared/src/character.test.ts": {
-    "prefer-const": {
-      "count": 4
-    }
-  },
-  "packages/shared/src/entitlements.ts": {
-    "prefer-const": {
-      "count": 1
-    }
-  },
   "packages/shared/src/feedback-contract.ts": {
     "no-useless-assignment": {
       "count": 4
@@ -464,22 +416,11 @@
     },
     "no-useless-assignment": {
       "count": 1
-    },
-    "no-useless-escape": {
-      "count": 2
     }
   },
   "packages/shared/src/numeric.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
-    },
-    "no-useless-escape": {
-      "count": 2
-    }
-  },
-  "packages/shared/src/playground.ts": {
-    "no-useless-escape": {
-      "count": 3
     }
   },
   "packages/shared/src/sanitize.ts": {

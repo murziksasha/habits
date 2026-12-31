@@ -40,7 +40,7 @@ describe("character progression", () => {
   });
 
   it("spends talent points", () => {
-    let p = applyLevelUps(DEFAULT_PROGRESSION, 4);
+    const p = applyLevelUps(DEFAULT_PROGRESSION, 4);
     const r = spendTalent(p, "intellect");
     expect(r.ok).toBe(true);
     if (r.ok) {
@@ -100,7 +100,7 @@ describe("character progression", () => {
   });
 
   it("vitality and mentor talents exist", () => {
-    let p = applyLevelUps(DEFAULT_PROGRESSION, 4);
+    const p = applyLevelUps(DEFAULT_PROGRESSION, 4);
     const v = spendTalent(p, "vitality");
     expect(v.ok).toBe(true);
     if (v.ok) {
@@ -122,7 +122,7 @@ describe("path badges + weekly quests", () => {
   });
 
   it("tracks weekly talent progress and claim", () => {
-    let p = bumpWeeklyProgress(DEFAULT_PROGRESSION, "2026-W32", "talents", 3);
+    const p = bumpWeeklyProgress(DEFAULT_PROGRESSION, "2026-W32", "talents", 3);
     const st = weeklyQuestStatus(p, "2026-W32");
     const build = st.quests.find((q) => q.key === "week_build_3")!;
     expect(build.completed).toBe(true);
@@ -187,7 +187,7 @@ describe("character v3: synergies + archetypes + power", () => {
   });
 
   it("applies archetype spends toward scholar", () => {
-    let p = applyLevelUps(DEFAULT_PROGRESSION, 8);
+    const p = applyLevelUps(DEFAULT_PROGRESSION, 8);
     const r = applyArchetypeSpend(p, "scholar");
     expect(r.ok).toBe(true);
     if (r.ok) {

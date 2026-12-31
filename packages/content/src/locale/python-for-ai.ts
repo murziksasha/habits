@@ -115,17 +115,17 @@ export const PYTHON_FOR_AI_LOCALE_ENRICHMENT: Record<string, ExerciseLocaleEnric
   },
   "py-f6": {
     optionsEn: [
-      "Bare \`raise\` inside the \`except\` block",
-      "\`return None\`",
-      "\`raise Exception(\"failed\")\` without \`from\`",
-      "\`pass\`",
+      "Bare `raise` inside the `except` block",
+      "`return None`",
+      "`raise Exception(\"failed\")` without `from`",
+      "`pass`",
     ],
   },
   "py-d1": {
     optionsEn: [
-      "\`json.loads\` parses the list or string, and \`data[\"answer\"]\` throws \`TypeError: indices must be integers\`",
-      "\`json.loads\` only returns dict and throws on arrays",
-      "\`data[\"answer\"]\` returns \`None\`",
+      "`json.loads` parses the list or string, and `data[\"answer\"]` throws `TypeError: indices must be integers`",
+      "`json.loads` only returns dict and throws on arrays",
+      "`data[\"answer\"]` returns `None`",
       "Python automatically wraps lists into dictionaries",
     ],
   },
@@ -139,31 +139,31 @@ export const PYTHON_FOR_AI_LOCALE_ENRICHMENT: Record<string, ExerciseLocaleEnric
   },
   "py-d4": {
     optionsEn: [
-      "Missing \`timeout=...\` (request can hang indefinitely) and missing \`resp.raise_for_status()\` (429/500 crashes JSON parsing)",
-      "\`POST\` does not support JSON bodies",
-      "\`headers\` must be passed as a string",
-      "\`httpx.post\` does not support HTTPS",
+      "Missing `timeout=...` (request can hang indefinitely) and missing `resp.raise_for_status()` (429/500 crashes JSON parsing)",
+      "`POST` does not support JSON bodies",
+      "`headers` must be passed as a string",
+      "`httpx.post` does not support HTTPS",
     ],
   },
   "py-d6": {
     optionsEn: [
-      "\`data=\` encodes dictionary as form-urlencoded without \`Content-Type: application/json\`, whereas \`json=\` serializes and sets the header",
-      "\`json=\` encrypts body via TLS, \`data=\` does not",
-      "\`data=\` automatically converts \`POST\` to \`GET\`",
-      "\`json=\` disables timeouts",
+      "`data=` encodes dictionary as form-urlencoded without `Content-Type: application/json`, whereas `json=` serializes and sets the header",
+      "`json=` encrypts body via TLS, `data=` does not",
+      "`data=` automatically converts `POST` to `GET`",
+      "`json=` disables timeouts",
     ],
   },
   "py-d-e1": {
     optionsEn: [
-      "Explicit \`timeout=...\`, status check \`r.raise_for_status()\`, and validation that \`results\` is a non-empty list",
-      "Replacing \`requests.post\` with \`print\`",
+      "Explicit `timeout=...`, status check `r.raise_for_status()`, and validation that `results` is a non-empty list",
+      "Replacing `requests.post` with `print`",
       "Passing credentials in query strings",
-      "Removing key \`\"q\"\`",
+      "Removing key `\"q\"`",
     ],
   },
   "py-d-e3": {
     optionsEn: [
-      "Raises an \`HTTPError\` exception instead of continuing to parse the error body as valid JSON",
+      "Raises an `HTTPError` exception instead of continuing to parse the error body as valid JSON",
       "Automatically retries request 100 times",
       "Changes status code to 200 OK",
       "Ignores response headers",

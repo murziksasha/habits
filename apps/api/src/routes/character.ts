@@ -113,7 +113,7 @@ characterRoutes.get("/progression", authMiddleware, async (c) => {
   });
   if (!ch) return c.json({ error: "no_character" }, 404);
 
-  let progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
+  const progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
   let character = ch;
   if (JSON.stringify(progression) !== JSON.stringify(normalizeProgression(ch.progression))) {
     const [updated] = await db
@@ -307,7 +307,7 @@ characterRoutes.post("/cosmetics/equip", authMiddleware, async (c) => {
   });
   if (!ch) return c.json({ error: "no_character" }, 404);
 
-  let progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
+  const progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
   const result = equipCosmetic(progression, parsed.data.kind, parsed.data.id);
   if (!result.ok) return c.json({ error: result.error }, 400);
 

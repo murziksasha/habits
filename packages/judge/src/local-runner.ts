@@ -54,7 +54,7 @@ export async function runLocal(job: JudgeJob): Promise<JudgeResult> {
     /\b(require\s*\(\s*['"]child_process|require\s*\(\s*['"]fs|import\s+['"]node:|import\s+['"]fs|import\s+['"]child_process|process\.env|process\.exit|Deno\.|Bun\.)/.test(
       job.source,
     ) ||
-    /rm\s+-rf\s+[\/~]|curl\s+.+\|\s*sh|wget\s+.+\|\s*sh|\/etc\/passwd|powershell|Invoke-Expression/i.test(
+    /rm\s+-rf\s+[/~]|curl\s+.+\|\s*sh|wget\s+.+\|\s*sh|\/etc\/passwd|powershell|Invoke-Expression/i.test(
       job.source,
     );
   if (dangerous) {
