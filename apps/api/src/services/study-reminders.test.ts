@@ -51,10 +51,55 @@ describe("study reminders scheduler", () => {
       timezone: "Europe/Kyiv",
       studyDays: [1, 3, 5],
       reminderTime: "18:30",
-    });
+    }, undefined, new Date("2027-01-04T10:00:00.000Z"));
     expect(ics).toContain("BEGIN:VCALENDAR");
     expect(ics).toContain("DTSTART;TZID=Europe/Kyiv:20270104T183000");
     expect(ics).toContain("RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR");
     expect(ics).toContain("END:VCALENDAR");
+  });
+
+  it("starts the calendar export before the new year when the selected day is available", () => {
+    const ics = buildStudyScheduleIcs(
+      { timezone: "Europe/Kyiv", studyDays: [4, 5], reminderTime: "19:00" },
+      undefined,
+      new Date("2026-12-31T12:00:00.000Z"),
+    );
+    expect(ics).toContain("DTSTART;TZID=Europe/Kyiv:20261231T190000");
+  });
+
+  it("starts on a selected weekday instead of adding an unselected Monday event", () => {
+    const ics = buildStudyScheduleIcs(
+      { timezone: "Europe/Kyiv", studyDays: [6, 7], reminderTime: "10:00" },
+      undefined,
+      new Date("2027-01-03T08:00:00.000Z"),
+    );
+    // 10:00 in Kyiv is the current minute, so choose the next selected day.
+    expect(ics).toContain("DTSTART;TZID=Europe/Kyiv:20270109T100000");
+    expect(ics).toContain("RRULE:FREQ=WEEKLY;BYDAY=SA,SU");
+  });
+
+  it("uses the user's local date and the next upcoming day after a past reminder", () => {
+    const ics = buildStudyScheduleIcs(
+      { timezone: "Europe/Kyiv", studyDays: [4, 5], reminderTime: "19:00" },
+      undefined,
+      new Date("2026-12-31T22:30:00.000Z"),
+    );
+    expect(ics).toContain("DTSTART;TZID=Europe/Kyiv:20270101T190000");
+
+    const later = buildStudyScheduleIcs(
+      { timezone: "America/Los_Angeles", studyDays: [4], reminderTime: "09:00" },
+      undefined,
+      new Date("2027-03-05T18:00:00.000Z"),
+    );
+    expect(later).toContain("DTSTART;TZID=America/Los_Angeles:20270311T090000");
+  });
+
+  it("uses weekday defaults for an empty schedule", () => {
+    const ics = buildStudyScheduleIcs(
+      { timezone: "UTC", studyDays: [], reminderTime: null },
+      undefined,
+      new Date("2027-02-27T12:00:00.000Z"),
+    );
+    expect(ics).toContain("DTSTART;TZID=UTC:20270301T190000");
   });
 });
