@@ -129,6 +129,7 @@ export function applyStreakWithSchedule(
       protected: false,
       reset: false,
       sameDay: false,
+      decisionRequired: false,
     };
   }
 

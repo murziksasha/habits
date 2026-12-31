@@ -33,7 +33,7 @@ import {
   type MasteryEvidenceLevel,
 } from "@eduforge/shared";
 import { db } from "../db.js";
-import { logActivity, notifyUser } from "../engagement.js";
+import { logActivity } from "../engagement.js";
 import { log } from "../logger.js";
 import { lessonCountsAsCurrentMastery } from "./certificate-rules.js";
 import { buildXpPatch } from "./character-progression.js";
