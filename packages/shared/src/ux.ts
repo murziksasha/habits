@@ -231,6 +231,7 @@ export function exerciseTypeLabel(
     code_judge: ["Judge", "Judge"],
     translate: ["Переклад", "Translate"],
     fill_blank: ["Пропуск", "Fill blank"],
+    listening: ["Аудіювання", "Listening"],
     match: ["Відповідність", "Match"],
     order_words: ["Порядок слів", "Word order"],
     typing: ["Друк", "Typing"],

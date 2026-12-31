@@ -26,6 +26,7 @@ describe("RSC shell routes", () => {
     expect(isRscShellRoute("/parents/child/abc")).toBe(true);
     expect(isRscShellRoute("/courses/english")).toBe(true);
     expect(isRscShellRoute("/courses/english/lessons/x")).toBe(true);
+    expect(isRscShellRoute("/courses/english/dialogues")).toBe(true);
     expect(isRscShellRoute("/classroom/live/c1")).toBe(true);
     expect(isRscShellRoute("/admin/users")).toBe(true);
     expect(isRscShellRoute("/certificates/EF-ABC")).toBe(true);

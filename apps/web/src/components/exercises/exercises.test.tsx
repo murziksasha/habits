@@ -8,6 +8,7 @@ import { OrderWordsExercise } from "./order-words";
 import { MatchExercise } from "./match";
 import { ConceptExercise } from "./concept";
 import { NumericExercise } from "./numeric";
+import { ListeningExercise } from "./listening";
 
 let mockLocale: "uk" | "en" = "uk";
 
@@ -27,6 +28,12 @@ vi.mock("@/lib/auth-context", () => ({
     token: "cookie",
     loading: false,
   }),
+}));
+
+const speakTextMock = vi.fn<(...args: unknown[]) => Promise<void>>(() => Promise.resolve());
+vi.mock("@/lib/speech", () => ({
+  speakText: (...args: unknown[]) => speakTextMock(...args),
+  listenOnce: vi.fn(() => Promise.reject(new Error("recognition_unsupported"))),
 }));
 
 vi.mock("@/components/speak-button", () => ({
@@ -238,5 +245,50 @@ describe("NumericExercise", () => {
     fireEvent.change(input, { target: { value: "2" } });
     fireEvent.click(screen.getByRole("button", { name: /Перевірити|Check/i }));
     expect(onAnswer).toHaveBeenCalledWith("2");
+  });
+});
+
+describe("ListeningExercise", () => {
+  const ex = {
+    id: "listen-1",
+    type: "listening",
+    promptUk: "Прослухай фразу та запиши її англійською",
+    promptEn: "Listen to the phrase and type it in English",
+    audioText: "Good morning, nice to meet you",
+    accepted: ["Good morning, nice to meet you"],
+    lang: "en-US",
+    hintUk: "Починається з Good morning",
+    hintEn: "Starts with Good morning",
+  };
+
+  it("plays normal and slow audio and submits typed dictation on Enter or click", async () => {
+    speakTextMock.mockResolvedValue(undefined);
+    const onAnswer = vi.fn();
+    render(<ListeningExercise exercise={ex} onAnswer={onAnswer} />);
+
+    fireEvent.click(screen.getByRole("button", { name: UI.listening.play }));
+    expect(speakTextMock).toHaveBeenCalledWith("Good morning, nice to meet you", {
+      lang: "en-US",
+      rate: 0.9,
+    });
+
+    const input = screen.getByRole("textbox");
+    const checkBtn = screen.getByRole("button", { name: /Перевірити|Check/i }) as HTMLButtonElement;
+    expect(checkBtn.disabled).toBe(true);
+
+    fireEvent.change(input, { target: { value: "Good morning, nice to meet you" } });
+    expect(checkBtn.disabled).toBe(false);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onAnswer).toHaveBeenCalledWith("Good morning, nice to meet you");
+  });
+
+  it("offers transcript fallback when browser TTS is unavailable", async () => {
+    speakTextMock.mockRejectedValueOnce(new Error("speech_unsupported"));
+    render(<ListeningExercise exercise={ex} onAnswer={vi.fn()} />);
+
+    fireEvent.click(screen.getByRole("button", { name: UI.listening.play }));
+    const toggle = await screen.findByRole("button", { name: UI.listening.showTranscript });
+    fireEvent.click(toggle);
+    expect(screen.getByText("Good morning, nice to meet you")).toBeTruthy();
   });
 });

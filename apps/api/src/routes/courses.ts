@@ -299,12 +299,14 @@ courseRoutes.get("/:slug/lessons/:lessonId", optionalAuth, async (c) => {
     return ua - ub || a.sortOrder - b.sortOrder;
   });
   const idx = sorted.findIndex((l) => l.id === lesson.id);
+  const lessonUnitSlug = unitsAll.find((u) => u.id === lesson.unitId)?.slug ?? null;
 
   if (!user) {
     const labMeta = attachLabMeta(course.slug, lesson.slug, course.contentSource);
     return c.json({
       lesson: {
         ...lesson,
+        unitSlug: lessonUnitSlug,
         exercises: exercisesForViewer(lesson, null, 0, false),
         isExam: Boolean(lesson.isExam),
         passThreshold: lesson.passThreshold ?? (lesson.isExam ? 0.7 : null),
@@ -376,6 +378,7 @@ courseRoutes.get("/:slug/lessons/:lessonId", optionalAuth, async (c) => {
   return c.json({
     lesson: {
       ...lesson,
+      unitSlug: lessonUnitSlug,
       exercises: exercisesForViewer(
         lesson,
         user.id,

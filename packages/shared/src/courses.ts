@@ -1208,6 +1208,7 @@ export type ExerciseType =
   | "match"
   | "order_words"
   | "fill_blank"
+  | "listening"
   | "typing"
   | "rsvp"
   | "comprehension"

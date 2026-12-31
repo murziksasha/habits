@@ -24,6 +24,7 @@ function ExerciseLoading() {
 
 const McqExercise = dynamic(() => import("./exercises/mcq").then((m) => m.McqExercise), { loading: ExerciseLoading });
 const TextExercise = dynamic(() => import("./exercises/text").then((m) => m.TextExercise), { loading: ExerciseLoading });
+const ListeningExercise = dynamic(() => import("./exercises/listening").then((m) => m.ListeningExercise), { loading: ExerciseLoading });
 const MatchExercise = dynamic(() => import("./exercises/match").then((m) => m.MatchExercise), { loading: ExerciseLoading });
 const CodeRunExercise = dynamic(() => import("./exercises/code-run").then((m) => m.CodeRunExercise), { loading: ExerciseLoading });
 const CodeFillExercise = dynamic(() => import("./exercises/code-fill").then((m) => m.CodeFillExercise), { loading: ExerciseLoading });
@@ -87,6 +88,8 @@ export function ExercisePlayer({
       case "translate":
       case "fill_blank":
         return <TextExercise exercise={exercise} onAnswer={onAnswer} />;
+      case "listening":
+        return <ListeningExercise exercise={exercise} onAnswer={onAnswer} />;
       case "match":
         return <MatchExercise exercise={exercise} onAnswer={onAnswer} />;
       case "order_words":
