@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { ALL_COURSE_CONTENTS } from "../packages/content/dist/index.js";
 import {
   HARD_RULES,
+  INFO_RULES,
   RATCHET_RULES,
   baselineFromReports,
   evaluateContentQa,
@@ -38,7 +39,7 @@ if (process.argv.includes("--update-baseline")) {
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify({ reports, violations, improvements }, null, 2));
 } else {
-  const rules = [...HARD_RULES, ...RATCHET_RULES];
+  const rules = [...HARD_RULES, ...RATCHET_RULES, ...INFO_RULES];
   console.log(["course", ...rules].join(" | "));
   for (const report of reports) console.log([report.course, ...rules.map((rule) => report.metrics[rule])].join(" | "));
   if (improvements.length) {

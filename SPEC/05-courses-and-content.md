@@ -129,10 +129,12 @@ After seed:
 - Hard rules, which must be 0: duplicate `explain` prompts within a course, generic rubric labels
   (“окрема ознака пояснення” / “a separate point in the explanation”), and key-idea stems or labels ending with glued
   sentence punctuation (“themselves.”).
-- Ratchet rules: exact-duplicate exercises, teaching lessons without a theory card, teaching lessons with fewer than
+- Ratchet rules: teaching lessons without a theory card, teaching lessons with fewer than
   3 assessed exercises, and units without an exam. Per-course baselines live in
   `packages/content/src/content-qa-baseline.json`; a course fails only if a count grows above its baseline.
   Lower the baseline after improving content with `node scripts/content-qa.mjs --update-baseline`.
+- Informational: exact-duplicate exercise groups within a course are reported but not enforced, because unit exams
+  and repeated drills legitimately reuse exercises.
 
 Electrical-engineering `explain` exercises get a lesson-specific prompt (lesson title + concept question, UK/EN) and a
 labelled second rubric point drawn from the lesson's characteristic mistake or model limit. See

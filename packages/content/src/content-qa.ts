@@ -9,8 +9,12 @@ import type { CourseContent, Exercise, LessonContent } from "./types.js";
  */
 
 export const HARD_RULES = ["duplicateExplainPrompts", "genericRubricPoints", "truncatedKeyIdeas"] as const;
+/**
+ * Reported per course but not enforced: deepening work legitimately reuses exercises in unit exams
+ * and repeated drills (typing, speed_reading, logic), so a ratchet here would break parallel work.
+ */
+export const INFO_RULES = ["exactDuplicateExercises"] as const;
 export const RATCHET_RULES = [
-  "exactDuplicateExercises",
   "lessonsWithoutConcept",
   "lessonsWithFewExercises",
   "unitsWithoutExam",
@@ -18,7 +22,8 @@ export const RATCHET_RULES = [
 
 export type HardRule = (typeof HARD_RULES)[number];
 export type RatchetRule = (typeof RATCHET_RULES)[number];
-export type QaRule = HardRule | RatchetRule;
+export type InfoRule = (typeof INFO_RULES)[number];
+export type QaRule = HardRule | RatchetRule | InfoRule;
 
 export type CourseQaMetrics = Record<QaRule, number>;
 
