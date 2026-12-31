@@ -27,17 +27,37 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+/** One graded answer inside POST /courses/:slug/lessons/:lessonId/submit. */
+export const lessonAnswerSchema = z.object({
+  exerciseId: z.string().trim().min(1).max(200),
+  answer: z.unknown(),
+  wrongAttempts: z.number().int().min(0).max(100).optional(),
+  confidence: z.number().int().min(1).max(3).nullable().optional(),
+  hintsUsed: z.number().int().min(0).max(20).optional(),
+  solutionRevealed: z.boolean().optional(),
+  correct: z.boolean().optional(),
+  meta: z.record(z.string(), z.unknown()).optional(),
+});
+
+/**
+ * HTTP body for lesson submit. `lessonId` stays in the URL.
+ * Idempotency keys are unhyphenated UUIDs or the e2e `idem-*` form, not only RFC UUIDs.
+ */
 export const submitLessonSchema = z.object({
-  lessonId: z.string().guid(),
-  answers: z.array(
-    z.object({
-      exerciseId: z.string(),
-      answer: z.unknown(),
-      correct: z.boolean().optional(),
-      meta: z.record(z.string(), z.unknown()).optional(),
-    }),
-  ),
-  durationMs: z.number().int().nonnegative().optional(),
+  answers: z.array(lessonAnswerSchema).max(200),
+  idempotencyKey: z
+    .string()
+    .trim()
+    .min(1)
+    .max(64)
+    .regex(/^[a-zA-Z0-9_-]+$/)
+    .optional(),
+  usedHint: z.boolean().optional(),
+  durationMs: z.number().int().nonnegative().max(86_400_000).optional(),
+});
+
+export const streakShieldChoiceSchema = z.object({
+  use: z.boolean(),
 });
 
 export const seekGameSchema = z.object({
@@ -104,6 +124,8 @@ export const updateLearningGoalSchema = z.object({
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SubmitLessonInput = z.infer<typeof submitLessonSchema>;
+export type LessonAnswerInput = z.infer<typeof lessonAnswerSchema>;
+export type StreakShieldChoiceInput = z.infer<typeof streakShieldChoiceSchema>;
 export type LearningProgressQuery = z.infer<typeof learningProgressQuerySchema>;
 export type LearningHistoryQuery = z.infer<typeof learningHistoryQuerySchema>;
 export type UpdateLearningGoalInput = z.infer<typeof updateLearningGoalSchema>;

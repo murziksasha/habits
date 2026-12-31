@@ -5,12 +5,20 @@ export const MAX_STREAK_FREEZES = 5;
 export const STREAK_SHIELD_PACK_COST = 200;
 export const STREAK_SHIELD_PACK_COUNT = 3;
 
+/**
+ * auto — spend a shield on a gap (shop and legacy callers).
+ * ask — leave streak and shields unchanged and set decisionRequired.
+ * use / decline — the learner's answer on POST /me/streak-shield/use.
+ */
+export type StreakShieldMode = "auto" | "ask" | "use" | "decline";
+
 export type StreakApplyInput = {
   lastActiveDate: string | null | undefined;
   /** ISO date YYYY-MM-DD */
   today: string;
   streakDays: number;
   streakFreezes: number;
+  shieldChoice?: StreakShieldMode;
 };
 
 export type StreakApplyResult = {
@@ -18,17 +26,21 @@ export type StreakApplyResult = {
   streakFreezes: number;
   /** Shield consumed to protect streak after a gap */
   protected: boolean;
-  /** Streak was reset to 1 (missed without shield) */
+  /** Streak was reset to 1 (missed without shield, or the learner declined) */
   reset: boolean;
   /** Same calendar day — no streak change */
   sameDay: boolean;
+  /** Gap can be covered by a shield, and the learner has not chosen yet. */
+  decisionRequired: boolean;
 };
 
 /**
  * Duolingo-style streak update when user becomes active on `today`.
  * - Same day: unchanged
  * - Yesterday: streak + 1
- * - Older + freezes > 0: keep streak (min 1), consume 1 freeze
+ * - Older + freezes > 0 + auto/use: keep streak (min 1), consume 1 freeze
+ * - Older + freezes > 0 + ask: no write; decisionRequired
+ * - Older + freezes > 0 + decline: reset to 1, keep remaining shields
  * - Older + no freezes: reset to 1
  */
 export function applyStreakOnActivity(input: StreakApplyInput): StreakApplyResult {
@@ -36,6 +48,7 @@ export function applyStreakOnActivity(input: StreakApplyInput): StreakApplyResul
   const freezes = Math.max(0, input.streakFreezes ?? 0);
   const last = input.lastActiveDate ?? null;
   const today = input.today;
+  const choice = input.shieldChoice ?? "auto";
 
   if (last === today) {
     return {
@@ -44,6 +57,7 @@ export function applyStreakOnActivity(input: StreakApplyInput): StreakApplyResul
       protected: false,
       reset: false,
       sameDay: true,
+      decisionRequired: false,
     };
   }
 
@@ -56,6 +70,7 @@ export function applyStreakOnActivity(input: StreakApplyInput): StreakApplyResul
       protected: false,
       reset: false,
       sameDay: false,
+      decisionRequired: false,
     };
   }
 
@@ -67,17 +82,39 @@ export function applyStreakOnActivity(input: StreakApplyInput): StreakApplyResul
       protected: false,
       reset: false,
       sameDay: false,
+      decisionRequired: false,
     };
   }
 
   // Missed one or more days
   if (freezes > 0) {
+    if (choice === "ask") {
+      return {
+        streakDays,
+        streakFreezes: freezes,
+        protected: false,
+        reset: false,
+        sameDay: false,
+        decisionRequired: true,
+      };
+    }
+    if (choice === "decline") {
+      return {
+        streakDays: 1,
+        streakFreezes: freezes,
+        protected: false,
+        reset: true,
+        sameDay: false,
+        decisionRequired: false,
+      };
+    }
     return {
       streakDays: Math.max(1, streakDays),
       streakFreezes: freezes - 1,
       protected: true,
       reset: false,
       sameDay: false,
+      decisionRequired: false,
     };
   }
 
@@ -87,6 +124,7 @@ export function applyStreakOnActivity(input: StreakApplyInput): StreakApplyResul
     protected: false,
     reset: true,
     sameDay: false,
+    decisionRequired: false,
   };
 }
 

@@ -1,6 +1,7 @@
 /**
  * Lightweight structured JSON logger (no extra deps).
  * Fields: ts, level, msg, requestId, service, ...meta
+ * `emit` redacts secret-shaped keys in meta. Do not put raw tokens in `msg`.
  *
  * Inside an HTTP request (see app.ts) every line automatically carries the
  * request id from AsyncLocalStorage, so route and service logs can be joined
@@ -34,16 +35,52 @@ function minLevel(): LogLevel {
   return "info";
 }
 
+const REDACTED = "[REDACTED]";
+
+/**
+ * Key names that must never reach a log line. Matches the safe-token list:
+ * passwords, session and bearer tokens, cookies, TOTP, invite codes, push keys.
+ * `requestId` is kept — the flattened name does not match these fragments.
+ */
+function keyIsSensitive(key: string): boolean {
+  const flat = key.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (flat === "auth" || flat === "endpoint") return true;
+  return /password|passwd|secret|token|cookie|authorization|totp|apikey|privatekey|invitecode|p256dh|databaseurl|smtppass|backupcode/.test(
+    flat,
+  );
+}
+
+function redactValue(value: unknown, seen: WeakSet<object>): unknown {
+  if (value === null || typeof value !== "object") return value;
+  if (seen.has(value as object)) return "[Circular]";
+  seen.add(value as object);
+  if (Array.isArray(value)) return value.map((item) => redactValue(item, seen));
+  const out: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+    out[key] = keyIsSensitive(key) ? REDACTED : redactValue(child, seen);
+  }
+  return out;
+}
+
+/** Strip secret-shaped fields before they are JSON-logged. */
+export function redactLogMeta(
+  meta: Record<string, unknown> | undefined,
+): Record<string, unknown> | undefined {
+  if (!meta) return meta;
+  return redactValue(meta, new WeakSet()) as Record<string, unknown>;
+}
+
 function emit(level: LogLevel, msg: string, meta?: Record<string, unknown>) {
   if (LEVEL_ORDER[level] < LEVEL_ORDER[minLevel()]) return;
   const requestId = currentRequestId();
+  const safeMeta = redactLogMeta(meta);
   const line = JSON.stringify({
     ts: new Date().toISOString(),
     level,
     service: SERVICE,
     msg,
     ...(requestId ? { requestId } : {}),
-    ...meta,
+    ...safeMeta,
   });
   if (level === "error") console.error(line);
   else if (level === "warn") console.warn(line);

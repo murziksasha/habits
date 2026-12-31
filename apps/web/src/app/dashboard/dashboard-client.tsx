@@ -14,6 +14,7 @@ import { EmptyState, Skeleton } from "@/components/ui";
 import { OnboardingWizard } from "@/components/onboarding-wizard";
 import { StreakCalendar } from "@/components/streak-calendar";
 import { WeeklyRecapCard } from "@/components/weekly-recap-card";
+import { StreakShieldOffer } from "@/components/streak-shield-offer";
 import type { LearningWeeklyRecap } from "@eduforge/shared";
 
 type HomePayload = {
@@ -227,6 +228,8 @@ export function DashboardClient() {
           })()}
         </div>
       </section>
+
+      <StreakShieldOffer />
 
       {/* One learning action. Daily quests stay on /learn. */}
       <section className="space-y-3">

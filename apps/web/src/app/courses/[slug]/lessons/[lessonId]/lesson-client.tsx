@@ -38,6 +38,7 @@ import { ShareLinkButtons } from "@/components/share-link";
 import { Breadcrumbs, Skeleton, useToast } from "@/components/ui";
 import { isBrowserOffline } from "@/components/online-status";
 import { LessonShortcutsHelp } from "@/components/lesson-shortcuts-help";
+import { StreakShieldOffer } from "@/components/streak-shield-offer";
 import { LocalLabPanel } from "@/components/local-lab-panel";
 import { recordGuestLessonProgress } from "@/lib/guest-progress";
 import { isTypingTarget } from "@/lib/answer-keys";
@@ -816,6 +817,7 @@ export function LessonClient() {
 
     return (
       <div className="card mx-auto max-w-lg space-y-4 text-center">
+        <StreakShieldOffer />
         <Celebration
           kind={
             summary.certificate

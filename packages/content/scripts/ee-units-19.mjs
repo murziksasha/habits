@@ -134,6 +134,14 @@ export const units = [
         errEn: "The mistake is to divide the amplitude by 2, or to take the 6.37 V average of the absolute value as RMS.",
         limUk: "Ділення на sqrt(2) лише для синусоїди без гармонік. Прямокутник і імпульс мають інший множник. Його рахують з інтеграла квадрата.",
         limEn: "Division by sqrt(2) is only for a sine without harmonics. A square wave and a pulse have another factor. It is computed from the integral of the square.",
+        lab: {
+          kind: "ac-r",
+          vpeak: 10,
+          r: 100,
+          freq: 50,
+          uk: "Зберіть синус уроку: амплітуда 10 В на 100 Ом, 50 Гц. Сервер перевіряє піковий струм джерела 0,1 А. Діюче 7,07 В і середня потужність 0,5 Вт є тим самим колом. Межа моделі: один омічний резистор, без реактивного елемента.",
+          en: "Build the lesson sine: a 10 V amplitude on 100 ohm at 50 Hz. The server checks the source peak current of 0.1 A. The 7.07 V rms value and the 0.5 W average power are the same circuit. Model limit: one ohmic resistor and no reactance.",
+        },
         nums: [
           num(vrms, "V", "Амплітуда синусоїди 10 В. Діюче значення у вольтах?", "Sine amplitude 10 V. RMS value in volts?"),
           num((vrms * vrms) / 100, "W", "Середня потужність цієї напруги на 100 Ом, у ватах?", "Average power of this voltage on 100 ohm, in watts?"),
@@ -471,6 +479,15 @@ export const units = [
         errEn: "The mistake is to divide 10 V by 30 ohm and drop j40, or to take the current as positive imaginary in an inductive circuit.",
         limUk: "10 В тут діюче або амплітудне разом із тим самим масштабом в опорі. Змішувати амплітуду напруги з діючим струмом не можна.",
         limEn: "The 10 V here is RMS or peak together with the same scale in the impedance. An peak voltage must not be mixed with an RMS current.",
+        lab: {
+          kind: "ac-rl",
+          vpeak: 10,
+          r: 30,
+          x: 40,
+          freq: 50,
+          uk: "Зберіть послідовне коло фазора 10 В, 30 Ом і +j40 Ом на 50 Гц. Сервер перевіряє модуль струму 0,2 А в тому самому масштабі, що й 10 В. Межа моделі: одна котушка з реактансом 40 Ом на цій частоті.",
+          en: "Build the series circuit of a 10 V phasor, 30 ohm and +j40 ohm at 50 Hz. The server checks the current magnitude of 0.2 A on the same scale as the 10 V. Model limit: one inductor whose reactance is 40 ohm at this frequency.",
+        },
         nums: [
           num(iRect, "A", "10 В на Z = 30 + j40 Ом. Запишіть струм.", "10 V across Z = 30 + j40 ohm. Write the current."),
           num(0.2, "A", "Модуль цього струму в амперах?", "Magnitude of this current in amperes?"),

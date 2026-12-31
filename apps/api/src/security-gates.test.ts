@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isFeatureEnabled, resolveFeatureFlags, passwordSchema } from "@eduforge/shared";
 import { getJudgeMode } from "@eduforge/judge";
 import { shouldIssueBearerToken } from "./auth.js";
-import { cronAuthorized } from "./cron-auth.js";
+import { cronAuthorized, isPushReengageCronPath } from "./cron-auth.js";
 import { assertProductionSecrets, seedAllowed } from "@eduforge/shared";
 
 describe("security gates", () => {
@@ -27,6 +27,11 @@ describe("security gates", () => {
       assertProductionSecrets({ NODE_ENV: "production", AUTH_SECRET: "superSecret123" }),
     ).toThrow();
     expect(seedAllowed({ NODE_ENV: "production" })).toBe(false);
+  });
+
+  it("push re-engage cron path is exact", () => {
+    expect(isPushReengageCronPath("POST", "/admin/ops/push-reengage")).toBe(true);
+    expect(isPushReengageCronPath("POST", "/admin/ops/weekly-learners")).toBe(false);
   });
 
   it("cron auth fails closed in production without CRON_SECRET", () => {

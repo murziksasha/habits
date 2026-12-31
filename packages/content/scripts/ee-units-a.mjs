@@ -54,6 +54,7 @@ export const units = [
         nums: [
           num(unloadedV, "V", "Ненавантажений дільник: 10 В, зверху 2 кОм, знизу 3 кОм. Вихід у вольтах?", "Unloaded divider: 10 V, 2 kΩ on top, 3 kΩ below. Output in volts?"),
           num(unloadedI, "A", "Який струм цього дільника в амперах?", "What is the current of this divider in amperes?"),
+          num(10, "V", "Інші числа, те саме ненавантажене коло: 15 В, зверху 1 кОм, знизу 2 кОм. Вихід у вольтах?", "Different numbers, the same unloaded circuit: 15 V, 1 kΩ on top, 2 kΩ below. Output in volts?"),
         ],
         mcq: {
           uk: "Ненавантажений дільник ділить напругу…",

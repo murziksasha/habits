@@ -31,6 +31,8 @@ export type Character = {
   globalXp: number;
   globalLevel: number;
   streakDays: number;
+  /** UTC date YYYY-MM-DD of the last streak-counted day. */
+  lastActiveDate?: string | null;
   dailyXp?: number;
   dailyXpDate?: string | null;
   dailyGoalXp?: number;

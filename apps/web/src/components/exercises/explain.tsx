@@ -36,10 +36,14 @@ export function ExplainExercise({
   const sample = String((en ? exercise.sampleAnswerEn || exercise.sampleAnswerUk : exercise.sampleAnswerUk) ?? "");
 
   function check() {
+    const sampleAnswers = [exercise.sampleAnswerUk, exercise.sampleAnswerEn].filter(
+      (value): value is string => typeof value === "string" && value.trim().length > 0,
+    );
     const g = gradeExplanation(text, {
       keyIdeas: ideas,
       minWords,
       passRatio: exercise.passRatio as number | undefined,
+      ...(sampleAnswers.length ? { sampleAnswers } : {}),
     });
     if (!g.correct) {
       const labels = ideas

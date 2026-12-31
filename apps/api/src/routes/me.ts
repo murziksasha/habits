@@ -6,6 +6,7 @@ import {
   DAILY_LOGIN_STREAK_CAP,
   HEART_REGEN_MINUTES,
   applyLevelUps,
+  applyStreakOnActivity,
   heartRegenMinutesBonus,
   levelFromXp,
   maxHearts,
@@ -15,6 +16,7 @@ import {
   DEFAULT_STUDY_PREFS,
   HHMM_REGEX,
   isValidIanaTimeZone,
+  streakShieldChoiceSchema,
   todayUtc,
 } from "@eduforge/shared";
 import { characters, courses, userDailyQuests, userCourseProgress, userStudyPrefs } from "@eduforge/db";
@@ -73,7 +75,16 @@ meRoutes.post("/login-bonus", authMiddleware, async (c) => {
     });
   }
 
-  const streak = Math.min(DAILY_LOGIN_STREAK_CAP, Math.max(0, ch.streakDays ?? 0));
+  const shieldPending = applyStreakOnActivity({
+    lastActiveDate: ch.lastActiveDate,
+    today: date,
+    streakDays: ch.streakDays ?? 0,
+    streakFreezes: ch.streakFreezes ?? 0,
+    shieldChoice: "ask",
+  }).decisionRequired;
+  const streak = shieldPending
+    ? 0
+    : Math.min(DAILY_LOGIN_STREAK_CAP, Math.max(0, ch.streakDays ?? 0));
   const rewardXp =
     DAILY_LOGIN_BASE_XP + Math.min(DAILY_LOGIN_STREAK_CAP, streak) * DAILY_LOGIN_STREAK_BONUS;
 
@@ -108,8 +119,89 @@ meRoutes.post("/login-bonus", authMiddleware, async (c) => {
     alreadyClaimed: false,
     rewardXp,
     streak,
+    streakShieldChoice: { required: shieldPending },
     character: updated,
     quest: loginQuest,
+  });
+});
+
+/**
+ * Explicit streak-shield decision after a missed day.
+ * Does nothing when the gap does not require a shield.
+ */
+meRoutes.post("/streak-shield/use", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => null);
+  const parsed = streakShieldChoiceSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
+
+  const ch = await db.query.characters.findFirst({
+    where: eq(characters.userId, user.id),
+  });
+  if (!ch) return c.json({ error: "no_character" }, 404);
+
+  const today = todayUtc();
+  const base = {
+    lastActiveDate: ch.lastActiveDate,
+    today,
+    streakDays: ch.streakDays ?? 0,
+    streakFreezes: ch.streakFreezes ?? 0,
+  };
+  const preview = applyStreakOnActivity({ ...base, shieldChoice: "ask" });
+  if (!preview.decisionRequired) {
+    return c.json({
+      ok: true,
+      applied: false,
+      streakProtected: false,
+      reset: false,
+      shieldsLeft: ch.streakFreezes ?? 0,
+      streakDays: ch.streakDays ?? 0,
+      character: ch,
+    });
+  }
+
+  const result = applyStreakOnActivity({
+    ...base,
+    shieldChoice: parsed.data.use ? "use" : "decline",
+  });
+  const [updated] = await db
+    .update(characters)
+    .set({
+      streakDays: result.streakDays,
+      streakFreezes: result.streakFreezes,
+      lastActiveDate: today,
+    })
+    .where(eq(characters.id, ch.id))
+    .returning();
+
+  if (result.protected) {
+    await notifyUser(db, user.id, {
+      type: "streak",
+      titleUk: "🛡️ Щит серії спрацював!",
+      titleEn: "🛡️ Streak shield used!",
+      bodyUk: `Серію ${result.streakDays} днів збережено. Залишилось щитів: ${result.streakFreezes}`,
+      bodyEn: `Your ${result.streakDays}-day streak was saved. Shields left: ${result.streakFreezes}`,
+      href: "/shop",
+    });
+    await logActivity(db, user.id, "streak_shield_used", {
+      streakDays: result.streakDays,
+      freezesLeft: result.streakFreezes,
+    });
+  } else if (result.reset) {
+    await logActivity(db, user.id, "streak_shield_declined", {
+      streakDays: result.streakDays,
+      freezesLeft: result.streakFreezes,
+    });
+  }
+
+  return c.json({
+    ok: true,
+    applied: true,
+    streakProtected: result.protected,
+    reset: result.reset,
+    shieldsLeft: result.streakFreezes,
+    streakDays: result.streakDays,
+    character: updated,
   });
 });
 

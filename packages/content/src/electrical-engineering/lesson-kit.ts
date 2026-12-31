@@ -11,7 +11,20 @@ import {
 } from "./helpers.js";
 
 export { analogProjectLab, buckProjectLab, filterProjectLab, phaseProjectLab } from "./project-labs.js";
-export { fixEquivalentLab, loadedDividerLab, rcChargeLab } from "./practice-labs.js";
+export {
+  acReactanceDividerLab,
+  acResistiveLab,
+  acSeriesRlLab,
+  constantDropLab,
+  fixEquivalentLab,
+  loadedDividerLab,
+  nodalJoinLab,
+  parallelPairLab,
+  rcChargeLab,
+  resistiveSourceLab,
+  seriesResonanceLab,
+  seriesTripleLab,
+} from "./practice-labs.js";
 
 export function concept(
   id: string,
@@ -150,10 +163,10 @@ export function dividerLab(
     promptEn,
     circuitDocument: schematic(
       [
-        { id: "V1", type: "dc_voltage", value: String(vin), x: 40, y: 40, rotation: 0, nodes: [] },
-        { id: "R1", type: "resistor", value: String(r1), x: 160, y: 40, rotation: 0, nodes: [] },
-        { id: "R2", type: "resistor", value: String(r2), x: 280, y: 80, rotation: 0, nodes: [] },
-        { id: "GND", type: "ground", value: "", x: 40, y: 160, rotation: 0, nodes: [] },
+        { id: "V1", type: "dc_voltage", value: String(vin), x: 40, y: 40, rotation: 0, nodes: ["in", "0"] },
+        { id: "R1", type: "resistor", value: String(r1), x: 160, y: 40, rotation: 0, nodes: ["in", "out"] },
+        { id: "R2", type: "resistor", value: String(r2), x: 280, y: 80, rotation: 0, nodes: ["out", "0"] },
+        { id: "GND", type: "ground", value: "", x: 40, y: 160, rotation: 0, nodes: ["0"] },
       ],
       [
         { id: "w1", from: { componentId: "V1", pin: "1" }, to: { componentId: "R1", pin: "1" }, net: "in" },

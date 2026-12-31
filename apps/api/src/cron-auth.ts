@@ -23,3 +23,12 @@ export function cronAuthorized(
 export function cronUnauthorized(c: Context) {
   return c.json({ error: "unauthorized" }, 401);
 }
+
+/**
+ * Scheduler entry for inactive-learner push.
+ * Full path when mounted at /admin, and the router-local path.
+ */
+export function isPushReengageCronPath(method: string, path: string): boolean {
+  if (method.toUpperCase() !== "POST") return false;
+  return path === "/admin/ops/push-reengage" || path === "/ops/push-reengage";
+}

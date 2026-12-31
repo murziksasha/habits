@@ -1,6 +1,6 @@
 import type { UnitContent } from "../types.js";
 import { createUnit } from "./helpers.js";
-import { concept, exam, explain, match, mcq, num, taught } from "./lesson-kit.js";
+import { concept, exam, explain, match, mcq, num, resistiveSourceLab, taught } from "./lesson-kit.js";
 
 const k = "8.99\\times 10^{9}";
 
@@ -622,6 +622,13 @@ export const stage1Rest: UnitContent[] = [
           "Якщо опір знайдено як U/I, повторне U/R має повернути даний струм. Якщо замість цього вийшло інше число, напругу і опір поділили не в той бік.",
           "If the resistance was found as U/I, dividing U by R again must return the given current. If a different number appears, voltage and resistance were divided the wrong way.",
         ),
+        resistiveSourceLab(
+          "ee-05-l2-lab-v2",
+          "Зберіть один елемент прикладу: 12 В і 2400 Ом. Сервер перевірить струм 0,005 А. Межа моделі: ідеальне джерело і сталий опір, без другого резистора.",
+          "Build the one-element example: 12 V and 2400 Ω. The server checks the current of 0.005 A. Model limit: an ideal source and a constant resistance, with no second resistor.",
+          12,
+          2400,
+        ),
       ]),
       taught("ee-05-l3", "Питомий опір і геометрія", "Resistivity and geometry", 2, [
         concept(
@@ -770,6 +777,13 @@ export const stage1Rest: UnitContent[] = [
           "watt",
           "За одну секунду заряд Q = I·1. Робота U·Q стає U·I, тобто ватами. Тому 24 В і 0,25 А дають і 6 Дж за секунду, і 6 Вт.",
           "In one second the charge is Q = I·1. The work U·Q becomes U·I, which is watts. So 24 V and 0.25 A are both 6 J in one second and 6 W.",
+        ),
+        resistiveSourceLab(
+          "ee-06-l1-lab-v2",
+          "Зберіть резистор 10 Ом під 20 В: це U = IR для струму 2 А. Сервер перевірить струм 2 А, тож потужність виходить 40 Вт. Межа моделі: сталий опір і постійна напруга.",
+          "Build a 10 Ω resistor on 20 V: that is U = IR for a current of 2 A. The server checks the current of 2 A, so the power is 40 W. Model limit: constant resistance and steady voltage.",
+          20,
+          10,
         ),
       ]),
       taught("ee-06-l2", "Три записи однієї потужності", "Three writings of the same power", 2, [

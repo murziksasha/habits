@@ -71,15 +71,74 @@ function targetLiteral(target) {
   return `{ real: ${target.real}, imag: ${target.imag} }`;
 }
 
+const labBuilders = {
+  divider: "dividerLab",
+  source: "resistiveSourceLab",
+  series3: "seriesTripleLab",
+  parallel: "parallelPairLab",
+  loaded: "loadedDividerLab",
+  fix: "fixEquivalentLab",
+  rc: "rcChargeLab",
+  nodal: "nodalJoinLab",
+  drop: "constantDropLab",
+  "ac-r": "acResistiveLab",
+  "ac-rl": "acSeriesRlLab",
+  "ac-div": "acReactanceDividerLab",
+  "ac-rlc": "seriesResonanceLab",
+};
+
+function labKind(lab) {
+  return lab.kind ?? "divider";
+}
+
+function emitLabCall(id, lab) {
+  const kind = labKind(lab);
+  const fn = labBuilders[kind];
+  if (!fn) throw new Error(`unknown lab kind ${id} ${kind}`);
+  if (!lab.uk || !lab.en || lab.uk === lab.en) throw new Error(`lab prompt ${id}`);
+  const prompts = `${js(lab.uk)}, ${js(lab.en)}`;
+  const need = {
+    divider: ["vin", "r1", "r2"],
+    source: ["vin", "r"],
+    series3: ["vin", "r1", "r2", "r3"],
+    parallel: ["vin", "r1", "r2"],
+    nodal: ["v1", "v2", "r"],
+    drop: ["vin", "vdrop", "r"],
+    "ac-r": ["vpeak", "r"],
+    "ac-rl": ["vpeak", "r", "x"],
+    "ac-div": ["vpeak", "r", "x"],
+    "ac-rlc": ["vpeak", "r", "c"],
+    loaded: [],
+    fix: [],
+    rc: [],
+  }[kind];
+  for (const key of need) {
+    if (!Number.isFinite(lab[key])) throw new Error(`lab ${id} missing ${key}`);
+  }
+  const freq = lab.freq ?? 50;
+  const args = {
+    divider: [lab.vin, lab.r1, lab.r2],
+    source: [lab.vin, lab.r],
+    series3: [lab.vin, lab.r1, lab.r2, lab.r3],
+    parallel: [lab.vin, lab.r1, lab.r2],
+    nodal: [lab.v1, lab.v2, lab.r],
+    drop: [lab.vin, lab.vdrop, lab.r],
+    "ac-r": [lab.vpeak, lab.r, freq],
+    "ac-rl": [lab.vpeak, lab.r, lab.x, freq],
+    "ac-div": [lab.vpeak, lab.r, lab.x, freq],
+    "ac-rlc": [lab.vpeak, lab.r, lab.c, freq],
+    loaded: [],
+    fix: [],
+    rc: [],
+  }[kind];
+  return `        ${fn}(${js(id)}, ${prompts}${args.length ? `, ${args.join(", ")}` : ""}),`;
+}
+
 function emitChecks(code, index, lesson) {
   const slug = `${code}-l${index}`;
   const id = (suffix) => `${slug}-${suffix}-v2`;
   const lines = [];
-  if (lesson.lab) {
-    lines.push(
-      `        dividerLab(${js(id("lab"))}, ${js(lesson.lab.uk)}, ${js(lesson.lab.en)}, ${lesson.lab.vin}, ${lesson.lab.r1}, ${lesson.lab.r2}),`,
-    );
-  }
+  if (lesson.lab) lines.push(emitLabCall(id("lab"), lesson.lab));
   const labFns = {
     analog: "analogProjectLab",
     filter: "filterProjectLab",
@@ -182,10 +241,17 @@ ${emitExam(unit)}
 }
 
 function emitFile(fileName, exportName, group, bodies) {
-  const needsProject = group.some((unit) => unit.lessons.some((lesson) => (lesson.labs ?? []).length > 0));
-  const kit = needsProject
-    ? "analogProjectLab, buckProjectLab, concept, dividerLab, exam, explain, filterProjectLab, mcq, num, phaseProjectLab, taught"
-    : "concept, dividerLab, exam, explain, mcq, num, taught";
+  const names = new Set(["concept", "dividerLab", "exam", "explain", "mcq", "num", "taught"]);
+  for (const unit of group) {
+    for (const lesson of unit.lessons) {
+      if (lesson.lab) names.add(labBuilders[labKind(lesson.lab)]);
+      for (const name of lesson.labs ?? []) {
+        const fn = { analog: "analogProjectLab", filter: "filterProjectLab", buck: "buckProjectLab", phase: "phaseProjectLab" }[name];
+        if (fn) names.add(fn);
+      }
+    }
+  }
+  const kit = [...names].sort().join(", ");
   const body = `import type { UnitContent } from "../types.js";
 import { createUnit } from "./helpers.js";
 import { ${kit} } from "./lesson-kit.js";

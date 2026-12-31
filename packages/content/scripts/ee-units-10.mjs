@@ -144,6 +144,14 @@ export const units = [
         errEn: "The mistake is to compare voltages only, never multiply by current, and then say the power balance was checked.",
         limUk: "Баланс для сталих напруг і струмів цього кола. Ємність у перехідному процесі обмінюється енергією, і миттєвий баланс включає її окремо.",
         limEn: "The balance is for the steady voltages and currents of this circuit. A capacitor in a transient exchanges energy, and the instantaneous balance includes it separately.",
+        lab: {
+          kind: "divider",
+          vin: 12,
+          r1: 75,
+          r2: 225,
+          uk: "Зберіть коло балансу потужності: 12 В, зверху 75 Ом (спад 3 В), знизу 225 Ом (спад 9 В) при струмі 0,04 А. Вузол out має дати 9 В. Межа моделі: сталі омічні опори й ідеальне джерело.",
+          en: "Build the power-balance circuit: 12 V, 75 ohm on top (a 3 V drop) and 225 ohm below (a 9 V drop) at 0.04 A. Node out must read 9 V. Model limit: constant ohmic resistances and an ideal source.",
+        },
         nums: [
           num(srcP, "W", "Джерело 12 В віддає струм 0,04 А. Потужність у ватах?", "A 12 V source delivers 0.04 A. Power in watts?"),
           num(rP2, "W", "Резистор має 9 В при струмі 0,04 А. Яку потужність він поглинає, у ватах?", "A resistor has 9 V at 0.04 A. What power does it absorb, in watts?"),
@@ -240,6 +248,14 @@ export const units = [
         errEn: "The mistake is to average 10 V and 5 V while ignoring the third resistor to zero, which produces 7.5 V.",
         limUk: "Джерела ідеальні. Внутрішній опір джерела треба вписати в його гілку до того, як скорочувати однакові 1 кОм.",
         limEn: "The sources are ideal. A source resistance has to be written into its branch before the equal 1 kΩ values are cancelled.",
+        lab: {
+          kind: "nodal",
+          v1: 10,
+          v2: 5,
+          r: 1000,
+          uk: "Зберіть вузол уроку: 10 В і 5 В, кожен через 1000 Ом, і третій 1000 Ом на землю. Вузол out має дати 5 В. Межа моделі: три рівні омічні опори й два ідеальні джерела.",
+          en: "Build the lesson node: 10 V and 5 V, each through 1000 ohm, and a third 1000 ohm to ground. Node out must read 5 V. Model limit: three equal ohmic resistors and two ideal sources.",
+        },
         nums: [
           num(va, "V", "Вузол: 10 В через 1 кОм, 5 В через 1 кОм, і 1 кОм на нуль. Напруга вузла у вольтах?", "Node: 10 V through 1 kΩ, 5 V through 1 kΩ, and 1 kΩ to zero. Node voltage in volts?"),
           num(iFrom10, "A", "Струм від джерела 10 В у цьому вузлі, в амперах?", "Current from the 10 V source in this node, in amperes?"),

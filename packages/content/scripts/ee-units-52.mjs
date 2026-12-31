@@ -63,6 +63,13 @@ export const units = [
         errEn: "The mistake is to take the fault current from the protective-conductor resistance alone.",
         limUk: "2 Ом є зосередженим опором умови. Реальна петля має індуктивність, і ударний струм першого півперіоду вищий за цей усталений. Дуга додає свою напругу і зменшує струм.",
         limEn: "The 2 Ω is a lumped resistance of the problem. A real loop has inductance, and the first half-cycle can exceed this steady current. An arc adds its own voltage and reduces the current.",
+        lab: {
+          kind: "source",
+          vin: 230,
+          r: 2,
+          uk: "Зберіть усю петлю замикання: 230 В і 2 Ом. Сервер перевіряє струм 115 А. Опір 0,2 Ом захисного провідника в цю схему не входить. Межа моделі: один зосереджений опір петлі, без індуктивності і без дуги.",
+          en: "Build the whole fault loop: 230 V and 2 ohm. The server checks the current of 115 A. The 0.2 ohm protective conductor is not in this schematic. Model limit: one lumped loop resistance, with no inductance and no arc.",
+        },
         nums: [
           num(iFault, "A", "Струм петлі 230 В і 2 Ом, в амперах?", "Current of a 230 V, 2 Ω loop, in amperes?"),
           num(uLine / rPe, "A", "Який струм вийшов би помилково, якби 230 В поділити лише на 0,2 Ом, в амперах?", "What current would come out, incorrectly, if 230 V were divided only by 0.2 Ω, in amperes?"),
@@ -251,6 +258,14 @@ export const units = [
         errEn: "The mistake is to subtract I·R from 230 V for a line with noticeable inductance as well, without naming the angle.",
         limUk: "0,3 Ом не включають нагріву і не включають контакту. Джерело 230 В прийняте жорстким. Якщо джерело саме сідає під струмом 20 А, 224 В уже завищені.",
         limEn: "The 0.3 Ω includes neither heating nor contact resistance. The 230 V source is taken as stiff. If the source itself sags under 20 A, 224 V is already too high.",
+        lab: {
+          kind: "divider",
+          vin: 230,
+          r1: 0.3,
+          r2: 11.2,
+          uk: "Зберіть резистивну лінію: 230 В, прямий провід 0,3 Ом, навантаження 11,2 Ом. Вузол out є кінцем лінії і має дати 224 В. Зворотний провід у джерелі і в цю схему не входить. Межа моделі: резистивна лінія і жорстке джерело.",
+          en: "Build the resistive line: 230 V, an outgoing conductor of 0.3 ohm, and an 11.2 ohm load. Node out is the far end and must read 224 V. The return conductor is inside the source and is not in this schematic. Model limit: a resistive line and a stiff source.",
+        },
         nums: [
           num(drop1, "V", "Спад 20 А на 0,3 Ом, у вольтах?", "Drop of 20 A on 0.3 Ω, in volts?"),
           num(vRecv, "V", "Напруга в кінці резистивної лінії 230 В після цього спаду, у вольтах?", "Voltage at the end of a resistive 230 V line after that drop, in volts?"),
@@ -439,6 +454,13 @@ export const units = [
         errEn: "The mistake is to take 5 W as the motor power, or to compute the current of an AC coil after pull-in as 5/24.",
         limUk: "115,2 Ом є опір при тих 5 Вт, які задані. Холодна котушка має менший опір, тож перші секунди струм вищий навіть у котушки постійного струму. Нагрів потім повертає опір до цієї точки, якщо 5 Вт є гарячою умовою.",
         limEn: "115.2 Ω is the resistance at the 5 W that were stated. A cold coil has a lower resistance, so the first seconds draw more current even in a DC coil. Heating then returns the resistance to this point, if 5 W is the hot condition.",
+        lab: {
+          kind: "source",
+          vin: 24,
+          r: 115.2,
+          uk: "Зберіть утриману котушку постійного струму: 24 В і 115,2 Ом. Сервер перевіряє струм близько 0,208 А. Це не пусковий струм двигуна і не котушка змінного струму. Межа моделі: сталий опір гарячої котушки.",
+          en: "Build the sealed DC coil: 24 V and 115.2 ohm. The server checks a current near 0.208 A. This is not the motor starting current and not an AC coil. Model limit: the constant resistance of the hot coil.",
+        },
         nums: [
           num(iCoil, "A", "Струм котушки постійного струму 24 В і 5 Вт, в амперах?", "Current of a 24 V, 5 W DC coil, in amperes?"),
           num(rCoil, "ohm", "Опір цієї котушки, в омах?", "Resistance of that coil, in ohms?"),

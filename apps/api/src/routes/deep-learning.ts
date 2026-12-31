@@ -152,10 +152,14 @@ deepLearningRoutes.post("/explain-feedback", authMiddleware, async (c) => {
   if (!ex || ex.type !== "explain") return c.json({ error: "not_found" }, 404);
 
   const ideas = (ex.keyIdeas as ExplainKeyIdea[]) ?? [];
+  const sampleAnswers = [ex.sampleAnswerUk, ex.sampleAnswerEn].filter(
+    (value): value is string => typeof value === "string" && value.trim().length > 0,
+  );
   const g = gradeExplanation(text, {
     keyIdeas: ideas,
     minWords: ex.minWords as number | undefined,
     passRatio: ex.passRatio as number | undefined,
+    ...(sampleAnswers.length ? { sampleAnswers } : {}),
   });
 
   let feedback = fallbackExplainFeedback(g, locale, ideas);
