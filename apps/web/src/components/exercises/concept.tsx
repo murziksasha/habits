@@ -6,6 +6,8 @@ import { useLocale } from "@/lib/locale-context";
 import { stableOptionOrder } from "@/lib/option-order";
 import { FormattedFormulaText } from "@/components/circuit/katex-math";
 import { type Exercise, usePrompt, CodeBlock } from "./shared";
+import { ChessBoardFrame } from "@/components/chess-board-frame";
+import { replayHistory } from "@eduforge/chess-core";
 
 /**
  * Concept card — theory / worked example before practice.
@@ -35,6 +37,17 @@ export function ConceptExercise({
   );
   const [selected, setSelected] = useState<number | null>(null);
   const paragraphs = body.split(/\n{2,}/).filter((p) => p.trim());
+  const fen = typeof exercise.fen === "string" && exercise.fen.trim() ? exercise.fen.trim() : null;
+  const lineKey = Array.isArray(exercise.lineSans) ? (exercise.lineSans as unknown[]).map(String).join(" ") : "";
+  const lineSans = lineKey ? lineKey.split(" ") : [];
+  // Show the position after the example line when it replays legally, otherwise the starting diagram.
+  const boardFen = useMemo(() => {
+    if (!fen) return null;
+    if (!lineKey) return fen;
+    const g = replayHistory(fen, lineKey.split(" "));
+    return g ? g.fen() : fen;
+  }, [fen, lineKey]);
+  const orientation: "white" | "black" = fen && fen.split(" ")[1] === "b" ? "black" : "white";
 
   return (
     <div className="space-y-4">
@@ -59,6 +72,18 @@ export function ConceptExercise({
           </ul>
         </div>
       )}
+      {fen && boardFen ? (
+        <figure className="mx-auto max-w-sm space-y-2" data-testid="concept-board">
+          <ChessBoardFrame fen={boardFen} mode="explore" orientation={orientation} interactive={false} boardWidth={320} />
+          <figcaption className="text-center text-sm font-bold text-slate-600 dark:text-slate-300">
+            {lineSans.length > 0
+              ? `${en ? "Example line" : "Приклад"}: ${lineSans.join(" ")}`
+              : en
+                ? "Position from the example"
+                : "Позиція з прикладу"}
+          </figcaption>
+        </figure>
+      ) : null}
       {exercise.code ? (
         <CodeBlock code={String(exercise.code)} language={String(exercise.language ?? "")} />
       ) : null}

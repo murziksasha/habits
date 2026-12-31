@@ -1,4 +1,5 @@
 import { applyChessUpgrade } from "./chess-upgrade/index.js";
+import { applyChessConceptCards } from "./chess-concept-cards.js";
 import { englishContent as englishRaw } from "./english.js";
 import { chessContent as chessRaw } from "./chess.js";
 import { typingContent as typingRaw } from "./typing.js";
@@ -87,7 +88,9 @@ import { expandAppliedAlgorithms } from "./expansion/applied-algorithms-exp.js";
 
 /** Skill tracks: promptEn filled via skill-prompt-en map when missing in source. */
 export const englishContent = normalizeCourseLocales(expandFoundationTransfer(expandEnglishDeep(expandEnglish(englishRaw))));
-export const chessContent = normalizeCourseLocales(applyChessUpgrade(expandFoundationTransfer(expandChessDeep(expandChess(chessRaw)))));
+export const chessContent = applyChessConceptCards(
+  normalizeCourseLocales(applyChessUpgrade(expandFoundationTransfer(expandChessDeep(expandChess(chessRaw))))),
+);
 export const typingContent = normalizeCourseLocales(expandTypingDepth(expandFoundationTransfer(expandTyping(typingRaw))));
 export const speedReadingContent = normalizeCourseLocales(expandSpeedReadingDepth(expandFoundationTransfer(expandSpeedReading(speedReadingRaw))));
 export const logicContent = normalizeCourseLocales(expandLogicDepth(expandFoundationTransfer(expandLogic(logicRaw))));

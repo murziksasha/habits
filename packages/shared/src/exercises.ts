@@ -268,6 +268,8 @@ export const exerciseSchema = z.discriminatedUnion("type", [
         correctIndex: z.number().int().min(0),
       })
       .optional(),
+    fen: z.string().max(120).optional(),
+    lineSans: z.array(z.string().max(12)).max(20).optional(),
   }),
   z.object({
     ...base,
