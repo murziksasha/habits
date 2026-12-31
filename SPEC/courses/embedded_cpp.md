@@ -13,52 +13,52 @@ C++ for constrained systems and miltech stack: memory, CMake, networking, FreeRT
 
 ### `miltech-intro` — MilTech intro · C++
 
-- `ec-miltech-path` — C++ specifics in Military Tech (6 exercises)
-- `ec-types-ops` — Types, operators, conditions, bitmap (6 exercises)
-- `ec-loops-fn` — Loops, functions, main event loop (5 exercises)
-- `ec-determinism-logs` — Determinism, logs, coding standards (5 exercises)
+- `ec-miltech-path` — C++ specifics in Military Tech (7 exercises, including an introductory concept card)
+- `ec-types-ops` — Types, operators, conditions, bitmap (7 exercises, including an introductory concept card)
+- `ec-loops-fn` — Loops, functions, main event loop (6 exercises, including an introductory concept card)
+- `ec-determinism-logs` — Determinism, logs, coding standards (6 exercises, including an introductory concept card)
 - `ec-intro-exam` — Exam: intro [exam] (7 exercises)
 
 ### `memory` — Memory & structures
 
-- `ec-arrays-ptr` — Arrays, strings, pointers (5 exercises)
-- `ec-struct-align` — Structs, enum, union, alignment (5 exercises)
-- `ec-endian-pack` — Endianness, packed layout, ownership (5 exercises)
+- `ec-arrays-ptr` — Arrays, strings, pointers (6 exercises, including an introductory concept card)
+- `ec-struct-align` — Structs, enum, union, alignment (6 exercises, including an introductory concept card)
+- `ec-endian-pack` — Endianness, packed layout, ownership (6 exercises, including an introductory concept card)
 - `ec-mem-exam` — Exam: memory [exam] (7 exercises)
 
 ### `resources` — Resources & I/O
 
-- `ec-files-threads` — Files and multithreading (5 exercises)
-- `ec-heap-raii` — Dynamic memory & RAII (4 exercises)
-- `ec-ownership-patterns` — Ownership patterns · no-leak habits (5 exercises)
+- `ec-files-threads` — Files and multithreading (6 exercises, including an introductory concept card)
+- `ec-heap-raii` — Dynamic memory & RAII (5 exercises, including an introductory concept card)
+- `ec-ownership-patterns` — Ownership patterns · no-leak habits (6 exercises, including an introductory concept card)
 - `ec-res-exam` — Exam: resources [exam] (6 exercises)
 
 ### `linux-dev` — Linux · Bash · Git
 
-- `ec-linux-bash` — Linux FS, terminal, bash (5 exercises)
-- `ec-containers-git` — Containers & Git (4 exercises)
-- `ec-field-deploy` — Field deploy · logs · transfer (5 exercises)
+- `ec-linux-bash` — Linux FS, terminal, bash (6 exercises, including an introductory concept card)
+- `ec-containers-git` — Containers & Git (5 exercises, including an introductory concept card)
+- `ec-field-deploy` — Field deploy · logs · transfer (6 exercises, including an introductory concept card)
 - `ec-linux-exam` — Exam: linux/git [exam] (6 exercises)
 
 ### `oop-stl` — OOP · templates · STL
 
-- `ec-oop-basics` — Classes, encapsulation, virtual (4 exercises)
-- `ec-templates-stl` — Templates, vector, smart pointers (5 exercises)
-- `ec-drivers-poly` — Driver interfaces · complexity (5 exercises)
+- `ec-oop-basics` — Classes, encapsulation, virtual (5 exercises, including an introductory concept card)
+- `ec-templates-stl` — Templates, vector, smart pointers (6 exercises, including an introductory concept card)
+- `ec-drivers-poly` — Driver interfaces · complexity (6 exercises, including an introductory concept card)
 - `ec-oop-exam` — Exam: OOP/STL [exam] (6 exercises)
 
 ### `toolchain` — CMake · debug · tests
 
-- `ec-cmake-build` — Build: stages, make, CMake (4 exercises)
-- `ec-debug-test` — GDB, sanitizers, GTest, clean code (4 exercises)
-- `ec-ci-firmware` — CI · golden tests · static analysis (5 exercises)
+- `ec-cmake-build` — Build: stages, make, CMake (5 exercises, including an introductory concept card)
+- `ec-debug-test` — GDB, sanitizers, GTest, clean code (5 exercises, including an introductory concept card)
+- `ec-ci-firmware` — CI · golden tests · static analysis (6 exercises, including an introductory concept card)
 - `ec-tool-exam` — Exam: toolchain [exam] (6 exercises)
 
 ### `networking` — Protocols · UDP/TCP
 
-- `ec-osi-serial` — OSI, serialization, CRC (4 exercises)
-- `ec-udp-tcp` — UDP vs TCP, sockets (5 exercises)
-- `ec-framing-seq` — Framing · sequence · retransmit (5 exercises)
+- `ec-osi-serial` — OSI, serialization, CRC (5 exercises, including an introductory concept card)
+- `ec-udp-tcp` — UDP vs TCP, sockets (6 exercises, including an introductory concept card)
+- `ec-framing-seq` — Framing · sequence · retransmit (6 exercises, including an introductory concept card)
 - `ec-net-exam` — Exam: networking [exam] (7 exercises)
 
 ### `miltech-checkpoint` — Checkpoint · mid exam
@@ -67,74 +67,74 @@ C++ for constrained systems and miltech stack: memory, CMake, networking, FreeRT
 
 ### `qt-qml` — Qt · QML · MVC
 
-- `ec-qt-arch` — Qt: signals/slots, event loop (4 exercises)
-- `ec-qml-mvc` — QML, data models, MVC (4 exercises)
-- `ec-ops-hmi` — Operator HMI · signal storms (5 exercises)
+- `ec-qt-arch` — Qt: signals/slots, event loop (5 exercises, including an introductory concept card)
+- `ec-qml-mvc` — QML, data models, MVC (5 exercises, including an introductory concept card)
+- `ec-ops-hmi` — Operator HMI · signal storms (6 exercises, including an introductory concept card)
 - `ec-qt-exam` — Exam: Qt/QML [exam] (6 exercises)
 
 ### `ros2` — ROS 2
 
-- `ec-ros-nodes` — Nodes, topics, services (4 exercises)
-- `ec-ros-launch` — Launch, params, bags (4 exercises)
-- `ec-ros-qos-life` — QoS · lifecycle · separation (5 exercises)
+- `ec-ros-nodes` — Nodes, topics, services (5 exercises, including an introductory concept card)
+- `ec-ros-launch` — Launch, params, bags (5 exercises, including an introductory concept card)
+- `ec-ros-qos-life` — QoS · lifecycle · separation (6 exercises, including an introductory concept card)
 - `ec-ros-exam` — Exam: ROS 2 [exam] (6 exercises)
 
 ### `embedded-rtos` — MCU · peripheral · FreeRTOS
 
-- `ec-mcu-arch` — MCU architecture, registers, IRQ (4 exercises)
-- `ec-periph-rtos` — UART/I2C/SPI · FreeRTOS (4 exercises)
-- `ec-watchdog-sync` — Watchdog · ISR vs task · priorities (6 exercises)
+- `ec-mcu-arch` — MCU architecture, registers, IRQ (5 exercises, including an introductory concept card)
+- `ec-periph-rtos` — UART/I2C/SPI · FreeRTOS (5 exercises, including an introductory concept card)
+- `ec-watchdog-sync` — Watchdog · ISR vs task · priorities (7 exercises, including an introductory concept card)
 - `ec-emb-exam` — Exam: embedded/RTOS [exam] (7 exercises)
 
 ### `uav-stack` — SBC · drones · MAVLink
 
-- `ec-sbc-roles` — SBC roles · flight stack (4 exercises)
-- `ec-mavlink-sim` — MAVLink · Gazebo/SITL/QGC (4 exercises)
-- `ec-failsafe-rates` — Failsafe concepts · message rates (5 exercises)
+- `ec-sbc-roles` — SBC roles · flight stack (5 exercises, including an introductory concept card)
+- `ec-mavlink-sim` — MAVLink · Gazebo/SITL/QGC (5 exercises, including an introductory concept card)
+- `ec-failsafe-rates` — Failsafe concepts · message rates (6 exercises, including an introductory concept card)
 - `ec-uav-exam` — Exam: UAV stack [exam] (6 exercises)
 
 ### `safety-reliability` — Safety · reliability
 
-- `ec-watchdog-bit` — Watchdog · BIT · self-test (4 exercises)
-- `ec-failsafe-fmea` — Fail-safe modes · FMEA-light (4 exercises)
-- `ec-safe-coding` — Safe coding habits for field (4 exercises)
+- `ec-watchdog-bit` — Watchdog · BIT · self-test (5 exercises, including an introductory concept card)
+- `ec-failsafe-fmea` — Fail-safe modes · FMEA-light (5 exercises, including an introductory concept card)
+- `ec-safe-coding` — Safe coding habits for field (5 exercises, including an introductory concept card)
 - `ec-safety-exam` — Exam: safety [exam] (6 exercises)
 
 ### `datalink-ops` — Data-link · ops
 
-- `ec-link-quality` — Link quality · RSSI concepts (4 exercises)
-- `ec-rate-budget` — Rate limits · bandwidth budget (4 exercises)
-- `ec-duty-cycle` — Duty cycle · fairness · queues (4 exercises)
+- `ec-link-quality` — Link quality · RSSI concepts (5 exercises, including an introductory concept card)
+- `ec-rate-budget` — Rate limits · bandwidth budget (5 exercises, including an introductory concept card)
+- `ec-duty-cycle` — Duty cycle · fairness · queues (5 exercises, including an introductory concept card)
 - `ec-datalink-exam` — Exam: datalink [exam] (6 exercises)
 
 ### `mission-autonomy` — Mission · autonomy basics
 
-- `ec-waypoints` — Waypoints · path following (4 exercises)
-- `ec-state-machine` — Mission state machine (4 exercises)
-- `ec-geofence-sim` — Safety boundaries · sim validation (4 exercises)
+- `ec-waypoints` — Waypoints · path following (5 exercises, including an introductory concept card)
+- `ec-state-machine` — Mission state machine (5 exercises, including an introductory concept card)
+- `ec-geofence-sim` — Safety boundaries · sim validation (5 exercises, including an introductory concept card)
 - `ec-mission-exam` — Exam: mission [exam] (6 exercises)
 
 ### `safety_critical_scenarios` — Scenario: Embedded Safety & Fault Debugging
 
-- `cpp-scen-watchdog-and-isr` — Safe ISR execution & Watchdog refresh (3 exercises)
-- `cpp-scen-buffer-overflow-safety` — Buffer overflow prevention in telemetry buffers (2 exercises)
-- `cpp-scen-failsafe-state-machine` — Fail-safe state machine & link loss emergency (2 exercises)
+- `cpp-scen-watchdog-and-isr` — Safe ISR execution & Watchdog refresh (4 exercises, including an introductory concept card)
+- `cpp-scen-buffer-overflow-safety` — Buffer overflow prevention in telemetry buffers (3 exercises, including an introductory concept card)
+- `cpp-scen-failsafe-state-machine` — Fail-safe state machine & link loss emergency (3 exercises, including an introductory concept card)
 - `cpp-safe-exam` — Exam: embedded safety & debugging [exam] (6 exercises)
 
 ### `debug_simulation_boundaries` — Debugging & Simulation vs Hardware
 
-- `ec-host-sim-vs-mcu` — Host / Browser Simulation vs Target Hardware (2 exercises)
-- `ec-sanitizers-gdb` — Compiler Warnings, Sanitizers & GDB Workflows (2 exercises)
+- `ec-host-sim-vs-mcu` — Host / Browser Simulation vs Target Hardware (3 exercises, including an introductory concept card)
+- `ec-sanitizers-gdb` — Compiler Warnings, Sanitizers & GDB Workflows (3 exercises, including an introductory concept card)
 - `ec-dsb-exam` — Checkpoint: Debugging & Simulation Boundaries [exam] (6 exercises)
 
 ### `systems-capstone` — Systems · capstone
 
-- `ec-video-crypto` — Video concepts · crypto basics (4 exercises)
-- `ec-pid-control` — PID control intro (6 exercises)
-- `ec-project-ringbuf` — Project: ring buffer (1 exercises)
-- `ec-project-packet` — Project: framed packet (1 exercises)
-- `ec-capstone-telemetry` — Capstone: telemetry packet + sim step (1 exercises)
-- `ec-filters-rate` — Filters · moving average · rate limit (4 exercises)
+- `ec-video-crypto` — Video concepts · crypto basics (5 exercises, including an introductory concept card)
+- `ec-pid-control` — PID control intro (7 exercises, including an introductory concept card)
+- `ec-project-ringbuf` — Project: ring buffer (2 exercises, including an introductory concept card)
+- `ec-project-packet` — Project: framed packet (2 exercises, including an introductory concept card)
+- `ec-capstone-telemetry` — Capstone: telemetry packet + sim step (2 exercises, including an introductory concept card)
+- `ec-filters-rate` — Filters · moving average · rate limit (5 exercises, including an introductory concept card)
 - `ec-cap-exam` — Final Embedded C++ exam [exam] (12 exercises)
 
 ## Depth now
