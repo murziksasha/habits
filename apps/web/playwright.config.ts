@@ -21,8 +21,18 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "on-first-retry",
-    ...devices["Desktop Chrome"],
   },
+  projects: [
+    {
+      name: "desktop",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "mobile",
+      testMatch: /learning-path\.spec\.ts/,
+      use: { ...devices["Pixel 7"] },
+    },
+  ],
   snapshotPathTemplate: "{testDir}/__snapshots__/{testFileName}/{arg}{ext}",
   // Assume dev servers already running (pnpm dev). Set PLAYWRIGHT_WEB_SERVER=1 to auto-start.
   webServer: process.env.PLAYWRIGHT_WEB_SERVER

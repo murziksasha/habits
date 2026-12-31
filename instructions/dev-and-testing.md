@@ -82,3 +82,9 @@ pnpm dev     # turbo run dev --parallel
 - Не утверждать, что тесты/сборка прошли, без вывода команды.
 - Максимум 2 автоматические попытки исправить одно падение, дальше — откат и отчёт (`AGENTS.md`).
 - Windows/PowerShell: команды соединяются `;`, не `&&`.
+
+### E2E основного учебного пути (UK/EN, desktop + mobile)
+
+```bash
+pnpm --filter @eduforge/web exec playwright test e2e/learning-path.spec.ts
+```

@@ -96,3 +96,7 @@ jobs:
         run: pnpm --filter @eduforge/web exec playwright test e2e/smoke.spec.ts --grep "landing|pricing|courses catalog|register|login admin|review inbox|openapi"
         env:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+      - name: E2E learning path (UK/EN, desktop + mobile)
+        run: pnpm --filter @eduforge/web exec playwright test e2e/learning-path.spec.ts
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
