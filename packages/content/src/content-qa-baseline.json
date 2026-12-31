@@ -63,7 +63,7 @@
     },
     "embedded_cpp": {
       "exactDuplicateExercises": 4,
-      "lessonsWithoutConcept": 54,
+      "lessonsWithoutConcept": 0,
       "lessonsWithFewExercises": 7,
       "unitsWithoutExam": 0
     },
@@ -141,7 +141,7 @@
     },
     "programming": {
       "exactDuplicateExercises": 0,
-      "lessonsWithoutConcept": 54,
+      "lessonsWithoutConcept": 0,
       "lessonsWithFewExercises": 19,
       "unitsWithoutExam": 0
     },
@@ -176,10 +176,10 @@
       "unitsWithoutExam": 0
     },
     "speed_reading": {
-      "exactDuplicateExercises": 0,
-      "lessonsWithoutConcept": 9,
-      "lessonsWithFewExercises": 50,
-      "unitsWithoutExam": 6
+      "exactDuplicateExercises": 11,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
     },
     "sql_fundamentals": {
       "exactDuplicateExercises": 2,
@@ -200,10 +200,10 @@
       "unitsWithoutExam": 0
     },
     "typing": {
-      "exactDuplicateExercises": 0,
-      "lessonsWithoutConcept": 78,
-      "lessonsWithFewExercises": 78,
-      "unitsWithoutExam": 5
+      "exactDuplicateExercises": 29,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
     },
     "web_accessibility": {
       "exactDuplicateExercises": 0,
