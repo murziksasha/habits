@@ -45,6 +45,7 @@ import { expandFoundationTransfer } from "./expansion/foundation-transfer.js";
 import { expandAppliedCapstones } from "./expansion/applied-capstones.js";
 import { expandCourseProjectsWebApi } from "./expansion/course-projects-web-api.js";
 import { expandCourseProjectsAiCore } from "./expansion/course-projects-ai-core.js";
+import { expandCourseProjectsSecProdQa } from "./expansion/course-projects-sec-prod-qa.js";
 import { expandAiStackCapstones } from "./expansion/ai-stack-capstones.js";
 import { expandCoreTransfer } from "./expansion/core-transfer.js";
 import { expandTyping } from "./expansion/typing-exp.js";
@@ -94,7 +95,7 @@ export const programmingContent = normalizeCourseLocales(attachConceptCards(expa
 export const typescriptContent = normalizeCourseLocales(expandCoreTransfer(expandTypescript(typescriptRaw)));
 export const htmlSemanticsContent = normalizeCourseLocales(expandCoreTransfer(expandHtmlSemantics(htmlSemanticsRaw)));
 export const cssLayoutContent = normalizeCourseLocales(expandCoreTransfer(expandCssLayout(cssLayoutRaw)));
-export const qaTheoryContent = normalizeCourseLocales(expandCoreTransfer(expandQaTheory(qaTheoryRaw)));
+export const qaTheoryContent = normalizeCourseLocales(expandCourseProjectsSecProdQa(expandCoreTransfer(expandQaTheory(qaTheoryRaw))));
 export const jsFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandJsFundamentals(jsFundamentalsRaw)));
 export const reactFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandReactFundamentals(reactFundamentalsRaw)));
 export const sqlFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandSqlFundamentals(sqlFundamentalsRaw)));
@@ -111,8 +112,8 @@ export const aiDevelopmentContent = normalizeCourseLocales(expandAiStackCapstone
 export const pythonForAiContent = normalizeCourseLocales(expandCourseProjectsAiCore(expandAiStackCapstones(expandPythonForAi(pythonForAiRaw))));
 export const agenticSystemsContent = normalizeCourseLocales(expandCourseProjectsAiCore(expandAiStackCapstones(expandAgenticSystems(agenticSystemsRaw))));
 export const llmopsContent = normalizeCourseLocales(expandCourseProjectsAiCore(expandAiStackCapstones(expandLlmops(llmopsRaw))));
-export const aiSecurityContent = normalizeCourseLocales(expandAiStackCapstones(expandAiSecurity(aiSecurityRaw)));
-export const aiProductContent = normalizeCourseLocales(expandAiStackCapstones(expandAiProduct(aiProductRaw)));
+export const aiSecurityContent = normalizeCourseLocales(expandCourseProjectsSecProdQa(expandAiStackCapstones(expandAiSecurity(aiSecurityRaw))));
+export const aiProductContent = normalizeCourseLocales(expandCourseProjectsSecProdQa(expandAiStackCapstones(expandAiProduct(aiProductRaw))));
 export const nextjsFullstackContent = normalizeCourseLocales(expandCoreTransfer(expandNextjsFullstack(nextjsFullstackRaw)));
 export const appliedAlgorithmsContent = normalizeCourseLocales(expandCoreTransfer(expandAppliedAlgorithms(appliedAlgorithmsRaw)));
 export const goFundamentalsContent = normalizeCourseLocales(expandAppliedCapstones(goFundamentalsRaw));

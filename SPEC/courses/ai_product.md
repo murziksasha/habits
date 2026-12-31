@@ -11,6 +11,10 @@ Recommended next: `devops`
 
 Routing between strong hosted models, local models, and plain Python; turning business requests into boundaries, inputs, and explicit failure criteria; approve/edit/undo HITL patterns; empty/"I don't know" UX and lightweight evals; and a small support-agent design review.
 
+## Local Practice Pack
+
+- **Milestone 22 (`forgeboard-m22-ai-product` v1.0.0)** on lesson `ap-forgeboard-capstone-lab` — `/labs/forgeboard-m22-ai-product-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `ap_route` — Routing: Strong Hosted Model vs Local Model vs Plain Python
@@ -35,6 +39,7 @@ Routing between strong hosted models, local models, and plain Python; turning bu
 
 - `ap-fl-modes` — Designing First-Class Empty, Wrong, and "I Don't Know" States (4 exercises, including a concept card)
 - `ap-fl-evals` — Lightweight Evals a Product Owner Can Run Without a Platform (4 exercises, including a concept card)
+- `ap-mid-project-handoff-prd` — Mini-project: AI Feature Failure-Mode Map & Escalation Thresholds (4 exercises)
 - `ap-fl-exam` — Checkpoint: Failure Modes and Product Evals [exam] (3 exercises)
 
 ### `ap_capstone` — Capstone: Design Review of a Small Support Agent
