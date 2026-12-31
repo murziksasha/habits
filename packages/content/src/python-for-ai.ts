@@ -1,6 +1,7 @@
 import type { CourseContent } from "./types.js";
 import {
   codeFill,
+  codeJudge,
   codeOrderAuto,
   codeRead,
   exam,
@@ -47,7 +48,7 @@ const pyValues = unit(
           "Check explicitly whether `stop` is missing (`None` identity check)",
           "python",
           "stop_seq = cfg.get(\"stop\")\nif stop_seq ___ None:\n    stop_seq = []",
-          ["is"],
+          ["is", "=="],
           true,
           why(
             "Синглтон `None` у Python завжди порівнюють через `is None` / `is not None`, а не `==`.",
@@ -153,7 +154,7 @@ const pyValues = unit(
           "Check that `reply` is NOT `None`",
           "python",
           "if reply ___ None:\n    return reply.strip()",
-          ["is not"],
+          ["is not", "!="],
           true,
         ),
         mcq(
@@ -168,6 +169,24 @@ const pyValues = unit(
           ],
           0,
         ),
+        { ...mcq(
+          "py-v-e4",
+          "Чому для перевірки відсутності значення в Python використовують `if x is None:`, а не `if not x:`?",
+          "Why use `if x is None:` rather than `if not x:` when checking for an omitted parameter in Python?",
+          [
+            "`if not x` відкидає також валідні falsy-значення `0`, `0.0`, `\"\"` і `[]`",
+            "`is None` працює швидше лише для рядків",
+            "`not x` викликає `SyntaxError` для чисел",
+            "`None` у Python є числом `0`",
+          ],
+          0,
+          why("Валідні значення `0` або порожній рядок не повинні підмінятися значенням за замовчуванням.", "Valid values like `0` or `\"\"` must not be silently replaced by defaults."),
+        ), optionsEn: [
+          "`if not x` also treats valid falsy values `0`, `0.0`, `\"\"`, and `[]` as missing",
+          "`is None` is faster only for strings",
+          "`not x` raises `SyntaxError` for numbers",
+          "`None` in Python equals `0`",
+        ] },
       ],
     ),
   ],
@@ -337,6 +356,14 @@ const pyCollections = unit(
           ],
           0,
         ),
+        { ...mcq(
+          "py-c-e4",
+          "Яка складність перевірки `item_id in seen_ids`, якщо `seen_ids` — це `set` замість `list`?",
+          "What is the average time complexity of `item_id in seen_ids` when `seen_ids` is a `set` instead of a `list`?",
+          ["O(1)", "O(N)", "O(N^2)", "O(N log N)"],
+          0,
+          why("Множина (`set`) використовує хеш-таблицю для O(1) перевірки належності.", "A Python `set` uses a hash table for O(1) average membership checks."),
+        ), optionsEn: ["O(1)", "O(N)", "O(N^2)", "O(N log N)"] },
       ],
     ),
   ],
@@ -495,6 +522,24 @@ const pyFunctions = unit(
           ],
           0,
         ),
+        { ...mcq(
+          "py-f-e4",
+          "Навіщо в Python писати `raise ValueError(\"bad_cfg\") from exc` усередині `except`?",
+          "Why write `raise ValueError(\"bad_cfg\") from exc` inside an `except` block in Python?",
+          [
+            "Зберігає ланцюжок першопричини винятку (`__cause__`) для налагодження, формуючи чистий контракт помилки",
+            "Приховує весь стектрейс",
+            "Автоматично ігнорує виняток",
+            "Перетворює `ValueError` на `200 OK`",
+          ],
+          0,
+          why("Exception chaining (`from exc`) зберігає першопричину для логів, не ламаючи доменний тип помилки.", "Exception chaining (`from exc`) preserves root cause context while raising a clean domain error."),
+        ), optionsEn: [
+          "Preserves the original exception cause (`__cause__`) for debugging while exposing a clean domain error",
+          "Hides the entire stack trace",
+          "Automatically ignores the exception",
+          "Turns `ValueError` into `200 OK`",
+        ] },
       ],
     ),
   ],
@@ -647,6 +692,24 @@ const pyDataIo = unit(
           ],
           0,
         ),
+        { ...mcq(
+          "py-d-e4",
+          "Чому після `json.loads(raw)` варто перевіряти структуру (`isinstance(data, dict)` або Pydantic/dataclass-схему)?",
+          "Why validate structure (`isinstance(data, dict)` or a Pydantic schema) right after `json.loads(raw)`?",
+          [
+            "`json.loads` може повернути рядок, список або `None`, що спричинить `TypeError`/`KeyError` далі в пайплайні",
+            "`json.loads` не підтримує UTF-8",
+            "JSON завжди повертає `tuple`",
+            "Без цього Python не імпортує `json`",
+          ],
+          0,
+          why("Ранна перевірка схеми перетворює непередбачувану відповідь моделі на чітку помилку контракту.", "Early schema validation turns unpredictable model output into a clear contract error."),
+        ), optionsEn: [
+          "`json.loads` can return a string, list, or `None`, causing `TypeError`/`KeyError` downstream",
+          "`json.loads` does not support UTF-8",
+          "JSON always returns a `tuple`",
+          "Without it Python cannot import `json`",
+        ] },
       ],
     ),
   ],
@@ -803,6 +866,24 @@ const pyAsync = unit(
           ],
           0,
         ),
+        { ...mcq(
+          "py-a-e4",
+          "Як обмежити кількість одночасних async HTTP-викликів (наприклад, до 5) у `asyncio`?",
+          "How do you cap concurrent async HTTP calls (e.g., to 5) in `asyncio`?",
+          [
+            "Використати `asyncio.Semaphore(5)` навколо викликів",
+            "Викликати `time.sleep(5)` у кожній корутині",
+            "Прибрати `await` перед функцією",
+            "Запустити `os.fork()` у циклі",
+          ],
+          0,
+          why("`asyncio.Semaphore(n)` обмежує конкурентність без блокування event loop.", "`asyncio.Semaphore(n)` bounds concurrency without blocking the event loop."),
+        ), optionsEn: [
+          "Wrap calls with `asyncio.Semaphore(5)`",
+          "Call `time.sleep(5)` in each coroutine",
+          "Remove `await` before the function",
+          "Call `os.fork()` in a loop",
+        ] },
       ],
     ),
   ],
@@ -864,6 +945,35 @@ const pyReview = unit(
           "if ___(raw) > MAX_CHARS:\n    raise ValueError(\"input_too_large\")",
           ["len"],
           true,
+        ),
+        codeJudge(
+          "py-r4-judge",
+          "Вхідні дані: функція safe_read(stream, max_chars=1000). Очікуваний результат: зчитування не більше max_chars символів та вивід «OK: 5 chars read». Обов'язкові елементи: def safe_read, read, max_chars. Обмеження: поведінковий режим виконує скрипт Python у пісочниці Docker; текстовий режим перевіряє код статично без запуску.",
+          "Input: safe_read(stream, max_chars=1000) function. Expected output: reads at most max_chars characters and prints 'OK: 5 chars read'. Mandatory elements: def safe_read, read, max_chars. Validation limits: behavior mode executes Python script in Docker sandbox; text mode statically checks code without execution.",
+          "python",
+          `import io
+
+def safe_read(stream, max_chars: int = 1000) -> str:
+    chunk = stream.read(max_chars + 1)
+    if len(chunk) > max_chars:
+        raise ValueError("input_too_large")
+    return chunk
+
+stream = io.StringIO("hello")
+result = safe_read(stream, 1000)
+print(f"OK: {len(result)} chars read")
+`,
+          [
+            { type: "stdout_contains", value: "OK: 5 chars read" },
+            { type: "exit_code", value: 0 },
+          ],
+          {
+            checkMode: "both",
+            accepted: ["def safe_read", "safe_read", "OK: 5 chars read"],
+            requiredSource: ["def safe_read", "read"],
+            limitationsUk: "Поведінковий режим запускає Python в ізольованому контейнері Docker. Текстовий режим перевіряє сигнатуру та виклики без виконання.",
+            limitationsEn: "Behavior mode runs Python in an isolated Docker container. Text mode inspects signatures and calls statically.",
+          },
         ),
       ],
       { baseXp: 26 },
@@ -961,6 +1071,24 @@ const pyReview = unit(
           ],
           0,
         ),
+        { ...mcq(
+          "py-r-e4",
+          "Чому `with open(path, encoding=\"utf-8\") as f:` краще за `open(path).read()`?",
+          "Why is `with open(path, encoding=\"utf-8\") as f:` better than `open(path).read()`?",
+          [
+            "Гарантує закриття файлового дескриптора навіть при винятку та явно фіксує кодування UTF-8",
+            "Читає файл швидше в 1000 разів",
+            "Дозволяє відкривати неіснуючі файли без помилки",
+            "Автоматично парсить JSON",
+          ],
+          0,
+          why("Контекст-менеджер `with` запобігає витоку дескрипторів, а явне `encoding=\"utf-8\"` захищає від локалі ОС.", "The `with` context manager prevents descriptor leaks, and explicit `encoding=\"utf-8\"` avoids OS-locale bugs."),
+        ), optionsEn: [
+          "Guarantees the file descriptor closes even on error and sets UTF-8 encoding explicitly",
+          "Reads files 1,000x faster",
+          "Allows opening missing files without error",
+          "Automatically parses JSON",
+        ] },
       ],
     ),
   ],

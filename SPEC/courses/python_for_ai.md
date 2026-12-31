@@ -3,7 +3,7 @@
 Slug: `python_for_ai`
 Group: deep
 Hub: `/python-for-ai`
-Freemium: first 5 non-exam lesson(s) open without Pro.
+Access: Free for every account (no Pro, trial, or paywall).
 Prerequisites: `programming`
 Recommended next: `agentic_systems`, `typescript`
 
@@ -15,19 +15,19 @@ Read and repair agent-style Python: values, collections, typed functions, JSON/H
 
 ### `py_values` — Values, Booleans, None, and f-strings
 
-- `py-val-bindings` — Bindings, Truthiness, Zero vs None [free] (3 exercises)
-- `py-val-fstrings` — f-strings, Brace Escaping, and Safe Formatting [free] (3 exercises)
+- `py-val-bindings` — Bindings, Truthiness, Zero vs None (3 exercises)
+- `py-val-fstrings` — f-strings, Brace Escaping, and Safe Formatting (3 exercises)
 - `py-val-exam` — Checkpoint: Values, Booleans, and f-strings [exam] (3 exercises)
 
 ### `py_collections` — Lists, Dicts, Sets, and Comprehensions
 
-- `py-col-dicts-sets` — Safe Dict Access and Deduplication with Sets [free] (3 exercises)
-- `py-col-comprehensions` — Comprehensions Without Mutating While Iterating [free] (3 exercises)
+- `py-col-dicts-sets` — Safe Dict Access and Deduplication with Sets (3 exercises)
+- `py-col-comprehensions` — Comprehensions Without Mutating While Iterating (3 exercises)
 - `py-col-exam` — Checkpoint: Python Collections [exam] (3 exercises)
 
 ### `py_functions` — Functions, Exceptions, and Type Hints as Contracts
 
-- `py-fn-contracts` — Type Hints as a Contract for the Next Reader [free] (3 exercises)
+- `py-fn-contracts` — Type Hints as a Contract for the Next Reader (3 exercises)
 - `py-fn-exceptions` — Specific Exceptions Without Silent Swallowing (3 exercises)
 - `py-fn-exam` — Checkpoint: Functions and Exceptions [exam] (3 exercises)
 
@@ -51,9 +51,9 @@ Read and repair agent-style Python: values, collections, typed functions, JSON/H
 
 ## Depth now
 
-- Units: 9
-- Lessons: 27
-- Exams: 9
+- Units: 10
+- Lessons: 30
+- Exams: 10
 - Free non-exam lessons: 5
 - Exercise types in seed: code_fill, code_order, code_read, match, mcq
 
@@ -66,3 +66,6 @@ New units:
 - `py_typing_contracts` — Annotations, protocols, and data contracts (3 lessons including exam)
 - `py_packaging_env` — Environments, dependencies, and a reproducible run (3 lessons including exam)
 - `py_pydantic_io` — Pydantic at the boundaries and safe text splitting (3 lessons including exam)
+- `py_applied_support_parser` — Validate JSON and bound async calls in a support request handler (3 lessons including exam)
+
+References: [Python JSON decoding](https://docs.python.org/3/library/json.html) and [asyncio timeouts](https://docs.python.org/3/library/asyncio-task.html#asyncio.wait_for).

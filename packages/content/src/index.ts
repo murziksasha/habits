@@ -1,3 +1,4 @@
+import { applyChessUpgrade } from "./chess-upgrade/index.js";
 import { englishContent as englishRaw } from "./english.js";
 import { chessContent as chessRaw } from "./chess.js";
 import { typingContent as typingRaw } from "./typing.js";
@@ -33,12 +34,17 @@ import { webAccessibilityContent as webAccessibilityRaw } from "./web-accessibil
 import { restApiDesignContent as restApiDesignRaw } from "./rest-api-design.js";
 import { frontendPerformanceContent as frontendPerformanceRaw } from "./frontend-performance.js";
 import { browserWebApisContent as browserWebApisRaw } from "./browser-web-apis.js";
+import { electricalEngineeringContent as electricalEngineeringRaw } from "./electrical-engineering/index.js";
 import type { CourseContent } from "./types.js";
 import { normalizeCourseLocales } from "./locale-normalize.js";
 import { expandEnglish } from "./expansion/english-exp.js";
 import { expandEnglishDeep } from "./expansion/english-deep.js";
 import { expandChess } from "./expansion/chess-exp.js";
 import { expandChessDeep } from "./expansion/chess-deep.js";
+import { expandFoundationTransfer } from "./expansion/foundation-transfer.js";
+import { expandAppliedCapstones } from "./expansion/applied-capstones.js";
+import { expandAiStackCapstones } from "./expansion/ai-stack-capstones.js";
+import { expandCoreTransfer } from "./expansion/core-transfer.js";
 import { expandTyping } from "./expansion/typing-exp.js";
 import { expandSpeedReading } from "./expansion/speed-reading-exp.js";
 import { expandLogic } from "./expansion/logic-exp.js";
@@ -69,41 +75,42 @@ import { expandNextjsFullstack } from "./expansion/nextjs-fullstack-exp.js";
 import { expandAppliedAlgorithms } from "./expansion/applied-algorithms-exp.js";
 
 /** Skill tracks: promptEn filled via skill-prompt-en map when missing in source. */
-export const englishContent = normalizeCourseLocales(expandEnglishDeep(expandEnglish(englishRaw)));
-export const chessContent = normalizeCourseLocales(expandChessDeep(expandChess(chessRaw)));
-export const typingContent = normalizeCourseLocales(expandTyping(typingRaw));
-export const speedReadingContent = normalizeCourseLocales(expandSpeedReading(speedReadingRaw));
-export const logicContent = normalizeCourseLocales(expandLogic(logicRaw));
-export const programmingContent = normalizeCourseLocales(expandProgramming(programmingRaw));
-export const typescriptContent = normalizeCourseLocales(expandTypescript(typescriptRaw));
-export const htmlSemanticsContent = normalizeCourseLocales(expandHtmlSemantics(htmlSemanticsRaw));
-export const cssLayoutContent = normalizeCourseLocales(expandCssLayout(cssLayoutRaw));
-export const qaTheoryContent = normalizeCourseLocales(expandQaTheory(qaTheoryRaw));
-export const jsFundamentalsContent = normalizeCourseLocales(expandJsFundamentals(jsFundamentalsRaw));
-export const reactFundamentalsContent = normalizeCourseLocales(expandReactFundamentals(reactFundamentalsRaw));
-export const sqlFundamentalsContent = normalizeCourseLocales(expandSqlFundamentals(sqlFundamentalsRaw));
-export const nodeFundamentalsContent = normalizeCourseLocales(expandNodeFundamentals(nodeFundamentalsRaw));
-export const expressFundamentalsContent = normalizeCourseLocales(expandExpressFundamentals(expressFundamentalsRaw));
-export const embeddedCppContent = normalizeCourseLocales(expandEmbeddedCpp(embeddedCppRaw));
-export const sysadminContent = normalizeCourseLocales(expandSysadmin(sysadminRaw));
+export const englishContent = normalizeCourseLocales(expandFoundationTransfer(expandEnglishDeep(expandEnglish(englishRaw))));
+export const chessContent = normalizeCourseLocales(applyChessUpgrade(expandFoundationTransfer(expandChessDeep(expandChess(chessRaw)))));
+export const typingContent = normalizeCourseLocales(expandFoundationTransfer(expandTyping(typingRaw)));
+export const speedReadingContent = normalizeCourseLocales(expandFoundationTransfer(expandSpeedReading(speedReadingRaw)));
+export const logicContent = normalizeCourseLocales(expandFoundationTransfer(expandLogic(logicRaw)));
+export const programmingContent = normalizeCourseLocales(expandCoreTransfer(expandProgramming(programmingRaw)));
+export const typescriptContent = normalizeCourseLocales(expandCoreTransfer(expandTypescript(typescriptRaw)));
+export const htmlSemanticsContent = normalizeCourseLocales(expandCoreTransfer(expandHtmlSemantics(htmlSemanticsRaw)));
+export const cssLayoutContent = normalizeCourseLocales(expandCoreTransfer(expandCssLayout(cssLayoutRaw)));
+export const qaTheoryContent = normalizeCourseLocales(expandCoreTransfer(expandQaTheory(qaTheoryRaw)));
+export const jsFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandJsFundamentals(jsFundamentalsRaw)));
+export const reactFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandReactFundamentals(reactFundamentalsRaw)));
+export const sqlFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandSqlFundamentals(sqlFundamentalsRaw)));
+export const nodeFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandNodeFundamentals(nodeFundamentalsRaw)));
+export const expressFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandExpressFundamentals(expressFundamentalsRaw)));
+export const embeddedCppContent = normalizeCourseLocales(expandCoreTransfer(expandEmbeddedCpp(embeddedCppRaw)));
+export const sysadminContent = normalizeCourseLocales(expandCoreTransfer(expandSysadmin(sysadminRaw)));
 export const devopsContent = normalizeCourseLocales(expandDevops(devopsRaw));
-export const softwareTestingContent = normalizeCourseLocales(expandSoftwareTesting(softwareTestingRaw));
-export const postgresqlAppsContent = normalizeCourseLocales(expandPostgresqlApps(postgresqlAppsRaw));
-export const gitWorkflowsContent = normalizeCourseLocales(expandGitWorkflows(gitWorkflowsRaw));
-export const webSecurityContent = normalizeCourseLocales(expandWebSecurity(webSecurityRaw));
-export const aiDevelopmentContent = normalizeCourseLocales(expandAiDevelopment(aiDevelopmentRaw));
-export const pythonForAiContent = normalizeCourseLocales(expandPythonForAi(pythonForAiRaw));
-export const agenticSystemsContent = normalizeCourseLocales(expandAgenticSystems(agenticSystemsRaw));
-export const llmopsContent = normalizeCourseLocales(expandLlmops(llmopsRaw));
-export const aiSecurityContent = normalizeCourseLocales(expandAiSecurity(aiSecurityRaw));
-export const aiProductContent = normalizeCourseLocales(expandAiProduct(aiProductRaw));
-export const nextjsFullstackContent = normalizeCourseLocales(expandNextjsFullstack(nextjsFullstackRaw));
-export const appliedAlgorithmsContent = normalizeCourseLocales(expandAppliedAlgorithms(appliedAlgorithmsRaw));
-export const goFundamentalsContent = normalizeCourseLocales(goFundamentalsRaw);
-export const webAccessibilityContent = normalizeCourseLocales(webAccessibilityRaw);
-export const restApiDesignContent = normalizeCourseLocales(restApiDesignRaw);
-export const frontendPerformanceContent = normalizeCourseLocales(frontendPerformanceRaw);
-export const browserWebApisContent = normalizeCourseLocales(browserWebApisRaw);
+export const softwareTestingContent = normalizeCourseLocales(expandCoreTransfer(expandSoftwareTesting(softwareTestingRaw)));
+export const postgresqlAppsContent = normalizeCourseLocales(expandCoreTransfer(expandPostgresqlApps(postgresqlAppsRaw)));
+export const gitWorkflowsContent = normalizeCourseLocales(expandCoreTransfer(expandGitWorkflows(gitWorkflowsRaw)));
+export const webSecurityContent = normalizeCourseLocales(expandCoreTransfer(expandWebSecurity(webSecurityRaw)));
+export const aiDevelopmentContent = normalizeCourseLocales(expandAiStackCapstones(expandAiDevelopment(aiDevelopmentRaw)));
+export const pythonForAiContent = normalizeCourseLocales(expandAiStackCapstones(expandPythonForAi(pythonForAiRaw)));
+export const agenticSystemsContent = normalizeCourseLocales(expandAiStackCapstones(expandAgenticSystems(agenticSystemsRaw)));
+export const llmopsContent = normalizeCourseLocales(expandAiStackCapstones(expandLlmops(llmopsRaw)));
+export const aiSecurityContent = normalizeCourseLocales(expandAiStackCapstones(expandAiSecurity(aiSecurityRaw)));
+export const aiProductContent = normalizeCourseLocales(expandAiStackCapstones(expandAiProduct(aiProductRaw)));
+export const nextjsFullstackContent = normalizeCourseLocales(expandCoreTransfer(expandNextjsFullstack(nextjsFullstackRaw)));
+export const appliedAlgorithmsContent = normalizeCourseLocales(expandCoreTransfer(expandAppliedAlgorithms(appliedAlgorithmsRaw)));
+export const goFundamentalsContent = normalizeCourseLocales(expandAppliedCapstones(goFundamentalsRaw));
+export const webAccessibilityContent = normalizeCourseLocales(expandAppliedCapstones(webAccessibilityRaw));
+export const restApiDesignContent = normalizeCourseLocales(expandAppliedCapstones(restApiDesignRaw));
+export const frontendPerformanceContent = normalizeCourseLocales(expandAppliedCapstones(frontendPerformanceRaw));
+export const browserWebApisContent = normalizeCourseLocales(expandAppliedCapstones(browserWebApisRaw));
+export const electricalEngineeringContent = normalizeCourseLocales(electricalEngineeringRaw);
 
 export { FLASHCARD_DECKS } from "./flashcards.js";
 export type { CourseContent, UnitContent, LessonContent, Exercise } from "./types.js";
@@ -160,4 +167,7 @@ export const ALL_COURSE_CONTENTS: CourseContent[] = [
   restApiDesignContent,
   frontendPerformanceContent,
   browserWebApisContent,
+  electricalEngineeringContent,
 ];
+export { ENDGAME_DRILL_SPECS } from "./chess-upgrade/endgame-drills.js";
+export { REPERTOIRES } from "./chess-openings.js";

@@ -3,9 +3,9 @@
 Slug: `go_fundamentals`
 Group: deep
 Hub: `/go-fundamentals`
-Freemium: first 5 non-exam lesson(s) open without Pro.
+Access: Free for every account (no Pro, trial, or paywall).
 Prerequisites: `programming`
-Recommended next: `devops`
+Recommended next: `devops`, `web_security`
 
 ## What this course is
 
@@ -54,4 +54,12 @@ Packages, modules, types, slices, interfaces, goroutines, and testing — a bili
 - `go-embed-assets` — embed bakes static files into the binary: one file for deploy
 - `go-cross-build` — Cross-compilation and ldflags: one CI builds linux/amd64 without extra CGO
 - `go_tooling_release-exam` — Exam: Go builds [exam]
+
+### `go_applied_service` — Reliable HTTP service
+
+- `go-applied-request-boundary` — Bound request input and propagate cancellation (4 exercises)
+- `go-applied-shutdown` — Graceful shutdown and handler verification (4 exercises)
+- `go_applied_service-exam` — Exam: HTTP service [exam] (4 exercises)
+
+Reference for the HTTP API behavior: [Go `net/http`](https://pkg.go.dev/net/http).
 

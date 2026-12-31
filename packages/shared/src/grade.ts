@@ -5,6 +5,14 @@
 
 import { gradeExplanation, type ExplainKeyIdea } from "./explain.js";
 import { jsStaticPartialScore, runJsStaticAsserts, type JsStaticAssert } from "./js-static.js";
+import { gradeNumericAnswer } from "./numeric.js";
+import { checkEndgameGoal, gradePuzzleLine, type EndgameGoal, type PuzzleSpec } from "@eduforge/chess-core";
+
+/** Chess hint ladder: 0 none, 1 piece, 2 square. */
+export function clampHints(value: unknown): 0 | 1 | 2 {
+  const n = typeof value === "number" && Number.isFinite(value) ? Math.floor(value) : 0;
+  return n <= 0 ? 0 : n >= 2 ? 2 : 1;
+}
 
 export type GradeExercise = {
   id: string;
@@ -30,13 +38,56 @@ export type ProjectCheck = {
 };
 
 export function normText(s: string) {
-  return s.trim().toLowerCase().replace(/[.…!?]/g, "").replace(/\s+/g, " ");
+  let res = s
+    .trim()
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'")
+    .replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, "-")
+    .replace(/[.…!?]+$/g, "")
+    .replace(/[.…!?]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (
+    (res.startsWith('"') && res.endsWith('"') && res.length >= 2) ||
+    (res.startsWith("'") && res.endsWith("'") && res.length >= 2)
+  ) {
+    res = res.slice(1, -1).trim();
+  }
+  return res;
 }
 
-/** Light normalize for code: trim + collapse internal whitespace runs */
+/** Robust normalize for code: collapses whitespace, standardizes quotes, operator spacing, and trailing semicolons */
 export function normCode(s: string, caseSensitive: boolean) {
-  const t = s.trim().replace(/\s+/g, " ");
-  return caseSensitive ? t : t.toLowerCase();
+  let t = s.trim();
+  if (!caseSensitive) t = t.toLowerCase();
+  return t
+    .replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'")
+    .replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
+    .replace(/'([^']*)'/g, '"$1"')
+    .replace(/\s*([;,:+\-*\/=<>!%&|^~?])\s*/g, "$1")
+    .replace(/\s*([()\[\]{}])\s*/g, "$1")
+    .replace(/\s+/g, " ")
+    .replace(/;+$/g, "")
+    .trim();
+}
+
+/** Check if actual code answer is equivalent to expected answer */
+export function isCodeEquivalent(
+  actual: string,
+  expected: string,
+  caseSensitive = true,
+): boolean {
+  if (actual === expected) return true;
+  const aRaw = actual.trim();
+  const eRaw = expected.trim();
+  if (caseSensitive ? aRaw === eRaw : aRaw.toLowerCase() === eRaw.toLowerCase()) return true;
+
+  const aLight = aRaw.replace(/\s+/g, " ");
+  const eLight = eRaw.replace(/\s+/g, " ");
+  if (caseSensitive ? aLight === eLight : aLight.toLowerCase() === eLight.toLowerCase()) return true;
+
+  return normCode(actual, caseSensitive) === normCode(expected, caseSensitive);
 }
 
 export function filesToMap(
@@ -86,7 +137,9 @@ export function gradeCodeProjectChecks(
       if (!caseSensitive) content = content.toLowerCase();
       for (const needle of ch.containsHtml) {
         const n = caseSensitive ? needle : needle.toLowerCase();
-        if (!content.includes(n)) missing.push(`html:${needle}`);
+        if (!content.includes(n) && !normCode(content, caseSensitive).includes(normCode(n, caseSensitive))) {
+          missing.push(`html:${needle}`);
+        }
       }
     }
 
@@ -95,7 +148,9 @@ export function gradeCodeProjectChecks(
       if (!caseSensitive) content = content.toLowerCase();
       for (const needle of ch.contains) {
         const n = caseSensitive ? needle : needle.toLowerCase();
-        if (!content.includes(n)) missing.push(`${ch.fileId}:${needle}`);
+        if (!content.includes(n) && !normCode(content, caseSensitive).includes(normCode(n, caseSensitive))) {
+          missing.push(`${ch.fileId}:${needle}`);
+        }
       }
     }
     if (ch.fileId && ch.forbidden?.length) {
@@ -109,6 +164,131 @@ export function gradeCodeProjectChecks(
   }
 
   return { ok: missing.length === 0, missing };
+}
+
+export function gradeCodeJudgeText(
+  exercise: GradeExercise,
+  source: string,
+): GradeResult {
+  const code = source.trim();
+  if (!code) {
+    return {
+      correct: false,
+      partial: 0,
+      meta: { judge: true, mode: "text", reason: "empty" },
+    };
+  }
+
+  const cs = exercise.caseSensitive !== false;
+  const hay = cs ? code : code.toLowerCase();
+
+  const forbidden = (exercise.forbiddenSource as string[]) ?? [];
+  for (const f of forbidden) {
+    const fn = cs ? f : f.toLowerCase();
+    if (hay.includes(fn)) {
+      return {
+        correct: false,
+        partial: 0,
+        meta: { judge: true, mode: "text", forbidden: f },
+      };
+    }
+  }
+
+  const required = (exercise.requiredSource as string[]) ?? [];
+  const missing: string[] = [];
+  for (const r of required) {
+    const rn = cs ? r : r.toLowerCase();
+    if (!hay.includes(rn) && !normCode(hay, cs).includes(normCode(rn, cs))) {
+      missing.push(r);
+    }
+  }
+
+  const accepted = (exercise.accepted as string[]) ?? [];
+  if (accepted.length > 0) {
+    const ok = accepted.some((a) => isCodeEquivalent(code, a, cs));
+    if (ok) {
+      return {
+        correct: true,
+        partial: 1,
+        meta: { judge: true, mode: "text", textVerified: true },
+      };
+    }
+    if (!required.length) {
+      return {
+        correct: false,
+        partial: 0,
+        meta: { judge: true, mode: "text", missing: ["accepted_pattern"] },
+      };
+    }
+  }
+
+  const tests = (exercise.tests as { type: string; value: string | number }[]) ?? [];
+  if (tests.length > 0 && !required.length && !accepted.length) {
+    let matched = 0;
+    for (const t of tests) {
+      const val = String(t.value);
+      const valNorm = cs ? val : val.toLowerCase();
+      if (t.type === "stdout_contains" || t.type === "stdout_equals") {
+        if (hay.includes(valNorm) || normCode(hay, false).includes(normCode(valNorm, false))) {
+          matched++;
+        }
+      } else if (t.type === "not_stdout_contains") {
+        if (!hay.includes(valNorm)) {
+          matched++;
+        }
+      } else {
+        matched++;
+      }
+    }
+    const pass = matched === tests.length;
+    return {
+      correct: pass,
+      partial: tests.length > 0 ? matched / tests.length : 1,
+      meta: {
+        judge: true,
+        mode: "text",
+        textVerified: pass,
+        matched,
+        total: tests.length,
+      },
+    };
+  }
+
+  const ok = missing.length === 0;
+  return {
+    correct: ok,
+    partial: ok ? 1 : 0,
+    meta: {
+      judge: true,
+      mode: "text",
+      textVerified: ok,
+      ...(missing.length ? { missing } : {}),
+    },
+  };
+}
+
+/** Apply a server-side circuit evaluation. Client payloads cannot call this path. */
+export function gradeCircuitServerEvaluation(evaluation: {
+  ok: boolean;
+  criteriaPassed: number;
+  criteriaTotal: number;
+  criteriaResults?: unknown;
+  error?: string;
+}): GradeResult {
+  const total = evaluation.criteriaTotal > 0 ? evaluation.criteriaTotal : 1;
+  const ratio = Math.min(1, Math.max(0, evaluation.criteriaPassed / total));
+  return {
+    correct: evaluation.ok && evaluation.criteriaPassed === evaluation.criteriaTotal && evaluation.criteriaTotal > 0,
+    partial: ratio,
+    meta: {
+      circuitLab: true,
+      serverVerified: true,
+      criteriaPassed: evaluation.criteriaPassed,
+      criteriaTotal: evaluation.criteriaTotal,
+      results: evaluation.criteriaResults,
+      error: evaluation.error,
+    },
+  };
 }
 
 export function gradeExercise(
@@ -133,7 +313,7 @@ export function gradeExercise(
       const accepted = (exercise.accepted as string[]) ?? [];
       const cs = exercise.caseSensitive !== false;
       return {
-        correct: accepted.some((a) => normCode(a, cs) === normCode(text, cs)),
+        correct: accepted.some((a) => isCodeEquivalent(text, a, cs)),
       };
     }
     case "code_fill": {
@@ -141,7 +321,7 @@ export function gradeExercise(
       const accepted = (exercise.accepted as string[]) ?? [];
       const cs = exercise.caseSensitive !== false;
       const exactOk = accepted.some(
-        (a) => normCode(String(a), cs) === normCode(text, cs),
+        (a) => isCodeEquivalent(text, String(a), cs),
       );
       const staticAsserts = (exercise.staticAsserts as JsStaticAssert[]) ?? [];
       if (staticAsserts.length) {
@@ -224,13 +404,26 @@ export function gradeExercise(
       return { correct: accepted.some((a) => normText(a) === normText(text)) };
     }
     case "match": {
-      const pairs = (exercise.pairs as { left: string; right: string }[]) ?? [];
-      const ans = (answer as { left: string; right: string }[]) ?? [];
-      if (ans.length !== pairs.length) {
+      const pairs = Array.isArray(exercise.pairs) ? exercise.pairs : [];
+      const ans = Array.isArray(answer) ? answer : [];
+      if (!pairs.length || ans.length !== pairs.length) {
         return { correct: false, meta: { missing: [`pairs:${ans.length}/${pairs.length}`] } };
       }
-      const set = new Set(pairs.map((p) => `${p.left}::${p.right}`));
-      const wrong = ans.filter((p) => !set.has(`${p.left}::${p.right}`)).length;
+      const key = (p: { left: unknown; right: unknown }) => JSON.stringify([p.left, p.right]);
+      const remaining = new Map<string, number>();
+      for (const pair of pairs) {
+        if (!pair || typeof pair.left !== "string" || typeof pair.right !== "string") return { correct: false };
+        const k = key(pair);
+        remaining.set(k, (remaining.get(k) ?? 0) + 1);
+      }
+      let wrong = 0;
+      for (const pair of ans) {
+        if (!pair || typeof pair.left !== "string" || typeof pair.right !== "string") { wrong += 1; continue; }
+        const k = key(pair);
+        const count = remaining.get(k) ?? 0;
+        if (count === 0) wrong += 1;
+        else remaining.set(k, count - 1);
+      }
       return {
         correct: wrong === 0,
         meta: wrong ? { missing: [`wrong_pairs:${wrong}`] } : { ok: true },
@@ -250,10 +443,20 @@ export function gradeExercise(
       return { correct: false, meta: { missing: [`order_slots:${mismatch}`] } };
     }
     case "typing": {
-      const meta = answer as { wpm?: number; accuracy?: number };
-      const wpm = Number(meta?.wpm ?? 0);
-      const accuracy = Number(meta?.accuracy ?? 0);
-      return { correct: accuracy >= 0.85 && wpm >= 10, meta: { wpm, accuracy } };
+      const response = answer as { wpm?: unknown; text?: unknown } | null;
+      const expected = typeof exercise.text === "string" ? exercise.text : "";
+      const typed = typeof response?.text === "string" ? response.text : "";
+      const rawWpm = typeof response?.wpm === "number" ? response.wpm : 0;
+      const wpm = Number.isFinite(rawWpm) && rawWpm >= 0 ? rawWpm : 0;
+      let matches = 0;
+      for (let i = 0; i < Math.min(typed.length, expected.length); i += 1) {
+        if (typed[i] === expected[i]) matches += 1;
+      }
+      const accuracy = typed.length ? matches / typed.length : 0;
+      return {
+        correct: expected.length > 0 && typed.length >= expected.length && accuracy >= 0.85 && wpm >= 10,
+        meta: { wpm, accuracy },
+      };
     }
     case "rsvp": {
       const done = Boolean((answer as { completed?: boolean })?.completed);
@@ -274,16 +477,50 @@ export function gradeExercise(
       };
     }
     case "chess_puzzle": {
-      const a = answer as { solved?: boolean; sans?: string[] };
-      if (a?.solved) return { correct: true };
-      const solution = (exercise.solutionSans as string[]) ?? [];
-      const sans = a?.sans ?? [];
-      const normSan = (s: string) => s.replace(/[+#]/g, "");
+      const a = answer as { sans?: unknown; hintsUsed?: unknown; revealed?: unknown } | null;
+      const solution = Array.isArray(exercise.solutionSans)
+        ? exercise.solutionSans.filter((s): s is string => typeof s === "string")
+        : [];
+      if (typeof exercise.fen !== "string" || solution.length === 0) return { correct: false };
+      const g = gradePuzzleLine(
+        {
+          fen: exercise.fen,
+          solutionSans: solution,
+          goal: exercise.goal as PuzzleSpec["goal"],
+          acceptedAlternatives: exercise.acceptedAlternatives as PuzzleSpec["acceptedAlternatives"],
+          alternativeLines: exercise.alternativeLines as PuzzleSpec["alternativeLines"],
+        },
+        a?.sans,
+      );
+      const hintsUsed = clampHints(a?.hintsUsed);
+      const revealed = a?.revealed === true;
       return {
-        correct:
-          sans.length >= solution.length &&
-          solution.every((s, i) => normSan(sans[i] ?? "") === normSan(s)),
+        correct: g.solved && !revealed,
+        meta: {
+          hintsUsed,
+          revealed,
+          alternativesUsed: g.alternativesUsed,
+          ...(g.error ? { error: g.error } : {}),
+        },
       };
+    }
+    case "chess_endgame_drill": {
+      // The server replays the whole game (learner + bot moves) and judges the goal by rules only.
+      const a = answer as { sans?: unknown; hintsUsed?: unknown } | null;
+      const sans = Array.isArray(a?.sans) ? a.sans.filter((s): s is string => typeof s === "string").slice(0, 400) : [];
+      const goal = exercise.goal as EndgameGoal;
+      const maxMoves = typeof exercise.maxMoves === "number" ? exercise.maxMoves : 50;
+      if (typeof exercise.fen !== "string" || !["win", "draw", "promote"].includes(goal)) return { correct: false };
+      const r = checkEndgameGoal(exercise.fen, sans, goal, maxMoves);
+      return {
+        correct: r.status === "success",
+        meta: { endgame: r.status, reason: r.reason, learnerMoves: r.learnerMoves, hintsUsed: clampHints(a?.hintsUsed) },
+      };
+    }
+    case "chess_plan": {
+      const idx =
+        typeof answer === "number" ? answer : Number((answer as { index?: number } | null)?.index);
+      return { correct: Number.isInteger(idx) && idx === exercise.correctIndex };
     }
     case "chess_lesson": {
       const quiz = exercise.quiz as { correctIndex: number } | undefined;
@@ -341,24 +578,99 @@ export function gradeExercise(
       };
     }
     case "code_judge": {
-      // Server/client may pass { ok: boolean, testsPassed?: number, testsTotal?: number }
-      const a = answer as {
-        ok?: boolean;
-        testsPassed?: number;
-        testsTotal?: number;
-      };
-      if (a?.ok) return { correct: true, partial: 1, meta: { judge: true } };
-      const total = Number(a?.testsTotal ?? 0);
-      const passed = Number(a?.testsPassed ?? 0);
-      if (total > 0) {
-        const ratio = passed / total;
+      const a = answer as Record<string, unknown> | string | null;
+      if (typeof a === "string") {
+        return gradeCodeJudgeText(exercise, a);
+      }
+      if (a && typeof a === "object") {
+        if (a.mode === "text") {
+          return gradeCodeJudgeText(exercise, String(a.source ?? a.code ?? ""));
+        }
+        // ONLY trust runner results if flagged by internal server verification
+        if (a._serverVerified === true) {
+          const ok = Boolean(a.ok);
+          const total = Number(a.testsTotal ?? 0);
+          const passed = Number(a.testsPassed ?? 0);
+          const ratio = total > 0 ? passed / total : ok ? 1 : 0;
+          return {
+            correct: ok && ratio >= 1,
+            partial: ratio,
+            meta: {
+              judge: true,
+              mode: "behavior",
+              serverVerified: true,
+              passed,
+              total,
+            },
+          };
+        }
+        // If client sends { ok: true } without _serverVerified, DO NOT TRUST IT!
         return {
-          correct: ratio >= 1,
-          partial: ratio,
-          meta: { judge: true, passed, total },
+          correct: false,
+          partial: 0,
+          meta: { judge: true, reason: "untrusted_client_result" },
         };
       }
       return { correct: false, partial: 0, meta: { judge: true } };
+    }
+    case "composite_artifact": {
+      const files =
+        (answer as { files?: Record<string, string> })?.files ??
+        (answer as Record<string, string>) ??
+        {};
+      const checks = (exercise.checks as ProjectCheck[]) ?? [];
+      const res = gradeCodeProjectChecks(files, checks);
+      const passedCount = checks.length - res.missing.length;
+      const partial = checks.length > 0 ? Math.max(0, passedCount / checks.length) : 0;
+      return {
+        correct: res.ok,
+        partial,
+        meta: { composite: true, missing: res.missing, total: checks.length },
+      };
+    }
+    case "dataset_query": {
+      const query =
+        typeof answer === "string" ? answer : String((answer as { query?: string })?.query ?? "");
+      const required = (exercise.requiredKeywords as string[]) ?? [];
+      const forbidden = (exercise.forbiddenKeywords as string[]) ?? [];
+      const norm = query.toLowerCase();
+      const missing = required.filter((k) => !norm.includes(k.toLowerCase()));
+      const banned = forbidden.filter((k) => norm.includes(k.toLowerCase()));
+      const correct = missing.length === 0 && banned.length === 0 && query.trim().length > 0;
+      return {
+        correct,
+        meta: { datasetQuery: true, missing, banned },
+      };
+    }
+    case "incident_step": {
+      const steps = (answer as (string | number)[]) ?? [];
+      const expected = (exercise.correctSteps as (string | number)[]) ?? [];
+      const ok = steps.length === expected.length && steps.every((s, i) => s === expected[i]);
+      return {
+        correct: ok,
+        meta: ok ? { ok: true } : { missing: ["step_mismatch"] },
+      };
+    }
+    case "numeric": {
+      const res = gradeNumericAnswer(answer, exercise as any);
+      return {
+        correct: res.correct,
+        meta: {
+          numeric: true,
+          actual: res.actual,
+          expected: res.expected,
+          error: res.error,
+          fieldResults: res.fieldResults,
+        },
+      };
+    }
+    case "circuit_lab": {
+      // Client ok / simulationPassed / _serverVerified never affect the grade.
+      return {
+        correct: false,
+        partial: 0,
+        meta: { circuitLab: true, reason: "untrusted_client_result" },
+      };
     }
     default:
       return { correct: false };

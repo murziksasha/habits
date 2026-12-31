@@ -14,6 +14,8 @@ export const EXERCISE_TYPES = [
   "logic_puzzle",
   "chess_puzzle",
   "chess_lesson",
+  "chess_plan",
+  "chess_endgame_drill",
   "code_read",
   "code_output",
   "code_fill",
@@ -24,6 +26,11 @@ export const EXERCISE_TYPES = [
   "code_judge",
   "concept",
   "explain",
+  "composite_artifact",
+  "dataset_query",
+  "incident_step",
+  "numeric",
+  "circuit_lab",
 ] as const satisfies readonly ExerciseType[];
 
 export const exerciseTypeSchema = z.enum(EXERCISE_TYPES);
@@ -59,10 +66,22 @@ export function isKnownExerciseType(type: string): type is ExerciseType {
   return (EXERCISE_TYPES as readonly string[]).includes(type);
 }
 
+export const chessSourceSchema = z.object({
+  kind: z.enum(["game", "lichess", "composed", "theory"]),
+  white: z.string().optional(),
+  black: z.string().optional(),
+  year: z.number().int().optional(),
+  event: z.string().optional(),
+  lichessId: z.string().optional(),
+  gameUrl: z.string().url().optional(),
+});
+
 const base = {
   id: z.string().min(1).max(128),
-  promptUk: z.string().min(1).max(4000),
-  promptEn: z.string().max(4000).optional(),
+  promptUk: z.string().min(1).max(8000),
+  promptEn: z.string().max(8000).optional(),
+  contentVersion: z.string().max(16).optional(),
+  examVariant: z.enum(["A", "B", "C"]).optional(),
 };
 
 /** Zod schemas for exercise payloads (admin publish + soft validation). */
@@ -112,18 +131,21 @@ export const exerciseSchema = z.discriminatedUnion("type", [
     ...base,
     type: z.literal("rsvp"),
     text: z.string().min(1),
+    textEn: z.string().min(1).optional(),
     wpm: z.number().positive(),
   }),
   z.object({
     ...base,
     type: z.literal("comprehension"),
     passage: z.string().min(1),
+    passageEn: z.string().min(1).optional(),
     questions: z
       .array(
         z.object({
           q: z.string(),
           qEn: z.string().optional(),
           options: z.array(z.string()).min(2),
+          optionsEn: z.array(z.string()).min(2).optional(),
           correctIndex: z.number().int().min(0),
         }),
       )
@@ -146,6 +168,58 @@ export const exerciseSchema = z.discriminatedUnion("type", [
     fen: z.string().min(1),
     solutionSans: z.array(z.string()).min(1),
     difficulty: z.number().int().min(1).max(5),
+    goal: z.enum(["mate", "win_material", "draw", "promote", "best_move"]).optional(),
+    acceptedAlternatives: z.record(z.string(), z.array(z.string().min(1))).optional(),
+    alternativeLines: z.array(z.array(z.string().min(1)).min(1)).max(3).optional(),
+    goalThresholdCp: z.number().int().optional(),
+    themes: z.array(z.string().min(1)).optional(),
+    hintUk: z.string().optional(),
+    hintEn: z.string().optional(),
+    hintSquareUk: z.string().optional(),
+    hintSquareEn: z.string().optional(),
+    hintSquare: z.string().regex(/^[a-h][1-8]$/).optional(),
+    hintPiece: z.string().regex(/^[a-h][1-8]$/).optional(),
+    explanationUk: z.string().optional(),
+    explanationEn: z.string().optional(),
+    explanationKind: z.enum(["template", "authored"]).optional(),
+    plyExplanations: z
+      .array(z.object({ ply: z.number().int().min(0), uk: z.string().min(1), en: z.string().optional() }))
+      .optional(),
+    source: chessSourceSchema.optional(),
+    rating: z.number().int().min(400).max(3200).optional(),
+    reviewOf: z.string().optional(),
+  }),
+  z.object({
+    ...base,
+    type: z.literal("chess_plan"),
+    fen: z.string().min(1),
+    choices: z
+      .array(
+        z.object({
+          san: z.string().min(1),
+          explanationUk: z.string().min(1),
+          explanationEn: z.string().optional(),
+        }),
+      )
+      .length(3),
+    correctIndex: z.number().int().min(0).max(2),
+    themes: z.array(z.string().min(1)).optional(),
+    source: chessSourceSchema.optional(),
+    reviewOf: z.string().optional(),
+  }),
+  z.object({
+    ...base,
+    type: z.literal("chess_endgame_drill"),
+    fen: z.string().min(1),
+    goal: z.enum(["win", "draw", "promote"]),
+    maxMoves: z.number().int().min(1).max(100),
+    botLevel: z.enum(["club", "strong"]).optional(),
+    themes: z.array(z.string().min(1)).optional(),
+    hintUk: z.string().optional(),
+    hintEn: z.string().optional(),
+    explanationUk: z.string().optional(),
+    explanationEn: z.string().optional(),
+    source: chessSourceSchema.optional(),
   }),
   z.object({
     ...base,
@@ -158,6 +232,7 @@ export const exerciseSchema = z.discriminatedUnion("type", [
         q: z.string(),
         qEn: z.string().optional(),
         options: z.array(z.string()).min(2),
+        optionsEn: z.array(z.string()).min(2).optional(),
         correctIndex: z.number().int().min(0),
       })
       .optional(),
@@ -165,10 +240,10 @@ export const exerciseSchema = z.discriminatedUnion("type", [
   z.object({
     ...base,
     type: z.literal("concept"),
-    bodyUk: z.string().min(1).max(6000),
-    bodyEn: z.string().max(6000).optional(),
-    keyPointsUk: z.array(z.string().max(400)).max(8).optional(),
-    keyPointsEn: z.array(z.string().max(400)).max(8).optional(),
+    bodyUk: z.string().min(1).max(16000),
+    bodyEn: z.string().max(16000).optional(),
+    keyPointsUk: z.array(z.string().max(500)).max(8).optional(),
+    keyPointsEn: z.array(z.string().max(500)).max(8).optional(),
     code: z.string().max(4000).optional(),
     language: z.string().optional(),
     check: z
@@ -236,6 +311,7 @@ export const exerciseSchema = z.discriminatedUnion("type", [
     type: z.literal("code_order"),
     language: z.string().optional(),
     lines: z.array(z.string()).min(1),
+    linesUk: z.array(z.string()).min(1).optional(),
     correct: z.array(z.string()).min(1),
     explanationUk: z.string().optional(),
     explanationEn: z.string().optional(),
@@ -295,6 +371,9 @@ export const exerciseSchema = z.discriminatedUnion("type", [
     explanationEn: z.string().optional(),
     solutionUk: z.string().optional(),
     solutionEn: z.string().optional(),
+    limitationsUk: z.string().optional(),
+    limitationsEn: z.string().optional(),
+    checkMode: z.enum(["behavior", "text", "both"]).optional(),
   }),
   z.object({
     ...base,
@@ -324,6 +403,90 @@ export const exerciseSchema = z.discriminatedUnion("type", [
       )
       .min(1),
     timeoutMs: z.number().optional(),
+    accepted: z.array(z.string()).optional(),
+    requiredSource: z.array(z.string()).optional(),
+    forbiddenSource: z.array(z.string()).optional(),
+    caseSensitive: z.boolean().optional(),
+    checkMode: z.enum(["behavior", "text", "both"]).optional(),
+    limitationsUk: z.string().optional(),
+    limitationsEn: z.string().optional(),
+    explanationUk: z.string().optional(),
+    explanationEn: z.string().optional(),
+  }),
+  z.object({
+    ...base,
+    type: z.literal("numeric"),
+    target: z.union([z.number(), z.string(), z.object({ real: z.number(), imag: z.number() })]).optional(),
+    unit: z.string().optional(),
+    absTolerance: z.number().optional(),
+    relTolerance: z.number().optional(),
+    requireUnit: z.boolean().optional(),
+    fields: z
+      .array(
+        z.object({
+          name: z.string(),
+          labelUk: z.string().optional(),
+          labelEn: z.string().optional(),
+          target: z.union([z.number(), z.string(), z.object({ real: z.number(), imag: z.number() })]),
+          unit: z.string().optional(),
+          absTolerance: z.number().optional(),
+          relTolerance: z.number().optional(),
+          requireUnit: z.boolean().optional(),
+        }),
+      )
+      .optional(),
+    hintUk: z.string().optional(),
+    hintEn: z.string().optional(),
+    explanationUk: z.string().optional(),
+    explanationEn: z.string().optional(),
+  }),
+  z.object({
+    ...base,
+    type: z.literal("circuit_lab"),
+    circuit: z.union([z.record(z.string(), z.unknown()), z.string()]),
+    allowedModifications: z
+      .object({
+        canAddComponents: z.boolean().optional(),
+        canRemoveComponents: z.boolean().optional(),
+        canChangeValues: z.boolean().optional(),
+        allowedComponentTypes: z.array(z.string()).optional(),
+        editableComponentIds: z.array(z.string()).optional(),
+      })
+      .optional(),
+    analysis: z.object({
+      type: z.enum(["op", "dc", "ac", "tran", "noise"]),
+      dc: z.record(z.string(), z.unknown()).optional(),
+      ac: z.record(z.string(), z.unknown()).optional(),
+      tran: z.record(z.string(), z.unknown()).optional(),
+      noise: z.record(z.string(), z.unknown()).optional(),
+      params: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
+    }),
+    criteria: z.array(z.record(z.string(), z.unknown())).min(1),
+    constraints: z
+      .object({
+        canAddComponents: z.boolean().optional(),
+        canRemoveComponents: z.boolean().optional(),
+        canChangeValues: z.boolean().optional(),
+        allowedComponentTypes: z.array(z.string()).optional(),
+        editableComponentIds: z.array(z.string()).optional(),
+        maxComponents: z.number().int().positive().optional(),
+      })
+      .optional(),
+    scenarios: z
+      .array(
+        z.object({
+          id: z.string(),
+          overrides: z.record(z.string(), z.string()).optional(),
+          faults: z.array(z.string()).optional(),
+          criteria: z.array(z.record(z.string(), z.unknown())).min(1),
+        }),
+      )
+      .optional(),
+    rejectOutputSubstitution: z.boolean().optional(),
+    starterNetlist: z.string().optional(),
+    solutionNetlist: z.string().optional(),
+    hintUk: z.string().optional(),
+    hintEn: z.string().optional(),
     explanationUk: z.string().optional(),
     explanationEn: z.string().optional(),
   }),
@@ -333,7 +496,10 @@ export const exercisesArraySchema = z.array(exerciseSchema).min(1);
 
 export const courseSlugPattern = /^[a-z][a-z0-9_]{1,62}$/;
 
-export function validateExercises(exercises: unknown): {
+export function validateExercises(
+  exercises: unknown,
+  opts?: { requireBothLocales?: boolean },
+): {
   ok: boolean;
   errors: string[];
 } {
@@ -347,11 +513,16 @@ export function validateExercises(exercises: unknown): {
       return;
     }
     const row = r.data as {
+      promptUk?: string;
+      promptEn?: string;
       options?: string[];
       optionsEn?: string[];
       pairs?: unknown[];
       pairsEn?: unknown[];
     };
+    if (opts?.requireBothLocales && (!row.promptUk || !row.promptEn)) {
+      errors.push(`exercise[${i}]: missing_prompt_en_or_uk`);
+    }
     if (row.optionsEn && row.optionsEn.length !== (row.options?.length ?? -1)) {
       errors.push(`exercise[${i}]: options_en_length`);
     }

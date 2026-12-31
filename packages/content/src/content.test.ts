@@ -35,6 +35,7 @@ import {
   restApiDesignContent,
   frontendPerformanceContent,
   browserWebApisContent,
+  electricalEngineeringContent,
   type CourseContent,
   type Exercise,
 } from "./index.js";
@@ -103,6 +104,7 @@ const courses: CourseContent[] = [
   restApiDesignContent,
   frontendPerformanceContent,
   browserWebApisContent,
+  electricalEngineeringContent,
 ];
 
 const EXERCISE_TYPES = new Set([
@@ -116,6 +118,8 @@ const EXERCISE_TYPES = new Set([
   "comprehension",
   "logic_puzzle",
   "chess_puzzle",
+  "chess_plan",
+  "chess_endgame_drill",
   "chess_lesson",
   "code_read",
   "code_output",
@@ -123,9 +127,12 @@ const EXERCISE_TYPES = new Set([
   "code_order",
   "code_project",
   "code_run",
+  "code_judge",
   "video",
   "concept",
   "explain",
+  "numeric",
+  "circuit_lab",
 ]);
 
 function collectExercises(course: CourseContent): Exercise[] {
@@ -171,18 +178,64 @@ describe("course content integrity", () => {
         "rest_api_design",
         "frontend_performance",
         "browser_web_apis",
+        "electrical_engineering",
       ].sort(),
     );
   });
 
   describe("deep tracks suite", () => {
+    it("core transfer cases are inserted in their intended units", () => {
+      for (const [course, unitSlug, lessonSlug] of [
+        [programmingContent, "qa", "pr-transfer-release"],
+        [typescriptContent, "this_parameters", "ts-transfer-api-result"],
+        [htmlSemanticsContent, "metadata_social", "html-transfer-service-form"],
+        [cssLayoutContent, "subgrid_has_snap", "css-transfer-dashboard"],
+        [qaTheoryContent, "exploratory_charters", "qa-transfer-risk-triage"],
+        [jsFundamentalsContent, "proxy_meta", "js-transfer-search-race"],
+        [reactFundamentalsContent, "react_strict_dev", "react-transfer-edit-form"],
+        [sqlFundamentalsContent, "sql_profiling", "sql-transfer-report"],
+        [nodeFundamentalsContent, "node_diagnostics", "node-transfer-import"],
+        [expressFundamentalsContent, "testing_express", "express-transfer-reservation"],
+        [embeddedCppContent, "bootloader_ota", "embedded-transfer-telemetry"],
+        [sysadminContent, "observability_home", "sa-transfer-restore"],
+        [softwareTestingContent, "st_perf_impact", "st-transfer-intermittent"],
+        [postgresqlAppsContent, "pg_pool_replicas", "pg-transfer-online-migration"],
+        [gitWorkflowsContent, "gw_large_repos", "git-transfer-hotfix"],
+        [webSecurityContent, "ws_oauth_supply", "ws-transfer-session-boundary"],
+        [nextjsFullstackContent, "nx_middleware_edges", "nx-transfer-tenant-inbox"],
+        [appliedAlgorithmsContent, "aa_lru_ratelimit", "aa-transfer-bounded-events"],
+      ] as const) {
+        const unit = course.units.find((item) => item.slug === unitSlug);
+        const lesson = unit?.lessons.find((item) => item.slug === lessonSlug);
+        expect(lesson, `${course.slug}: ${lessonSlug}`).toBeDefined();
+        expect(lesson?.exercises.filter((item) => item.type === "mcq").length).toBeGreaterThanOrEqual(3);
+      }
+    });
+
+    it("AI applied units teach before a four-question exam", () => {
+      for (const [course, slug] of [
+        [aiDevelopmentContent, "ai_applied_patch_evidence"],
+        [pythonForAiContent, "py_applied_support_parser"],
+        [agenticSystemsContent, "ag_applied_support_flow"],
+        [llmopsContent, "lo_applied_release_gate"],
+        [aiSecurityContent, "as_applied_document_attack"],
+        [aiProductContent, "ap_applied_support_handoff"],
+      ] as const) {
+        const unit = course.units.find((item) => item.slug === slug);
+        expect(unit, `${course.slug}: ${slug}`).toBeDefined();
+        expect(unit?.lessons).toHaveLength(3);
+        expect(unit?.lessons.slice(0, 2).every((item) => !item.isExam && item.exercises[0]?.type === "concept")).toBe(true);
+        expect(unit?.lessons[2]?.isExam).toBe(true);
+        expect(unit?.lessons[2]?.exercises).toHaveLength(4);
+      }
+    });
+
     it("html_semantics volume + exams", () => {
       expect(htmlSemanticsContent.units.length).toBeGreaterThanOrEqual(8);
       const lessons = htmlSemanticsContent.units.flatMap((u) => u.lessons);
       expect(lessons.length).toBeGreaterThanOrEqual(20);
       const exams = lessons.filter((l) => l.isExam);
       expect(exams.length).toBeGreaterThanOrEqual(7);
-      expect(lessons.some((l) => l.isFree)).toBe(true);
       for (const e of exams) {
         expect(e.exercises.length).toBeGreaterThanOrEqual(4);
       }
@@ -202,7 +255,6 @@ describe("course content integrity", () => {
       const lessons = qaTheoryContent.units.flatMap((u) => u.lessons);
       expect(lessons.length).toBeGreaterThanOrEqual(40);
       expect(lessons.filter((l) => l.isExam).length).toBeGreaterThanOrEqual(10);
-      expect(lessons.some((l) => l.isFree)).toBe(true);
     });
 
     it("every deep-track unit has an exam", () => {
@@ -228,7 +280,6 @@ describe("course content integrity", () => {
       const lessons = jsFundamentalsContent.units.flatMap((u) => u.lessons);
       expect(lessons.length).toBeGreaterThanOrEqual(18);
       expect(lessons.filter((l) => l.isExam).length).toBeGreaterThanOrEqual(7);
-      expect(lessons.some((l) => l.isFree)).toBe(true);
     });
 
     it("react_fundamentals volume", () => {
@@ -236,7 +287,6 @@ describe("course content integrity", () => {
       const lessons = reactFundamentalsContent.units.flatMap((u) => u.lessons);
       expect(lessons.length).toBeGreaterThanOrEqual(14);
       expect(lessons.filter((l) => l.isExam).length).toBeGreaterThanOrEqual(6);
-      expect(lessons.some((l) => l.isFree)).toBe(true);
     });
 
     it("sql_fundamentals volume", () => {
@@ -248,7 +298,6 @@ describe("course content integrity", () => {
       for (const e of exams) {
         expect(e.exercises.length).toBeGreaterThanOrEqual(4);
       }
-      expect(lessons.some((l) => l.isFree)).toBe(true);
       const slugs = sqlFundamentalsContent.units.map((u) => u.slug);
       expect(slugs).toContain("single-row");
       expect(slugs).toContain("conversion");
@@ -279,7 +328,6 @@ describe("course content integrity", () => {
       const lessons = nodeFundamentalsContent.units.flatMap((u) => u.lessons);
       expect(lessons.length).toBeGreaterThanOrEqual(16);
       expect(lessons.filter((l) => l.isExam).length).toBeGreaterThanOrEqual(6);
-      expect(lessons.some((l) => l.isFree)).toBe(true);
     });
 
     it("express_fundamentals volume", () => {
@@ -287,7 +335,6 @@ describe("course content integrity", () => {
       const lessons = expressFundamentalsContent.units.flatMap((u) => u.lessons);
       expect(lessons.length).toBeGreaterThanOrEqual(16);
       expect(lessons.filter((l) => l.isExam).length).toBeGreaterThanOrEqual(6);
-      expect(lessons.some((l) => l.isFree)).toBe(true);
     });
 
     it("sysadmin volume", () => {
@@ -299,8 +346,7 @@ describe("course content integrity", () => {
       for (const e of exams) {
         expect(e.exercises.length).toBeGreaterThanOrEqual(6);
       }
-      expect(lessons.some((l) => l.isFree)).toBe(true);
-      expect(lessons).toHaveLength(76);
+      expect(lessons).toHaveLength(77);
       const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
       expect(bySlug["sa-etc"]?.titleEn).toBe("Git for configs");
       expect(bySlug["sa-least"]?.titleEn).toBe("VPN instead of an open port");
@@ -355,7 +401,6 @@ describe("course content integrity", () => {
       for (const lesson of lessons.filter((l) => !l.isExam)) {
         expect(lesson.exercises.length).toBeGreaterThanOrEqual(4);
       }
-      expect(lessons.some((l) => l.isFree)).toBe(true);
       expect(devopsContent.units.map((u) => u.slug)).toEqual([
         "git-workstation",
         "linux-base",
@@ -388,7 +433,7 @@ describe("course content integrity", () => {
         for (const l of u.lessons) {
           expect(l.slug.length).toBeLessThanOrEqual(64);
           if (!advanced.has(u.slug)) {
-            if (!l.isExam) expect(l.exercises).toHaveLength(4);
+            if (!l.isExam) expect(l.exercises).toHaveLength(l.slug === "do-fin-unit" ? 5 : 4);
             continue;
           }
           expect([4, 5]).toContain(l.difficulty);
@@ -426,7 +471,7 @@ describe("course content integrity", () => {
       for (const marker of ["cert-manager", "NetworkPolicy", "PITR", "burn rate", "image digest"]) {
         expect(JSON.stringify(devopsContent)).toContain(marker);
       }
-      expect(lessons.filter((l) => l.isFree).map((l) => l.slug)).toEqual([
+      expect(lessons.filter((l) => !l.isExam).slice(0, 5).map((l) => l.slug)).toEqual([
         "do-ssh", "do-git-objects", "do-git-branch", "do-git-hooks", "do-distro",
       ]);
       const ciUnit = devopsContent.units.find((u) => u.slug === "ci");
@@ -594,11 +639,6 @@ describe("course content integrity", () => {
     }
   });
 
-  it("english has free lessons for freemium", () => {
-    const free = englishContent.units.flatMap((u) => u.lessons).filter((l) => l.isFree);
-    expect(free.length).toBeGreaterThanOrEqual(5);
-  });
-
   it("all lessons accessible: every course has at least 5 lessons", () => {
     const MIN_LESSONS = 5;
     for (const c of courses) {
@@ -631,16 +671,17 @@ describe("course content integrity", () => {
       );
     }
 
-    // Programming free path: code drills with bilingual prompt and/or explanation
+    // Programming starter path: code drills with bilingual prompt and/or explanation
     {
-      const freeLessons = programmingContent.units
+      const starterLessons = programmingContent.units
         .flatMap((u) => u.lessons)
-        .filter((l) => l.isFree && !l.isExam);
-      const drills = freeLessons.flatMap((l) => l.exercises).filter((e) => CODE_DRILLS.has(e.type));
+        .filter((l) => !l.isExam)
+        .slice(0, 10);
+      const drills = starterLessons.flatMap((l) => l.exercises).filter((e) => CODE_DRILLS.has(e.type));
       expect(drills.length).toBeGreaterThan(0);
       const withHelp = drills.filter(hasHelp);
       expect(withHelp.length / drills.length).toBeGreaterThanOrEqual(0.5);
-      // At least some free code drills have post-answer explanation (deeper help)
+      // At least some code drills have post-answer explanation (deeper help)
       const withExplain = drills.filter(
         (e) =>
           Boolean((e as { explanationUk?: string }).explanationUk) ||
@@ -649,30 +690,30 @@ describe("course content integrity", () => {
       expect(withExplain.length).toBeGreaterThanOrEqual(3);
     }
 
-    // English free path: bilingual prompts on language drills
+    // English starter path: bilingual prompts on language drills
     {
-      const freeLessons = englishContent.units
+      const starterLessons = englishContent.units
         .flatMap((u) => u.lessons)
-        .filter((l) => l.isFree && !l.isExam)
+        .filter((l) => !l.isExam)
         .slice(0, 5);
-      const drills = freeLessons.flatMap((l) => l.exercises).filter((e) => LANG_DRILLS.has(e.type));
+      const drills = starterLessons.flatMap((l) => l.exercises).filter((e) => LANG_DRILLS.has(e.type));
       expect(drills.length).toBeGreaterThan(0);
       expect(drills.filter(hasHelp).length / drills.length).toBeGreaterThanOrEqual(0.5);
     }
   });
 
-  it("core freemium path lessons have bilingual titles and ≥1 exercise", () => {
+  it("core starter path lessons have bilingual titles and ≥1 exercise", () => {
     for (const slug of ["english", "programming", "chess"] as const) {
       const c = courses.find((x) => x.slug === slug)!;
-      const free = c.units
+      const starter = c.units
         .flatMap((u) => u.lessons)
-        .filter((l) => l.isFree)
+        .filter((l) => !l.isExam)
         .slice(0, 5);
-      expect(free.length).toBeGreaterThanOrEqual(5);
-      for (const l of free) {
+      expect(starter.length).toBeGreaterThanOrEqual(5);
+      for (const l of starter) {
         expect(l.titleUk.trim().length).toBeGreaterThan(0);
         expect(l.titleEn?.trim().length ?? 0).toBeGreaterThan(0);
-        expect(l.exercises.length).toBeGreaterThan(0);
+        expect(l.exercises.length).toBeGreaterThanOrEqual(1);
       }
     }
   });
@@ -685,11 +726,10 @@ describe("course content integrity", () => {
     }
   });
 
-  it("programming includes map/filter free lesson", () => {
+  it("programming includes map/filter lesson", () => {
     const lessons = programmingContent.units.flatMap((u) => u.lessons);
     const map = lessons.find((l) => l.slug === "js-map-filter");
     expect(map).toBeTruthy();
-    expect(map!.isFree).toBe(true);
     expect(map!.exercises.length).toBeGreaterThanOrEqual(3);
   });
 
@@ -707,22 +747,22 @@ describe("course content integrity", () => {
     expect(jsonUnit.lessons.some((l) => l.isExam)).toBe(true);
   });
 
-  it("wave 169 free practice lessons exist", () => {
+  it("wave 169 practice lessons exist", () => {
     const ts = typescriptContent.units.flatMap((u) => u.lessons);
-    expect(ts.some((l) => l.slug === "tsc-pick-required" && l.isFree)).toBe(true);
+    expect(ts.some((l) => l.slug === "tsc-pick-required")).toBe(true);
     const qa = qaTheoryContent.units.flatMap((u) => u.lessons);
-    expect(qa.some((l) => l.slug === "qt-df-report-practice" && l.isFree)).toBe(true);
+    expect(qa.some((l) => l.slug === "qt-df-report-practice")).toBe(true);
     const css = cssLayoutContent.units.flatMap((u) => u.lessons);
-    expect(css.some((l) => l.slug === "cl-flex-gap-center" && l.isFree)).toBe(true);
+    expect(css.some((l) => l.slug === "cl-flex-gap-center")).toBe(true);
   });
 
-  it("wave 170 free lessons + flashcard decks", () => {
+  it("wave 170 practice lessons + flashcard decks", () => {
     const chessLessons = chessContent.units.flatMap((u) => u.lessons);
-    expect(chessLessons.some((l) => l.slug === "opposition-basics" && l.isFree)).toBe(true);
+    expect(chessLessons.some((l) => l.slug === "opposition-basics")).toBe(true);
     const logicLessons = logicContent.units.flatMap((u) => u.lessons);
-    expect(logicLessons.some((l) => l.slug === "ded-0" && l.isFree)).toBe(true);
+    expect(logicLessons.some((l) => l.slug === "ded-0")).toBe(true);
     const htmlLessons = htmlSemanticsContent.units.flatMap((u) => u.lessons);
-    expect(htmlLessons.some((l) => l.slug === "hs-doc-semantics-intro" && l.isFree)).toBe(true);
+    expect(htmlLessons.some((l) => l.slug === "hs-doc-semantics-intro")).toBe(true);
     expect(FLASHCARD_DECKS.some((d) => d.slug === "english-meetings")).toBe(true);
     expect(FLASHCARD_DECKS.some((d) => d.slug === "sql-oracle-071")).toBe(true);
   });
@@ -803,7 +843,7 @@ describe("course content integrity", () => {
       [postgresqlAppsContent, 9, "pg-forgeboard-db-lab"],
       [gitWorkflowsContent, 8, "gw-forgeboard-conflict-lab"],
       [webSecurityContent, 9, "ws-forgeboard-security-lab"],
-      [aiDevelopmentContent, 9, "ai-forgeboard-review-lab"],
+      [aiDevelopmentContent, 10, "ai-forgeboard-review-lab"],
       [nextjsFullstackContent, 10, "nx-forgeboard-app-lab"],
       [appliedAlgorithmsContent, 9, "aa-forgeboard-perf-lab"],
     ];
@@ -813,10 +853,6 @@ describe("course content integrity", () => {
         expect(u.lessons.some((l) => l.isExam), `${course.slug}/${u.slug}`).toBe(true);
       }
       const allLessons = course.units.flatMap((u) => u.lessons);
-      expect(
-        allLessons.filter((l) => l.isFree && !l.isExam).length,
-        `${course.slug} free non-exam`,
-      ).toBeGreaterThanOrEqual(5);
       expect(allLessons.some((l) => l.slug === labSlug && !l.isExam), `${course.slug}/${labSlug}`).toBe(
         true,
       );
@@ -840,11 +876,11 @@ describe("course content integrity", () => {
 
   it("AI skills stack: 5 deep tracks + ai_coder_control unit integrity", () => {
     const expectedAiTracks: Array<[CourseContent, number]> = [
-      [pythonForAiContent, 9],
-      [agenticSystemsContent, 9],
-      [llmopsContent, 9],
-      [aiSecurityContent, 9],
-      [aiProductContent, 8],
+      [pythonForAiContent, 10],
+      [agenticSystemsContent, 10],
+      [llmopsContent, 10],
+      [aiSecurityContent, 10],
+      [aiProductContent, 9],
     ];
     for (const [course, unitCount] of expectedAiTracks) {
       expect(course.units.length, course.slug).toBe(unitCount);
@@ -852,11 +888,6 @@ describe("course content integrity", () => {
         expect(u.lessons.filter((l) => !l.isExam).length, `${course.slug}/${u.slug} non-exam`).toBe(2);
         expect(u.lessons.filter((l) => l.isExam).length, `${course.slug}/${u.slug} exam`).toBe(1);
       }
-      const allLessons = course.units.flatMap((u) => u.lessons);
-      expect(
-        allLessons.filter((l) => l.isFree && !l.isExam).length,
-        `${course.slug} free non-exam`,
-      ).toBeGreaterThanOrEqual(5);
       for (const ex of collectExercises(course)) {
         if (ex.type === "code_order") {
           expect(ex.lines.length, `${course.slug}/${ex.id}`).toBe(ex.correct.length);
@@ -953,6 +984,42 @@ describe("explain exercises (SPEC 92)", async () => {
   });
 });
 
+describe("QA exercise localization", async () => {
+  const { localizeMatchPairs } = await import("@eduforge/shared");
+
+  it("keeps translated match labels attached to their canonical answers", () => {
+    const exercises = collectExercises(qaTheoryContent);
+    const ids = ["qt-f6", "qt-art-1", "qt-art-6", "qt-art-8", "qt-art-11", "qt-art-14", "qt-art-15", "qt-bb8", "qt-st2", "qt-art-20", "qt-art-23", "qt-art-24", "qt-df-p4", "qt-df7", "qt-art-27", "qa-scen-2", "qa-scen-3", "qa-scen-5", "qa-scen-8", "qa-scen-10", "qt-rpr2"];
+    for (const id of ids) {
+      const ex = exercises.find((item) => item.id === id);
+      expect(ex?.type, id).toBe("match");
+      if (!ex || ex.type !== "match") throw new Error(`Missing match: ${id}`);
+      expect(ex.pairsEn?.length, id).toBe(ex.pairs.length);
+      const uk = localizeMatchPairs("uk", ex);
+      const en = localizeMatchPairs("en", ex);
+      for (let i = 0; i < ex.pairs.length; i++) {
+        expect({ left: en[i]!.left, right: en[i]!.right }, id).toEqual(ex.pairs[i]);
+        expect({ left: uk[i]!.labelLeft, right: uk[i]!.labelRight }, id).toEqual(ex.pairs[i]);
+        expect({ left: en[i]!.labelLeft, right: en[i]!.labelRight }, id).toEqual(ex.pairsEn![i]);
+        expect(en[i]!.labelLeft + en[i]!.labelRight, id).not.toMatch(/[А-Яа-яІіЇїЄєҐґ]/u);
+      }
+    }
+  });
+
+  it("aligns localized report sections with their canonical order values", () => {
+    const ex = collectExercises(qaTheoryContent).find((item) => item.id === "qt-rpr3");
+    expect(ex?.type).toBe("code_order");
+    if (!ex || ex.type !== "code_order") throw new Error("Missing report order exercise");
+    expect(ex.linesUk).toEqual([
+      "Надати передумови та кроки відтворення",
+      "Порівняти очікуваний і фактичний результат",
+      "Вказати тяжкість і вплив",
+      "Зафіксувати середовище: версію, браузер, ОС та роль",
+    ]);
+    expect(ex.lines.map((line) => ex.correct.indexOf(line))).toEqual([1, 2, 3, 0]);
+  });
+});
+
 describe("js_fundamentals prompt quality (SPEC 92)", () => {
   it("exercises have distinct, descriptive UK and EN prompts", () => {
     for (const u of jsFundamentalsContent.units) {
@@ -970,26 +1037,139 @@ describe("js_fundamentals prompt quality (SPEC 92)", () => {
 
 
 describe("new and extended deep tracks (learning-improvements)", () => {
-  it("REST API Design has 24 bilingual lessons across 6 units", () => {
-    expect(restApiDesignContent.units).toHaveLength(6);
+  it("keeps English choices aligned in the assembled applied-track courses", () => {
+    for (const course of [
+      goFundamentalsContent,
+      frontendPerformanceContent,
+      restApiDesignContent,
+      browserWebApisContent,
+      webAccessibilityContent,
+    ]) {
+      for (const unit of course.units) {
+        for (const lesson of unit.lessons) {
+          for (const exercise of lesson.exercises) {
+            if (exercise.type !== "mcq" && exercise.type !== "code_read") continue;
+            expect(exercise.optionsEn, exercise.id).toHaveLength(exercise.options.length);
+            for (const option of exercise.optionsEn ?? []) {
+              expect(option.trim(), exercise.id).not.toBe("");
+              expect(option, exercise.id).not.toMatch(/[\u0400-\u04ff]/u);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("applied capstones teach before four-question transfer exams", () => {
+    for (const course of [
+      goFundamentalsContent,
+      webAccessibilityContent,
+      restApiDesignContent,
+      frontendPerformanceContent,
+      browserWebApisContent,
+    ]) {
+      const applied = course.units.at(-1)!;
+      expect(applied.lessons, course.slug).toHaveLength(3);
+      const [first, second, control] = applied.lessons;
+      for (const taught of [first!, second!]) {
+        expect(taught.isExam, taught.slug).not.toBe(true);
+        expect(taught.exercises[0]?.type, taught.slug).toBe("concept");
+        expect(taught.exercises.length, taught.slug).toBeGreaterThanOrEqual(4);
+      }
+      expect(control!.isExam, control!.slug).toBe(true);
+      expect(control!.exercises, control!.slug).toHaveLength(4);
+      const taughtPrompts = new Set([first!, second!].flatMap((row) => row.exercises.map((ex) => ex.promptUk)));
+      for (const exercise of control!.exercises) {
+        expect(taughtPrompts.has(exercise.promptUk), exercise.id).toBe(false);
+      }
+    }
+  });
+
+  it("REST API Design has 27 bilingual lessons across 7 units", () => {
+    expect(restApiDesignContent.units).toHaveLength(7);
     const lessons = restApiDesignContent.units.flatMap((u) => u.lessons);
-    expect(lessons).toHaveLength(24);
-    expect(lessons.filter((l) => l.isExam)).toHaveLength(6);
+    expect(lessons).toHaveLength(27);
+    expect(lessons.filter((l) => l.isExam)).toHaveLength(7);
     for (const l of lessons) {
       expect(l.titleUk.trim().length).toBeGreaterThan(0);
       expect(l.titleEn?.trim().length ?? 0).toBeGreaterThan(0);
     }
   });
 
-  it("Frontend Performance and Browser Web APIs have 24 bilingual lessons each", () => {
+  it("Frontend Performance and Browser Web APIs have 27 bilingual lessons each", () => {
     for (const c of [frontendPerformanceContent, browserWebApisContent]) {
-      expect(c.units, c.slug).toHaveLength(6);
+      expect(c.units, c.slug).toHaveLength(7);
       const lessons = c.units.flatMap((u) => u.lessons);
-      expect(lessons, c.slug).toHaveLength(24);
-      expect(lessons.filter((l) => l.isExam), c.slug).toHaveLength(6);
+      expect(lessons, c.slug).toHaveLength(27);
+      expect(lessons.filter((l) => l.isExam), c.slug).toHaveLength(7);
       for (const l of lessons) {
         expect(l.titleUk.trim().length).toBeGreaterThan(0);
         expect(l.titleEn?.trim().length ?? 0).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("Electrical Engineering has 60 units, 360 lessons, and 10-task exams", () => {
+    expect(electricalEngineeringContent.units).toHaveLength(60);
+    const lessons = electricalEngineeringContent.units.flatMap((u) => u.lessons);
+    expect(lessons).toHaveLength(360);
+    const exams = lessons.filter((l) => l.isExam);
+    expect(exams).toHaveLength(60);
+
+    for (const unit of electricalEngineeringContent.units) {
+      expect(unit.lessons).toHaveLength(6);
+      const exam = unit.lessons[5];
+      expect(exam?.isExam).toBe(true);
+      const formA = exam?.exercises.filter((e) => e.examVariant === "A") ?? [];
+      const formB = exam?.exercises.filter((e) => e.examVariant === "B") ?? [];
+      expect(formA, unit.slug).toHaveLength(10);
+      expect(formB, unit.slug).toHaveLength(10);
+      for (const form of [formA, formB]) {
+        expect(form.filter((e) => e.type === "mcq").length, unit.slug).toBeLessThanOrEqual(4);
+        expect(form.some((e) => e.type === "concept" || e.type === "explain"), unit.slug).toBe(false);
+      }
+    }
+
+    // Projects 58, 59, 60 have 1.0 passThreshold
+    const projectUnits = electricalEngineeringContent.units.slice(57, 60);
+    for (const pu of projectUnits) {
+      const exam = pu.lessons[5];
+      expect(exam?.passThreshold).toBe(1.0);
+    }
+  });
+
+  it("electrical engineering lessons are original version-2 instruction", () => {
+    const banned = /коефіцієнті 1\.5|factor 1\.5|базовому значенні|Частина \d|Part \d/i;
+    const bodies = new Set<string>();
+    for (const unit of electricalEngineeringContent.units) {
+      expect(unit.titleUk, unit.slug).not.toMatch(banned);
+      expect(unit.titleEn, unit.slug).not.toMatch(banned);
+      for (const lesson of unit.lessons) {
+        expect(lesson.contentVersion, lesson.slug).toBe(2);
+        expect(lesson.titleUk, lesson.slug).not.toMatch(banned);
+        expect(lesson.titleEn ?? "", lesson.slug).not.toMatch(banned);
+        if (lesson.isExam) continue;
+        const concept = lesson.exercises.find((e) => e.type === "concept");
+        const explain = lesson.exercises.find((e) => e.type === "explain");
+        const checks = lesson.exercises.filter((e) => e.type !== "concept" && e.type !== "explain");
+        expect(concept, lesson.slug).toBeTruthy();
+        expect(explain, lesson.slug).toBeTruthy();
+        expect(checks.length, lesson.slug).toBeGreaterThanOrEqual(3);
+        expect(new Set(checks.map((e) => e.type)).size, lesson.slug).toBeGreaterThanOrEqual(2);
+        const body = "bodyUk" in (concept ?? {}) ? String((concept as { bodyUk?: string }).bodyUk ?? "") : "";
+        expect(body.length, lesson.slug).toBeGreaterThan(400);
+        expect(bodies.has(body), lesson.slug).toBe(false);
+        bodies.add(body);
+        expect(body, lesson.slug).not.toMatch(banned);
+        if (unit.slug === "ee-01-matter-charge") {
+          const blob = JSON.stringify(lesson);
+          expect(blob, lesson.slug).not.toMatch(/Ом|Ohm|Кірхгоф|Kirchhoff/);
+        }
+        for (const ex of lesson.exercises) {
+          expect(ex.id, lesson.slug).toMatch(/v2/);
+          expect(ex.contentVersion, ex.id).toBe("2");
+          if (ex.promptEn) expect(ex.promptUk, ex.id).not.toBe(ex.promptEn);
+        }
       }
     }
   });

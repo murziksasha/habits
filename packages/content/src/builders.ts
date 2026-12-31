@@ -54,7 +54,7 @@ export function mcq(
   options: string[],
   correctIndex: number,
   note?: Note,
-): Exercise {
+): Extract<Exercise, { type: "mcq" }> {
   return { id, type: "mcq", promptUk, promptEn, options, correctIndex, ...note };
 }
 
@@ -90,7 +90,7 @@ export function codeRead(
   options: string[],
   correctIndex: number,
   note?: Note,
-): Exercise {
+): Extract<Exercise, { type: "code_read" }> {
   return {
     id,
     type: "code_read",
@@ -112,7 +112,7 @@ export function codeOrder(
   lines: string[],
   correct: string[],
   note?: Note,
-): Exercise {
+): Extract<Exercise, { type: "code_order" }> {
   return { id, type: "code_order", promptUk, promptEn, language, lines, correct, ...note };
 }
 
@@ -121,7 +121,7 @@ export function matchEx(
   promptUk: string,
   promptEn: string,
   pairs: { left: string; right: string }[],
-): Exercise {
+): Extract<Exercise, { type: "match" }> {
   return { id, type: "match", promptUk, promptEn, pairs };
 }
 
@@ -140,6 +140,9 @@ export function codeRun(
     hintEn?: string;
     solutionUk?: string;
     solutionEn?: string;
+    limitationsUk?: string;
+    limitationsEn?: string;
+    checkMode?: "behavior" | "text" | "both";
   },
 ): Exercise {
   return {
@@ -157,6 +160,44 @@ export function codeRun(
     hintEn: extra?.hintEn,
     solutionUk: extra?.solutionUk,
     solutionEn: extra?.solutionEn,
+    limitationsUk: extra?.limitationsUk,
+    limitationsEn: extra?.limitationsEn,
+    checkMode: extra?.checkMode,
+  };
+}
+
+export function codeJudge(
+  id: string,
+  promptUk: string,
+  promptEn: string,
+  language: "javascript" | "typescript" | "python" | "bash",
+  starter: string,
+  tests: {
+    type: "stdout_contains" | "stdout_equals" | "exit_code" | "not_stdout_contains";
+    value: string | number;
+  }[],
+  extra?: {
+    timeoutMs?: number;
+    accepted?: string[];
+    requiredSource?: string[];
+    forbiddenSource?: string[];
+    caseSensitive?: boolean;
+    checkMode?: "behavior" | "text" | "both";
+    limitationsUk?: string;
+    limitationsEn?: string;
+    explanationUk?: string;
+    explanationEn?: string;
+  },
+): Exercise {
+  return {
+    id,
+    type: "code_judge",
+    promptUk,
+    promptEn,
+    language,
+    starter,
+    tests,
+    ...extra,
   };
 }
 
@@ -169,7 +210,7 @@ export function codeOutputMcq(
   options: string[],
   correctIndex: number,
   note?: Note,
-): Exercise {
+): Extract<Exercise, { type: "code_output" }> {
   return {
     id,
     type: "code_output",
@@ -195,7 +236,7 @@ export function codeOrderAuto(
   language: string,
   correct: string[],
   note?: Note,
-): Exercise {
+): Extract<Exercise, { type: "code_order" }> {
   const lines =
     correct.length >= 2 ? [...correct.slice(1), correct[0]!] : [...correct];
   return codeOrder(id, promptUk, promptEn, language, lines, correct, note);

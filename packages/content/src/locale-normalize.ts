@@ -1,4 +1,5 @@
 import { SKILL_PROMPT_EN_BY_ID } from "./skill-prompt-en.js";
+import { GLOBAL_LOCALE_ENRICHMENT_BY_ID } from "./locale/index.js";
 import type { CourseContent, Exercise } from "./types.js";
 
 function withPromptEn(ex: Exercise): Exercise {
@@ -13,49 +14,77 @@ function withPromptEn(ex: Exercise): Exercise {
   return { ...any, promptEn: any.promptUk } as Exercise;
 }
 
-/** Align with @eduforge/shared FREE_LESSONS_PER_COURSE (path order, skip exams). */
+function withEnrichment(ex: Exercise): Exercise {
+  const withPrompt = withPromptEn(ex);
+  const enrich = GLOBAL_LOCALE_ENRICHMENT_BY_ID[ex.id];
+  if (!enrich) return withPrompt;
+
+  const any = withPrompt as Record<string, unknown>;
+  const res: Record<string, unknown> = { ...any };
+
+  if (enrich.optionsEn && (!res.optionsEn || !Array.isArray(res.optionsEn) || (res.optionsEn as string[]).length === 0)) {
+    res.optionsEn = enrich.optionsEn;
+  }
+  if (enrich.pairsEn && (!res.pairsEn || !Array.isArray(res.pairsEn) || (res.pairsEn as unknown[]).length === 0)) {
+    res.pairsEn = enrich.pairsEn;
+  }
+  if (enrich.passageEn && !res.passageEn) {
+    res.passageEn = enrich.passageEn;
+  }
+  if (enrich.textEn && !res.textEn) {
+    res.textEn = enrich.textEn;
+  }
+  if (enrich.notesEn && !res.notesEn) {
+    res.notesEn = enrich.notesEn;
+  }
+  if (enrich.quizEn && res.quiz && typeof res.quiz === "object") {
+    res.quiz = {
+      ...(res.quiz as Record<string, unknown>),
+      qEn: enrich.quizEn.qEn ?? (res.quiz as Record<string, unknown>).qEn,
+      optionsEn: enrich.quizEn.optionsEn ?? (res.quiz as Record<string, unknown>).optionsEn,
+    };
+  }
+  if (enrich.questionsEn && Array.isArray(res.questions)) {
+    res.questions = (res.questions as Record<string, unknown>[]).map((q, idx) => {
+      const qEnrich = enrich.questionsEn?.[idx];
+      if (!qEnrich) return q;
+      return {
+        ...q,
+        qEn: qEnrich.qEn ?? q.qEn,
+        optionsEn: qEnrich.optionsEn ?? q.optionsEn,
+      };
+    });
+  }
+
+  return res as Exercise;
+}
+
+/**
+ * @deprecated EduForge is 100% free for all users. Kept for backwards compatibility.
+ */
 export const FREEMIUM_FREE_LESSON_COUNT = 5;
 
 /**
- * Mark the first N non-exam lessons in course path order as free.
- * Does not unmark existing free exams or extra free lessons.
+ * @deprecated EduForge is 100% free for all users. All lessons are accessible.
+ * Preserves the course structure without mutating lessons or marking isFree.
  */
 export function ensureFreemiumFreeLessons(
   course: CourseContent,
-  freeCount = FREEMIUM_FREE_LESSON_COUNT,
+  _freeCount = FREEMIUM_FREE_LESSON_COUNT,
 ): CourseContent {
-  let remaining = freeCount;
-  return {
-    ...course,
-    units: course.units.map((u) => ({
-      ...u,
-      lessons: u.lessons.map((l) => {
-        if (l.isExam) return l;
-        if (l.isFree) {
-          remaining = Math.max(0, remaining - 1);
-          return l;
-        }
-        if (remaining > 0) {
-          remaining -= 1;
-          return { ...l, isFree: true };
-        }
-        return l;
-      }),
-    })),
-  };
+  return course;
 }
 
-/** Ensure every exercise with promptUk has promptEn (skill tracks + future seeds). */
+/** Ensure every exercise with promptUk has promptEn and full bilingual options/pairs parity. */
 export function normalizeCourseLocales(course: CourseContent): CourseContent {
-  const withEn = {
+  return {
     ...course,
     units: course.units.map((u) => ({
       ...u,
       lessons: u.lessons.map((l) => ({
         ...l,
-        exercises: l.exercises.map(withPromptEn),
+        exercises: l.exercises.map(withEnrichment),
       })),
     })),
   };
-  return ensureFreemiumFreeLessons(withEn);
 }

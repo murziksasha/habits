@@ -23,6 +23,8 @@ const PROMPT_TYPES = new Set([
   "concept",
   "explain",
   "video",
+  "numeric",
+  "circuit_lab",
 ]);
 
 function everyLesson(fn: (lesson: LessonContent, courseSlug: string, unitSlug: string) => void) {
@@ -139,15 +141,20 @@ describe("content quality gate", () => {
           case "comprehension": {
             const rec = ex as {
               passage?: string;
-              questions?: { q: string; options: string[]; correctIndex: number }[];
+              passageEn?: string;
+              questions?: { q: string; qEn?: string; options: string[]; optionsEn?: string[]; correctIndex: number }[];
             };
             if (!nonempty(rec.passage)) gaps.push(`${loc}:passage`);
+            if (rec.passageEn !== undefined && !nonempty(rec.passageEn)) gaps.push(`${loc}:passageEn`);
             if (!Array.isArray(rec.questions) || rec.questions.length === 0) {
               gaps.push(`${loc}:questions`);
             }
             for (const [i, q] of (rec.questions ?? []).entries()) {
               if (!nonempty(q.q)) gaps.push(`${loc}:q${i}`);
+              if (rec.passageEn && !nonempty(q.qEn)) gaps.push(`${loc}:qEn${i}`);
               checkMcq(`${loc}:q${i}`, q.options, q.correctIndex, gaps);
+              if (q.optionsEn && q.optionsEn.length !== q.options.length) gaps.push(`${loc}:optionsEn${i}`);
+              if (rec.passageEn && !q.optionsEn) gaps.push(`${loc}:optionsEn${i}`);
             }
             break;
           }
@@ -189,11 +196,84 @@ describe("content quality gate", () => {
             }
             break;
           }
+          case "numeric": {
+            const rec = ex as {
+              target?: unknown;
+              fields?: { target?: unknown }[];
+            };
+            if (rec.target === undefined && (!Array.isArray(rec.fields) || rec.fields.length === 0)) {
+              gaps.push(`${loc}:target-or-fields`);
+            }
+            break;
+          }
+          case "circuit_lab": {
+            const rec = ex as {
+              analysis?: unknown;
+              criteria?: unknown[];
+            };
+            if (!rec.analysis) gaps.push(`${loc}:analysis`);
+            if (!Array.isArray(rec.criteria) || rec.criteria.length === 0) {
+              gaps.push(`${loc}:criteria`);
+            }
+            break;
+          }
           default:
             break;
         }
       }
     });
+    expect(gaps).toEqual([]);
+  });
+
+  it("keeps English titles, pairs, hints, RSVP texts, and chess notes localized", () => {
+    const cyrillic = /[А-Яа-яІіЇїЄєҐґ]/u;
+    const gaps: string[] = [];
+    for (const course of ALL_COURSE_CONTENTS) {
+      for (const unit of course.units) {
+        if (cyrillic.test(unit.titleEn ?? "")) {
+          gaps.push(`unit-titleEn:${course.slug}/${unit.slug}`);
+        }
+        for (const lesson of unit.lessons) {
+          if (cyrillic.test(lesson.titleEn ?? "")) {
+            gaps.push(`lesson-titleEn:${course.slug}/${lesson.slug}`);
+          }
+          for (const ex of lesson.exercises) {
+            const loc = `${course.slug}/${lesson.slug}/${ex.id}`;
+            if (ex.type === "match") {
+              const hasCyr = ex.pairs.some((p) => cyrillic.test(p.left) || cyrillic.test(p.right));
+              if (hasCyr && (!ex.pairsEn || ex.pairsEn.length !== ex.pairs.length)) {
+                gaps.push(`${loc}:pairsEn`);
+              }
+            }
+            if (ex.type === "rsvp" && cyrillic.test(ex.text) && !nonempty(ex.textEn)) {
+              gaps.push(`${loc}:textEn`);
+            }
+            if (ex.type === "chess_lesson" && cyrillic.test(ex.notesUk) && (!nonempty(ex.notesEn) || ex.notesEn === ex.notesUk)) {
+              gaps.push(`${loc}:notesEn`);
+            }
+            if (ex.type === "logic_puzzle" && nonempty(ex.hintUk) && !nonempty(ex.hintEn)) {
+              gaps.push(`${loc}:hintEn`);
+            }
+          }
+        }
+      }
+    }
+    expect(gaps).toEqual([]);
+  });
+
+  it("requires at least 4 assessable items in non-drill unit exams", () => {
+    const passive = new Set(["concept", "rsvp", "video"]);
+    const gaps: string[] = [];
+    for (const course of ALL_COURSE_CONTENTS) {
+      if (course.slug === "typing" || course.slug === "speed_reading") continue;
+      for (const unit of course.units) {
+        for (const lesson of unit.lessons) {
+          if (!lesson.isExam) continue;
+          const count = lesson.exercises.filter((e) => !passive.has(e.type)).length;
+          if (count < 4) gaps.push(`${course.slug}/${lesson.slug}:${count}`);
+        }
+      }
+    }
     expect(gaps).toEqual([]);
   });
 

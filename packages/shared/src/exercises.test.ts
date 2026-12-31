@@ -4,11 +4,31 @@ import {
   courseSlugPattern,
   isKnownExerciseType,
   parseExerciseShape,
+  exerciseSchema,
   validateExercises,
 } from "./exercises.js";
 import { DEFAULT_PLATFORM_THEME, platformThemeSchema } from "./theme.js";
 
 describe("exercise shape schema", () => {
+  it("preserves Ukrainian ordering labels while retaining canonical answers", () => {
+    const parsed = exerciseSchema.parse({
+      id: "localized-order", type: "code_order", promptUk: "Впорядкуйте",
+      lines: ["second", "first"], linesUk: ["другий", "перший"], correct: ["first", "second"],
+    });
+    expect(parsed.type === "code_order" && parsed.linesUk).toEqual(["другий", "перший"]);
+    expect(parsed.type === "code_order" && parsed.correct).toEqual(["first", "second"]);
+  });
+  it("preserves an English RSVP passage through exercise validation", () => {
+    const parsed = exerciseSchema.parse({ id: "rsvp-locale", type: "rsvp", promptUk: "Читайте", text: "Український текст", textEn: "English text", wpm: 180 });
+    expect(parsed.type === "rsvp" && parsed.textEn).toBe("English text");
+  });
+  it("preserves translated chess quiz choices through exercise validation", () => {
+    const parsed = exerciseSchema.parse({
+      id: "chess-quiz", type: "chess_lesson", promptUk: "Позиція", fen: "position",
+      notesUk: "Пояснення", quiz: { q: "Питання", qEn: "Question", options: ["Так", "Ні"], optionsEn: ["Yes", "No"], correctIndex: 0 },
+    });
+    expect(parsed.type === "chess_lesson" && parsed.quiz?.optionsEn).toEqual(["Yes", "No"]);
+  });
   it("accepts known types with id", () => {
     for (const type of EXERCISE_TYPES) {
       const r = parseExerciseShape({ id: `x-${type}`, type, promptUk: "тест" });
@@ -47,6 +67,38 @@ describe("validateExercises", () => {
       },
     ]);
     expect(r.ok).toBe(true);
+  });
+
+  it("enforces both promptUk and promptEn when requireBothLocales is set", () => {
+    const withoutEn = validateExercises(
+      [
+        {
+          id: "1",
+          type: "mcq",
+          promptUk: "Питання?",
+          options: ["A", "B"],
+          correctIndex: 0,
+        },
+      ],
+      { requireBothLocales: true },
+    );
+    expect(withoutEn.ok).toBe(false);
+    expect(withoutEn.errors[0]).toContain("missing_prompt_en_or_uk");
+
+    const withBoth = validateExercises(
+      [
+        {
+          id: "1",
+          type: "mcq",
+          promptUk: "Питання?",
+          promptEn: "Question?",
+          options: ["A", "B"],
+          correctIndex: 0,
+        },
+      ],
+      { requireBothLocales: true },
+    );
+    expect(withBoth.ok).toBe(true);
   });
 
   it("accepts empty array (publish enforces min lessons separately)", () => {
