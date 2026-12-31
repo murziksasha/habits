@@ -3,6 +3,7 @@ import { ALL_COURSE_CONTENTS } from "./index.js";
 import { programmingConceptCards } from "./concept-cards/programming.js";
 import { embeddedCppConceptCards } from "./concept-cards/embedded-cpp.js";
 import { sysadminConceptCards } from "./concept-cards/sysadmin.js";
+import { devopsConceptCards } from "./concept-cards/devops.js";
 import type { Exercise } from "./types.js";
 
 const COVERED_COURSES: ReadonlyArray<{
@@ -12,6 +13,7 @@ const COVERED_COURSES: ReadonlyArray<{
   { slug: "programming", cards: programmingConceptCards },
   { slug: "embedded_cpp", cards: embeddedCppConceptCards },
   { slug: "sysadmin", cards: sysadminConceptCards },
+  { slug: "devops", cards: devopsConceptCards },
 ];
 
 describe("coding courses concept cards coverage", () => {
