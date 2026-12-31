@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_COURSE_CONTENTS } from "./index.js";
 import { programmingConceptCards } from "./concept-cards/programming.js";
+import { embeddedCppConceptCards } from "./concept-cards/embedded-cpp.js";
 import type { Exercise } from "./types.js";
 
 const COVERED_COURSES: ReadonlyArray<{
@@ -8,6 +9,7 @@ const COVERED_COURSES: ReadonlyArray<{
   cards: Readonly<Record<string, Exercise>>;
 }> = [
   { slug: "programming", cards: programmingConceptCards },
+  { slug: "embedded_cpp", cards: embeddedCppConceptCards },
 ];
 
 describe("coding courses concept cards coverage", () => {

@@ -60,6 +60,7 @@ import { expandQaTheory } from "./expansion/qa-theory-exp.js";
 import { expandProgramming } from "./expansion/programming-exp.js";
 import { attachConceptCards } from "./concept-cards/apply.js";
 import { programmingConceptCards } from "./concept-cards/programming.js";
+import { embeddedCppConceptCards } from "./concept-cards/embedded-cpp.js";
 import { expandSqlFundamentals } from "./expansion/sql-fundamentals-exp.js";
 import { expandEmbeddedCpp } from "./expansion/embedded-cpp-exp.js";
 import { expandSysadmin } from "./expansion/sysadmin-exp.js";
@@ -93,7 +94,7 @@ export const reactFundamentalsContent = normalizeCourseLocales(expandCoreTransfe
 export const sqlFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandSqlFundamentals(sqlFundamentalsRaw)));
 export const nodeFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandNodeFundamentals(nodeFundamentalsRaw)));
 export const expressFundamentalsContent = normalizeCourseLocales(expandCoreTransfer(expandExpressFundamentals(expressFundamentalsRaw)));
-export const embeddedCppContent = normalizeCourseLocales(expandCoreTransfer(expandEmbeddedCpp(embeddedCppRaw)));
+export const embeddedCppContent = normalizeCourseLocales(attachConceptCards(expandCoreTransfer(expandEmbeddedCpp(embeddedCppRaw)), embeddedCppConceptCards));
 export const sysadminContent = normalizeCourseLocales(expandCoreTransfer(expandSysadmin(sysadminRaw)));
 export const devopsContent = normalizeCourseLocales(expandDevops(devopsRaw));
 export const softwareTestingContent = normalizeCourseLocales(expandCoreTransfer(expandSoftwareTesting(softwareTestingRaw)));
