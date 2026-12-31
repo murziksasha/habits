@@ -11,6 +11,7 @@ import {
   getCourseParts,
   getCoursePrerequisites,
   pickLocale,
+  type AdaptiveDifficultySuggestion,
 } from "@eduforge/shared";
 import { OracleSectionBar, prerequisiteLabels, unitInOracleSection } from "@/components/oracle-sections";
 import { useAuth } from "@/lib/auth-context";
@@ -20,6 +21,7 @@ import { XpBar } from "@/components/xp-bar";
 import { HeartsBar } from "@/components/hearts";
 import { Skeleton } from "@/components/ui";
 import { GuestBanner } from "@/components/guest-banner";
+import { CoursePlacementAndAdaptive } from "@/components/course-placement-adaptive";
 import { getGuestProgress, overlayGuestProgress } from "@/lib/guest-progress";
 import clsx from "clsx";
 
@@ -61,6 +63,8 @@ export function CourseDetailClient() {
       color: string;
     };
     units: Unit[];
+    placementHref?: string | null;
+    adaptiveSuggestion?: AdaptiveDifficultySuggestion | null;
     progress: {
       xp: number;
       level: number;
@@ -83,6 +87,8 @@ export function CourseDetailClient() {
         color: string;
       };
       units: Unit[];
+      placementHref?: string | null;
+      adaptiveSuggestion?: AdaptiveDifficultySuggestion | null;
       progress: {
         xp: number;
         level: number;
@@ -275,6 +281,15 @@ export function CourseDetailClient() {
           </div>
         </div>
       </div>
+
+      <CoursePlacementAndAdaptive
+        courseSlug={slug}
+        locale={locale}
+        totalLessons={allLessons.length}
+        completedCount={completedCount}
+        placementHref={data.placementHref}
+        adaptiveSuggestion={data.adaptiveSuggestion}
+      />
 
       {slug === "electrical_engineering" && currentUnit ? (
         <section className="card space-y-3 border-brand/40" aria-label={t.coursePage.currentStage}>

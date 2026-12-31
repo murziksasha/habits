@@ -11,7 +11,11 @@ import {
   getLocalLabForLesson,
   listLabsForCourse,
   maxHearts,
+  pickAdaptiveCandidates,
+  placementHrefForCourse,
   regenerateHearts,
+  shouldShowPlacementCta,
+  suggestAdaptiveNextStep,
   resolveExamVariantId,
   selectExamVariantExercises,
   stripExamSolutions,
@@ -149,10 +153,15 @@ courseRoutes.get("/:slug", optionalAuth, async (c) => {
         }),
     }));
 
+    const placementHref = shouldShowPlacementCta(course.slug, sorted.length)
+      ? placementHrefForCourse(course.slug)
+      : null;
     return c.json({
       course,
       units: unitsPayload,
       courseLabs: course.contentSource === "cms" ? [] : listLabsForCourse(course.slug),
+      placementHref,
+      adaptiveSuggestion: null,
       progress: {
         xp: 0,
         level: 1,
@@ -232,11 +241,17 @@ courseRoutes.get("/:slug", optionalAuth, async (c) => {
   }));
 
   const hearts = progress?.hearts ?? maxHearts();
+  const placementHref = shouldShowPlacementCta(course.slug, sorted.length)
+    ? placementHrefForCourse(course.slug)
+    : null;
+  const adaptiveSuggestion = suggestAdaptiveNextStep(pickAdaptiveCandidates(unitsPayload));
 
   return c.json({
     course,
     units: unitsPayload,
     courseLabs: course.contentSource === "cms" ? [] : listLabsForCourse(course.slug),
+    placementHref,
+    adaptiveSuggestion,
     progress: progress
       ? {
           xp: progress.xp,

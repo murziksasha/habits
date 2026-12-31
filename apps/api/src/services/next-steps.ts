@@ -16,6 +16,8 @@ import {
   isoWeekBounds,
   loadAdaptiveWeights,
   normalizeProgression,
+  pickAdaptiveCandidates,
+  suggestAdaptiveNextStep,
   PROGRAMMING_MINI_LESSON_SLUGS,
   weeklyMinisRaceSlugs,
 } from "@eduforge/shared";
@@ -114,6 +116,55 @@ export async function buildNextRecommendations(
       continueProgress.filter((item) => item.courseId === row.courseId),
       row.lastLessonId,
     );
+    if (process.env.ADAPTIVE_DIFFICULTY_ENABLED === "1") {
+      const cUnits = continueUnits
+        .filter((u) => u.courseId === row.courseId)
+        .sort((a, b) => a.sortOrder - b.sortOrder);
+      const cLessons = continueLessons.filter((l) => l.courseId === row.courseId);
+      const lpByLesson = new Map(
+        continueProgress
+          .filter((item) => item.courseId === row.courseId)
+          .map((item) => [item.lessonId, item]),
+      );
+      const adaptiveUnits = cUnits.map((u) => ({
+        lessons: cLessons
+          .filter((l) => l.unitId === u.id)
+          .sort((a, b) => a.sortOrder - b.sortOrder)
+          .map((l) => {
+            const lp = lpByLesson.get(l.id);
+            return {
+              id: l.id,
+              titleUk: l.titleUk,
+              titleEn: l.titleEn,
+              status: lp?.status ?? "available",
+              bestScore: lp?.bestScore ?? 0,
+              locked: false,
+              isExam: Boolean(l.isExam),
+              difficulty: l.difficulty,
+              completedAt: lp?.completedAt ?? null,
+            };
+          }),
+      }));
+      const suggestion = suggestAdaptiveNextStep(pickAdaptiveCandidates(adaptiveUnits));
+      if (
+        (suggestion.mode === "review" || suggestion.mode === "skip_ahead") &&
+        suggestion.recommendedLesson
+      ) {
+        recommendations.push({
+          kind: suggestion.mode === "skip_ahead" ? "adaptive_skip_ahead" : "adaptive_review",
+          titleUk: `${suggestion.titleUk}: ${suggestion.recommendedLesson.titleUk}`,
+          titleEn: `${suggestion.titleEn}: ${suggestion.recommendedLesson.titleEn || suggestion.recommendedLesson.titleUk}`,
+          href: `/courses/${row.slug}/lessons/${suggestion.recommendedLesson.id}`,
+          priority: suggestion.mode === "review" ? 15 : 13,
+          meta: {
+            courseSlug: row.slug,
+            adaptiveMode: suggestion.mode,
+            recentAccuracy: suggestion.recentAccuracy,
+            difficultyDelta: suggestion.difficultyDelta,
+          },
+        });
+      }
+    }
     if (targetId) {
       recommendations.push({
         kind: "continue_course",

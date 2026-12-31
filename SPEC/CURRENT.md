@@ -399,3 +399,7 @@ Still later: CRDT collab, judge worker pool, OAuth/SSO, store binaries, trained 
 ### FSRS-4.5 review & cohort metrics
 
 - FSRS-4.5 wired into `/review` queue, spaced review due checks, mistake notebook (`exercise_reviews`), and admin cohort comparison (`GET /admin/metrics/fsrs-cohorts`), gated by `FSRS_SHADOW_ENABLED` / `FSRS_ROLLOUT_PERCENT` (default 0).
+
+### Placement & adaptive difficulty
+
+- Placement test CTA surfaced on large course pages (`sql_fundamentals`, `js_fundamentals`, `chess`, `english`, `programming`, and courses with ≥12 lessons) plus adaptive next-lesson/difficulty suggestions (`review` vs `skip_ahead`, gated in `next-steps.ts` by `ADAPTIVE_DIFFICULTY_ENABLED=0`).
