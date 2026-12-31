@@ -182,7 +182,7 @@ export async function processOneJudgeJob(
       userId: entry.userId,
       finishedAt: Date.now(),
     });
-    throw new Error(msg);
+    throw new Error(msg, { cause: e });
   }
 }
 

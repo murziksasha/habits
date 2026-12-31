@@ -165,7 +165,7 @@ oauthRoutes.get("/google/callback", async (c) => {
   }
 
   // Existing OAuth link
-  let account = await db.query.oauthAccounts.findFirst({
+  const account = await db.query.oauthAccounts.findFirst({
     where: and(
       eq(oauthAccounts.provider, "google"),
       eq(oauthAccounts.providerUserId, providerUserId),
@@ -245,7 +245,7 @@ oauthRoutes.post("/google/dev-login", async (c) => {
   const displayName = String(body.displayName ?? "OAuth Dev").slice(0, 32);
   const providerUserId = String(body.providerUserId ?? `dev-${email}`);
 
-  let account = await db.query.oauthAccounts.findFirst({
+  const account = await db.query.oauthAccounts.findFirst({
     where: and(
       eq(oauthAccounts.provider, "google"),
       eq(oauthAccounts.providerUserId, providerUserId),

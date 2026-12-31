@@ -65,8 +65,8 @@ export function normCode(s: string, caseSensitive: boolean) {
     .replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'")
     .replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
     .replace(/'([^']*)'/g, '"$1"')
-    .replace(/\s*([;,:+\-*\/=<>!%&|^~?])\s*/g, "$1")
-    .replace(/\s*([()\[\]{}])\s*/g, "$1")
+    .replace(/\s*([;,:+\-*/=<>!%&|^~?])\s*/g, "$1")
+    .replace(/\s*([()[\]{}])\s*/g, "$1")
     .replace(/\s+/g, " ")
     .replace(/;+$/g, "")
     .trim();
