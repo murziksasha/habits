@@ -174,17 +174,7 @@
       "count": 2
     }
   },
-  "packages/content/src/electrical-engineering/stage2.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "packages/content/src/electrical-engineering/stage4.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "packages/content/src/electrical-engineering/stage5.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
     }
@@ -194,17 +184,7 @@
       "count": 1
     }
   },
-  "packages/content/src/electrical-engineering/stage7-rest.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "packages/content/src/electrical-engineering/stage8.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "packages/content/src/electrical-engineering/stage9.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
     }
