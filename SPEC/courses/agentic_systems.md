@@ -11,6 +11,10 @@ Recommended next: `llmops`, `ai_security`
 
 Script vs model vs agent, tool schemas, planning & reflection against objective checks, multi-agent tradeoffs (LangGraph, CrewAI, AutoGen, Semantic Kernel as architecture choices), hybrid RAG, and vector store tradeoffs.
 
+## Local Practice Pack
+
+- **Milestone 19 (`forgeboard-m19-agentic` v1.0.0)** on lesson `ag-forgeboard-capstone-lab` — `/labs/forgeboard-m19-agentic-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `ag_choose` — Plain Script vs One Model Call vs an Agent
@@ -41,6 +45,7 @@ Script vs model vs agent, tool schemas, planning & reflection against objective 
 
 - `ag-rg-chunk-hybrid` — Chunking and When Hybrid Search Can Help (4 exercises, including a concept card)
 - `ag-rg-graphrag` — When Relationships Earn GraphRAG (and When They Do Not) (4 exercises, including a concept card)
+- `ag-mid-project-tool-guard` — Mini-project: Tool-Call Allowlist & RAG Citation Validator (4 exercises)
 - `ag-rg-exam` — Checkpoint: RAG and Retrieval [exam] (3 exercises)
 
 ### `ag_vectors` — Vector Stores: Managed vs Self-Host, Filters, Freshness, and Truth

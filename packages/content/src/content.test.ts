@@ -223,10 +223,12 @@ describe("course content integrity", () => {
       ] as const) {
         const unit = course.units.find((item) => item.slug === slug);
         expect(unit, `${course.slug}: ${slug}`).toBeDefined();
-        expect(unit?.lessons).toHaveLength(3);
-        expect(unit?.lessons.slice(0, 2).every((item) => !item.isExam && item.exercises[0]?.type === "concept")).toBe(true);
-        expect(unit?.lessons[2]?.isExam).toBe(true);
-        expect(unit?.lessons[2]?.exercises).toHaveLength(4);
+        expect(unit?.lessons.length).toBeGreaterThanOrEqual(3);
+        const examLesson = unit?.lessons.at(-1);
+        const taughtLessons = unit?.lessons.slice(0, -1) ?? [];
+        expect(taughtLessons.every((item) => !item.isExam && item.exercises[0]?.type === "concept")).toBe(true);
+        expect(examLesson?.isExam).toBe(true);
+        expect(examLesson?.exercises).toHaveLength(4);
       }
     });
 
@@ -891,7 +893,7 @@ describe("course content integrity", () => {
     for (const [course, unitCount] of expectedAiTracks) {
       expect(course.units.length, course.slug).toBe(unitCount);
       for (const u of course.units) {
-        expect(u.lessons.filter((l) => !l.isExam).length, `${course.slug}/${u.slug} non-exam`).toBe(2);
+        expect(u.lessons.filter((l) => !l.isExam).length, `${course.slug}/${u.slug} non-exam`).toBeGreaterThanOrEqual(2);
         expect(u.lessons.filter((l) => l.isExam).length, `${course.slug}/${u.slug} exam`).toBe(1);
       }
       for (const ex of collectExercises(course)) {

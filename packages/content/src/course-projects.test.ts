@@ -72,6 +72,47 @@ const CODE_PROJECT_CASES: Array<{ id: string; solution: Record<string, string> }
       md: "# Browser APIs Architecture\nUses AbortController for cancellation, BroadcastChannel for tab sync, and textContent for XSS-safe DOM updates.",
     },
   },
+  {
+    id: "py-mid-proj",
+    solution: {
+      py: 'import json\ndef clean_jsonl(lines):\n    seen = set()\n    out = []\n    for line in lines:\n        try:\n            row = json.loads(line)\n            if row["id"] not in seen:\n                seen.add(row["id"])\n                out.append(row)\n        except json.JSONDecodeError:\n            continue\n    return out\ndef chunked(items, size):\n    for i in range(0, len(items), size):\n        yield items[i:i + size]',
+    },
+  },
+  {
+    id: "py-cap-proj",
+    solution: {
+      parser: 'ALLOWED_PRIORITIES = {"low", "medium", "high"}\ndef validate_ticket(row):\n    return bool(row.get("ticket_id") and row.get("category") and row.get("priority") in ALLOWED_PRIORITIES)',
+      eval: "def accuracy(expected, predicted):\n    return sum(1 for e, p in zip(expected, predicted) if e == p) / len(expected)",
+      md: "# Eval Rubric\nValidate output schema, run golden set evals, enforce worker timeout.",
+    },
+  },
+  {
+    id: "ag-mid-proj",
+    solution: {
+      js: 'const ALLOWED_TOOLS = new Set(["search_kb", "get_ticket"]); export function routeToolCall(call) { return ALLOWED_TOOLS.has(call.name) ? { allowed: true } : { allowed: false }; } export function verifyCitations(cited, retrieved) { const known = new Set(retrieved); return cited.every((id) => known.has(id)); }',
+    },
+  },
+  {
+    id: "ag-cap-proj",
+    solution: {
+      js: 'export function runAgent(steps, maxSteps = 5) { const seen = new Set(); let n = 0; for (const s of steps) { if (n >= maxSteps) return { status: "handoff" }; const k = JSON.stringify(s); if (seen.has(k)) return { status: "handoff" }; seen.add(k); n++; } return { status: "done", executed: n }; }',
+      md: "# Agent Runbook\nEnforce maxSteps, tool allowlist, and human handoff on repeated calls.",
+    },
+  },
+  {
+    id: "lo-mid-proj",
+    solution: {
+      js: 'export function evaluateRelease(metrics, slo) { const reasons = []; if (metrics.accuracy < slo.minAccuracy) reasons.push("accuracy"); if (metrics.p95Ms > slo.maxP95Ms) reasons.push("p95Ms"); if (metrics.costPer1k > slo.maxCostPer1kUsd) reasons.push("costPer1k"); return { promote: reasons.length === 0, reasons }; }',
+      json: '{"minAccuracy":0.9,"maxP95Ms":1800,"maxCostPer1kUsd":3.0}',
+    },
+  },
+  {
+    id: "lo-cap-proj",
+    solution: {
+      js: 'export function decideCanary(state, canaryMetrics, slo) { if (canaryMetrics.accuracy < slo.minAccuracy || canaryMetrics.errorRate > slo.maxErrorRate) return { action: "rollback", activeVersion: state.stableVersion }; return { action: "promote", activeVersion: state.canaryVersion }; }',
+      md: "# LLMOps Release Policy\nRoll out via canary, trigger automatic rollback on SLO breach, and keep provider fallback ready.",
+    },
+  },
 ];
 
 describe("course hands-on projects: starter fails and reference solution passes", () => {

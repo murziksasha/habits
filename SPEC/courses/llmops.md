@@ -11,6 +11,10 @@ Recommended next: `ai_security`, `devops`
 
 Tracing and token cost (LangSmith, Arize Phoenix, W&B), golden fixture evals in CI without live model calls, HTTP vs GraphQL/gRPC/events, Kafka vs RabbitMQ and idempotent consumers, cloud model decisions (Bedrock, Vertex AI, Azure), serverless vs always-on, and token budgets.
 
+## Local Practice Pack
+
+- **Milestone 20 (`forgeboard-m20-llmops` v1.0.0)** on lesson `lo-forgeboard-capstone-lab` — `/labs/forgeboard-m20-llmops-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `lo_traces` — Traces, Spans, and Token Cost
@@ -41,6 +45,7 @@ Tracing and token cost (LangSmith, Arize Phoenix, W&B), golden fixture evals in 
 
 - `lo-cl-consoles` — Three Consoles, Same Decision: Model ID, Region, Budget Cap (4 exercises, including a concept card)
 - `lo-cl-iam` — Workload Identity Over Static Keys and Safe Region Changes (4 exercises, including a concept card)
+- `lo-mid-project-eval-gate` — Mini-project: LLM Release Eval Gate & Cost Budget (4 exercises)
 - `lo-cl-exam` — Checkpoint: Cloud LLM Consoles [exam] (3 exercises)
 
 ### `lo_cost` — Serverless vs Always-On, Retries, and Token Budget Limits
