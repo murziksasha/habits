@@ -9,4 +9,4 @@ export * from "./classroom.js";
 export * from "./engagement.js";
 export * from "./social.js";
 export * from "./tools.js";
-export { pushSubscriptions, adminAuditLog, feedbackMessages } from "./ops.js";
+export { pushSubscriptions, adminAuditLog, feedbackMessages, idempotencyKeys } from "./ops.js";
