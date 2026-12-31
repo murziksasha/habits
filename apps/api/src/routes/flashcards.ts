@@ -118,7 +118,7 @@ const reviewSchema = z.object({
 
 flashcardRoutes.post("/review", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = reviewSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -250,7 +250,7 @@ const createCardSchema = z.object({
 
 flashcardRoutes.post("/cards", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createCardSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

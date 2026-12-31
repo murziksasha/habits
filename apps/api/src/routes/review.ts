@@ -379,7 +379,7 @@ reviewRoutes.post("/mixed/check", authMiddleware, async (c) => {
   if (!limited.ok) {
     return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
   }
-  const answers = parseSessionAnswers(await c.req.json().catch(() => null));
+  const answers = parseSessionAnswers(await c.req.json<Record<string, unknown>>().catch(() => null));
   if (!answers.length) return c.json({ error: "no_answers" }, 400);
   return c.json(await gradeReviewSession(user, answers, "mixed"));
 });
@@ -477,7 +477,7 @@ reviewRoutes.post("/mistakes/check", authMiddleware, async (c) => {
   if (!limited.ok) {
     return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
   }
-  const answers = parseSessionAnswers(await c.req.json().catch(() => null));
+  const answers = parseSessionAnswers(await c.req.json<Record<string, unknown>>().catch(() => null));
   if (!answers.length) return c.json({ error: "no_answers" }, 400);
   return c.json(await gradeReviewSession(user, answers, "mistakes"));
 });

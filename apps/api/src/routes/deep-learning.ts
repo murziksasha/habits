@@ -134,7 +134,7 @@ deepLearningRoutes.post("/explain-feedback", authMiddleware, async (c) => {
   const limited = await rateLimit({ key: `explain:${user.id}`, limit: 10, windowMs: 60_000 });
   if (!limited.ok) return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
 
-  const body = (await c.req.json().catch(() => null)) as {
+  const body = (await c.req.json<Record<string, unknown>>().catch(() => null)) as {
     lessonId?: string;
     exerciseId?: string;
     text?: string;

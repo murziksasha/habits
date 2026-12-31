@@ -102,7 +102,7 @@ learningRoutes.get("/history", authMiddleware, async (c) => {
 /** Save, update, or remove (null) recurring weekly target of successful attempts (1..1000). */
 learningRoutes.put("/goal", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = updateLearningGoalSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input" }, 400);
@@ -132,7 +132,7 @@ const submitSelfVerifySchema = z.object({
 /** Start a server-governed self-verification session (SPEC Wave 1) */
 learningRoutes.post("/self-verify/start", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = startSelfVerifySchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input" }, 400);
@@ -175,7 +175,7 @@ learningRoutes.post("/self-verify/start", authMiddleware, async (c) => {
 /** Submit first answer for self-verification before disclosing grading (SPEC Wave 1) */
 learningRoutes.post("/self-verify/submit", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = submitSelfVerifySchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input" }, 400);
@@ -477,7 +477,7 @@ learningRoutes.get("/placement/english", authMiddleware, async (c) => {
 
 learningRoutes.post("/placement/english", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = placementSubmitSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   const result = await submitCoursePlacement(user.id, "english", {
@@ -497,7 +497,7 @@ learningRoutes.get("/placement/programming", authMiddleware, async (c) => {
 
 learningRoutes.post("/placement/programming", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = placementSubmitSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   const result = await submitCoursePlacement(user.id, "programming", {
@@ -521,7 +521,7 @@ learningRoutes.post("/placement/:courseSlug", authMiddleware, async (c) => {
   const user = c.get("user");
   const courseSlug = c.req.param("courseSlug");
   if (!courseSlug) return c.json({ error: "invalid_input" }, 400);
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = placementSubmitSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   const result = await submitCoursePlacement(user.id, courseSlug, {

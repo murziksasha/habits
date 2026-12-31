@@ -50,7 +50,7 @@ analyticsRoutes.post("/events", authMiddleware, async (c) => {
   if (!rl.ok) {
     return c.json({ error: "rate_limited", retryAfter: rl.retryAfterSec }, 429);
   }
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = productEventSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input", details: parsed.error.flatten() }, 400);

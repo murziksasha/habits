@@ -33,7 +33,7 @@ adminAppearanceRoutes.get("/appearance", async (c) => {
 
 adminAppearanceRoutes.put("/appearance/draft", async (c) => {
   const actor = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = platformThemeSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input", details: parsed.error.flatten() }, 400);

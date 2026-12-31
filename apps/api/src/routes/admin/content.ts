@@ -67,7 +67,7 @@ const coursePatchSchema = courseCreateSchema.partial().omit({ slug: true }).exte
 
 adminContentRoutes.post("/courses", async (c) => {
   const actor = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = courseCreateSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input", details: parsed.error.flatten() }, 400);
@@ -101,7 +101,7 @@ adminContentRoutes.post("/courses", async (c) => {
 adminContentRoutes.patch("/courses/:id", async (c) => {
   const actor = c.get("user");
   const id = c.req.param("id");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = coursePatchSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   const [updated] = await db
@@ -220,7 +220,7 @@ adminContentRoutes.delete("/courses/:id", async (c) => {
 
 adminContentRoutes.post("/lessons", async (c) => {
   const actor = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = lessonUpsertSchema.extend({
     unitId: z.string().guid(),
     courseId: z.string().guid(),
@@ -258,7 +258,7 @@ adminContentRoutes.post("/lessons", async (c) => {
 adminContentRoutes.patch("/lessons/:id", async (c) => {
   const actor = c.get("user");
   const id = c.req.param("id") as string;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = lessonUpsertSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   if (parsed.data.exercises) {
@@ -300,7 +300,7 @@ adminContentRoutes.patch("/lessons/:id", async (c) => {
 
 adminContentRoutes.post("/lessons/reorder", async (c) => {
   const actor = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = z
     .object({
       items: z.array(z.object({ id: z.string().guid(), sortOrder: z.number().int() })).min(1),
@@ -359,7 +359,7 @@ const unitSchema = z.object({
 
 adminContentRoutes.post("/units", async (c) => {
   const actor = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = unitSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   const [created] = await db
@@ -386,7 +386,7 @@ adminContentRoutes.post("/units", async (c) => {
 adminContentRoutes.patch("/units/:id", async (c) => {
   const actor = c.get("user");
   const id = c.req.param("id") as string;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = z
     .object({
       titleUk: z.string().min(1).max(128).optional(),
@@ -439,7 +439,7 @@ adminContentRoutes.delete("/units/:id", async (c) => {
 
 adminContentRoutes.post("/units/reorder", async (c) => {
   const actor = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = z
     .object({
       items: z.array(z.object({ id: z.string().guid(), sortOrder: z.number().int() })).min(1),

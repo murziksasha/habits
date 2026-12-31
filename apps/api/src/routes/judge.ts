@@ -102,7 +102,7 @@ judgeRoutes.post("/worker/drain", async (c) => {
   if (!workerAuthorized(c)) {
     return c.json({ error: "unauthorized" }, 401);
   }
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch(() => ({}));
   const max = Math.min(20, Math.max(1, Number((body as { max?: number }).max) || 5));
   const n = await withSpan("judge.worker_drain", { max }, async () =>
     processJudgeBatch((j) => runJudge(j), max),
@@ -123,7 +123,7 @@ judgeRoutes.post("/run", authMiddleware, async (c) => {
     return c.json({ error: "rate_limited", retryAfter: rl.retryAfterSec }, 429);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = jobSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input", details: parsed.error.flatten() }, 400);

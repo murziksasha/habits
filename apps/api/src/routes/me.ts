@@ -240,7 +240,7 @@ meRoutes.get("/study-prefs", authMiddleware, async (c) => {
 
 meRoutes.put("/study-prefs", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = studyPrefsPatchSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input", details: parsed.error.flatten() }, 400);
