@@ -7,7 +7,7 @@
 | Workflow | push | pull_request | Блокирует merge |
 | --- | --- | --- | --- |
 | `ci.yml` (unit, integration, content-gate, labs) | `main`, `master`, `dev`, `new2027feat`, `deepImprovements`, `seedFeat` | **любой** PR, в любую базовую ветку (в т.ч. feature → feature) | да |
-| `e2e.yml` (Playwright smoke: web + api) | `main`, `master`, `dev`, `new2027feat` | любой PR | на push — да; на PR — нет (`continue-on-error`, результат виден, но не красит PR) |
+| `e2e.yml` (Playwright smoke + `learning-path` UK/EN desktop/mobile) | `main`, `master`, `dev`, `new2027feat` | любой PR | на push — да; на PR — нет (`continue-on-error`, результат виден, но не красит PR) |
 | `visual.yml` (скриншотные тесты) | — | PR с изменениями в `apps/web/**` | только если в репо уже есть эталоны `apps/web/e2e/__snapshots__/` |
 
 `visual.yml`: `hashFiles()` нельзя использовать в `if` уровня job (GitHub отклоняет такой workflow целиком), поэтому отдельный job `gate` делает checkout, проверяет наличие эталонов и отдаёт `run=true/false`; job `visual` зависит от него (`needs: gate`).
