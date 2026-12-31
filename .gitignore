@@ -3,7 +3,8 @@ node_modules
 dist
 .next
 .env
-.env.local
+.env.*
+!.env.example
 *.log
 coverage
 .DS_Store
@@ -17,3 +18,8 @@ __pycache__/
 # Postgres dumps (scripts/db/pg-backup.sh) must never be committed
 *.dump
 *.dump.partial
+/backup_*.sql
+
+# Playwright artifacts
+apps/web/test-results/
+apps/web/playwright-report/

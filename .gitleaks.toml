@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Chess opening/game keys, educational OpenAPI JWT examples, and unit-test dummy secrets"
+paths = [
+  '''packages/chess-core/src/openings.ts$''',
+  '''packages/content/src/chess-upgrade/famous-games.ts$''',
+  '''packages/shared/src/secrets.test.ts$''',
+]
+regexes = [
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.aaa''',
+]
