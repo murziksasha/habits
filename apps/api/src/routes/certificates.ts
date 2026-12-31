@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { and, count, eq } from "drizzle-orm";
+import { and, asc, count, eq } from "drizzle-orm";
 import {
   certificates,
   characters,
@@ -11,7 +11,12 @@ import { randomBytes } from "node:crypto";
 import { authMiddleware, type AuthedUser } from "../auth.js";
 import { db } from "../db.js";
 import { logActivity, notifyUser } from "../engagement.js";
-import { isFullCourseComplete, lessonCountsAsCurrentMastery } from "../services/certificate-rules.js";
+import {
+  evaluateCertificateEligibility,
+  findCourseCapstoneLessons,
+  isCertRequireCapstoneEnabled,
+  isFullCourseComplete,
+} from "../services/certificate-rules.js";
 
 export { isFullCourseComplete };
 
@@ -23,13 +28,32 @@ function certCode() {
   return `EF-${randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
-/** True when every lesson in the course (including exams) is completed. */
+/** True when every lesson in the course (including exams, and capstone if CERT_REQUIRE_CAPSTONE=1) is completed. */
 export async function isCourseFullyCompleted(userId: string, courseId: string) {
   const allLessons = await db.query.lessons.findMany({
     where: eq(lessons.courseId, courseId),
-    columns: { id: true, isExam: true, contentVersion: true },
+    orderBy: [asc(lessons.sortOrder)],
+    columns: {
+      id: true,
+      slug: true,
+      titleUk: true,
+      titleEn: true,
+      isExam: true,
+      passThreshold: true,
+      contentVersion: true,
+      exercises: true,
+    },
   });
-  if (allLessons.length === 0) return { complete: false, total: 0, completed: 0 };
+  if (allLessons.length === 0) {
+    return {
+      complete: false,
+      total: 0,
+      completed: 0,
+      capstoneRequired: false,
+      capstonePassed: true,
+      capstoneLesson: null,
+    };
+  }
 
   const completed = await db.query.userLessonProgress.findMany({
     where: and(
@@ -37,28 +61,19 @@ export async function isCourseFullyCompleted(userId: string, courseId: string) {
       eq(userLessonProgress.courseId, courseId),
       eq(userLessonProgress.status, "completed"),
     ),
-    columns: { lessonId: true, status: true, completedContentVersion: true },
+    columns: {
+      lessonId: true,
+      status: true,
+      bestScore: true,
+      completedContentVersion: true,
+    },
   });
   const byLesson = new Map(completed.map((r) => [r.lessonId, r]));
-  const completedIds = allLessons
-    .filter((lesson) => {
-      const row = byLesson.get(lesson.id);
-      return lessonCountsAsCurrentMastery({
-        status: row?.status ?? "",
-        lessonContentVersion: lesson.contentVersion ?? 1,
-        completedContentVersion: row?.completedContentVersion ?? null,
-      });
-    })
-    .map((lesson) => lesson.id);
-  // Exam lessons are part of allLessons; "completed" already required exam pass bar.
-  return {
-    complete: isFullCourseComplete(
-      allLessons.map((l) => l.id),
-      completedIds,
-    ),
-    total: allLessons.length,
-    completed: new Set(completedIds).size,
-  };
+  return evaluateCertificateEligibility({
+    lessons: allLessons,
+    progressByLessonId: byLesson,
+    requireCapstone: isCertRequireCapstoneEnabled(),
+  });
 }
 
 /** Issue certificate only when 100% of course lessons (incl. exams) are completed. */
@@ -99,6 +114,12 @@ export async function maybeIssueCertificate(
   await logActivity(db, userId, "certificate_earned", {
     code: cert.code,
     courseSlug,
+    ...(progress.capstoneLesson
+      ? {
+          capstoneTitleUk: progress.capstoneLesson.titleUk,
+          capstoneTitleEn: progress.capstoneLesson.titleEn,
+        }
+      : {}),
   });
 
   return cert;
@@ -171,9 +192,20 @@ async function courseProgressCounts(userId: string, courseId: string) {
         eq(userLessonProgress.status, "completed"),
       ),
     );
+  const courseLessons = await db.query.lessons.findMany({
+    where: eq(lessons.courseId, courseId),
+    orderBy: [asc(lessons.sortOrder)],
+    columns: { id: true, slug: true, titleUk: true, titleEn: true, exercises: true },
+  });
+  const capstones = findCourseCapstoneLessons(courseLessons);
+  const primaryCapstone = capstones.length > 0 ? capstones[capstones.length - 1]! : null;
   return {
     lessonsTotal: Number(totalRow?.n ?? 0),
     lessonsCompleted: Number(doneRow?.n ?? 0),
+    capstoneTitleUk: primaryCapstone?.titleUk ?? null,
+    capstoneTitleEn: primaryCapstone
+      ? primaryCapstone.titleEn?.trim() || primaryCapstone.titleUk
+      : null,
   };
 }
 
@@ -239,6 +271,8 @@ certificateRoutes.get("/verify/:code", async (c) => {
       courseIcon: course?.icon,
       lessonsCompleted: progress.lessonsCompleted,
       lessonsTotal: progress.lessonsTotal,
+      capstoneTitleUk: progress.capstoneTitleUk,
+      capstoneTitleEn: progress.capstoneTitleEn,
       verifyPath: `/certificates/${cert.code}`,
     },
   });
