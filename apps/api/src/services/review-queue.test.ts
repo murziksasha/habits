@@ -29,6 +29,17 @@ describe("buildReviewReasons", () => {
     expect(r.some((x) => x.code === "many_attempts")).toBe(true);
   });
 
+  it("includes fsrs_low_retrievability reason when FSRS recall probability is low", () => {
+    const r = buildReviewReasons({
+      bestScore: 0.8,
+      attempts: 2,
+      status: "completed",
+      fsrsRetrievabilityPct: 72,
+    });
+    expect(r.some((x) => x.code === "fsrs_low_retrievability")).toBe(true);
+    expect(r.find((x) => x.code === "fsrs_low_retrievability")?.labelEn).toMatch(/72%/);
+  });
+
   it("flags exam-related boost", () => {
     const r = buildReviewReasons({
       bestScore: 0.9,

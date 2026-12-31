@@ -12,10 +12,14 @@ import {
   isMixedPracticeExercise,
   nextReviewDate,
   normalizeConfidence,
+  reviewFsrsState,
   shouldTrackMistake,
   srsRatingFromOutcome,
+  type FsrsRating,
+  type SchedulerKind,
 } from "@eduforge/shared";
 import { db } from "../db.js";
+import { resolveFsrsRuntimeConfig } from "./fsrs-config.js";
 
 export type AttemptItem = {
   lessonId: string;
@@ -49,11 +53,28 @@ export function clampWrongAttempts(v: unknown): number {
  * Pure planner: which attempt rows to insert and which review rows to create/update.
  * Exported for unit tests.
  */
+export type ExistingExerciseReview = {
+  ease: number;
+  intervalDays: number;
+  repetitions: number;
+  lapses: number;
+  fsrsStability?: number | null;
+  fsrsDifficulty?: number | null;
+  lastReviewedAt?: Date | null;
+};
+
 export function planExerciseLearning(
   items: AttemptItem[],
-  existing: Map<string, { ease: number; intervalDays: number; repetitions: number; lapses: number }>,
+  existing: Map<string, ExistingExerciseReview>,
   now: Date,
-  opts: { replayable: (item: AttemptItem) => boolean },
+  opts: {
+    replayable: (item: AttemptItem) => boolean;
+    fsrs?: {
+      scheduler: SchedulerKind;
+      computeFsrs: boolean;
+      targetRetention?: number;
+    };
+  },
 ) {
   const attempts = items
     .filter((i) => !SKIP_ATTEMPT_TYPES.has(i.type))
@@ -90,6 +111,10 @@ export function planExerciseLearning(
     lapses: number;
     dueAt: Date;
     isNew: boolean;
+    fsrsStability?: number;
+    fsrsDifficulty?: number;
+    fsrsDueAt?: Date;
+    scheduler?: SchedulerKind;
   }[] = [];
   for (const i of items) {
     if (!opts.replayable(i)) continue;
@@ -118,17 +143,48 @@ export function planExerciseLearning(
       continue;
     }
     const base = prev ?? { ease: 250, intervalDays: 0, repetitions: 0, lapses: 0 };
-    const next = applySrsRating(base, srsRatingFromOutcome(outcome));
+    const rating = srsRatingFromOutcome(outcome);
+    const next = applySrsRating(base, rating);
+    const fsrsOpt = opts.fsrs;
+    const fsrsResult = fsrsOpt?.computeFsrs
+      ? reviewFsrsState(
+          prev && prev.fsrsStability != null && prev.fsrsDifficulty != null
+            ? {
+                stability: prev.fsrsStability,
+                difficulty: prev.fsrsDifficulty,
+                reps: prev.repetitions,
+                lapses: prev.lapses,
+                lastReviewedAt: prev.lastReviewedAt ?? null,
+              }
+            : null,
+          rating as FsrsRating,
+          { now, targetRetention: fsrsOpt.targetRetention },
+        )
+      : null;
+    const useFsrsSchedule = Boolean(fsrsOpt?.scheduler === "fsrs" && fsrsResult);
+    const dueAt = prev
+      ? useFsrsSchedule
+        ? fsrsResult!.dueAt
+        : nextReviewDate(now, next.nextIntervalDays)
+      : now;
     reviews.push({
       key,
       lessonId: i.lessonId,
       exerciseId: i.exerciseId,
       ease: next.ease,
-      intervalDays: next.intervalDays,
+      intervalDays: useFsrsSchedule ? fsrsResult!.intervalDays : next.intervalDays,
       repetitions: next.repetitions,
       lapses: next.lapses,
-      dueAt: prev ? nextReviewDate(now, next.nextIntervalDays) : now,
+      dueAt,
       isNew: !prev,
+      ...(fsrsResult
+        ? {
+            fsrsStability: fsrsResult.stability,
+            fsrsDifficulty: fsrsResult.difficulty,
+            fsrsDueAt: fsrsResult.dueAt,
+            scheduler: fsrsOpt!.scheduler,
+          }
+        : {}),
     });
   }
   return { attempts, reviews };
@@ -149,10 +205,16 @@ export async function recordExerciseLearning(
     .where(and(eq(exerciseReviews.userId, userId), inArray(exerciseReviews.lessonId, lessonIds)));
   const existing = new Map(existingRows.map((r) => [`${r.lessonId}:${r.exerciseId}`, r]));
 
+  const fsrsCfg = resolveFsrsRuntimeConfig(userId);
   const plan = planExerciseLearning(items, existing, now, {
     replayable: (i) => {
       const ex = exercisesByKey?.get(`${i.lessonId}:${i.exerciseId}`);
       return ex ? isMixedPracticeExercise(ex) : isMixedPracticeExercise({ id: i.exerciseId, type: i.type, options: [] });
+    },
+    fsrs: {
+      scheduler: fsrsCfg.scheduler,
+      computeFsrs: fsrsCfg.computeFsrs,
+      targetRetention: fsrsCfg.targetRetention,
     },
   });
 
@@ -173,6 +235,14 @@ export async function recordExerciseLearning(
           lapses: r.lapses,
           dueAt: r.dueAt,
           lastReviewedAt: now,
+          ...(r.fsrsStability != null
+            ? {
+                fsrsStability: r.fsrsStability,
+                fsrsDifficulty: r.fsrsDifficulty,
+                fsrsDueAt: r.fsrsDueAt,
+                scheduler: r.scheduler ?? "sm2",
+              }
+            : {}),
         })
         .onConflictDoNothing();
     } else {
@@ -186,6 +256,14 @@ export async function recordExerciseLearning(
           lapses: r.lapses,
           dueAt: r.dueAt,
           lastReviewedAt: now,
+          ...(r.fsrsStability != null
+            ? {
+                fsrsStability: r.fsrsStability,
+                fsrsDifficulty: r.fsrsDifficulty,
+                fsrsDueAt: r.fsrsDueAt,
+                scheduler: r.scheduler ?? "sm2",
+              }
+            : {}),
         })
         .where(eq(exerciseReviews.id, prev.id));
     }
