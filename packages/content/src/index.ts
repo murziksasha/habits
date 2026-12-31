@@ -43,6 +43,7 @@ import { expandChess } from "./expansion/chess-exp.js";
 import { expandChessDeep } from "./expansion/chess-deep.js";
 import { expandFoundationTransfer } from "./expansion/foundation-transfer.js";
 import { expandAppliedCapstones } from "./expansion/applied-capstones.js";
+import { expandCourseProjectsWebApi } from "./expansion/course-projects-web-api.js";
 import { expandAiStackCapstones } from "./expansion/ai-stack-capstones.js";
 import { expandCoreTransfer } from "./expansion/core-transfer.js";
 import { expandTyping } from "./expansion/typing-exp.js";
@@ -114,10 +115,10 @@ export const aiProductContent = normalizeCourseLocales(expandAiStackCapstones(ex
 export const nextjsFullstackContent = normalizeCourseLocales(expandCoreTransfer(expandNextjsFullstack(nextjsFullstackRaw)));
 export const appliedAlgorithmsContent = normalizeCourseLocales(expandCoreTransfer(expandAppliedAlgorithms(appliedAlgorithmsRaw)));
 export const goFundamentalsContent = normalizeCourseLocales(expandAppliedCapstones(goFundamentalsRaw));
-export const webAccessibilityContent = normalizeCourseLocales(expandAppliedCapstones(webAccessibilityRaw));
-export const restApiDesignContent = normalizeCourseLocales(expandAppliedCapstones(restApiDesignRaw));
-export const frontendPerformanceContent = normalizeCourseLocales(expandAppliedCapstones(frontendPerformanceRaw));
-export const browserWebApisContent = normalizeCourseLocales(expandAppliedCapstones(browserWebApisRaw));
+export const webAccessibilityContent = normalizeCourseLocales(expandCourseProjectsWebApi(expandAppliedCapstones(webAccessibilityRaw)));
+export const restApiDesignContent = normalizeCourseLocales(expandCourseProjectsWebApi(expandAppliedCapstones(restApiDesignRaw)));
+export const frontendPerformanceContent = normalizeCourseLocales(expandCourseProjectsWebApi(expandAppliedCapstones(frontendPerformanceRaw)));
+export const browserWebApisContent = normalizeCourseLocales(expandCourseProjectsWebApi(expandAppliedCapstones(browserWebApisRaw)));
 export const electricalEngineeringContent = normalizeCourseLocales(electricalEngineeringRaw);
 
 export { FLASHCARD_DECKS } from "./flashcards.js";

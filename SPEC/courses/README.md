@@ -1,6 +1,6 @@
 # Course depth
 
-One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,592 lessons including 547 exams, and 13 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
+One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,600 lessons including 547 exams, and 17 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
 
 Electrical engineering also has an in-app SPICE laboratory and seven graded circuit exercise cards; these are not ForgeBoard packs and are not counted in the Local Lab column.
 
@@ -39,8 +39,8 @@ Update in the same change as `packages/content`. See `SPEC/CONTENT-DX.md`.
 | [`nextjs_fullstack`](./nextjs_fullstack.md) | deep | 10 | 28 | 10 | M11 (`forgeboard-m11-nextjs`) | App Router, explicit Server/Client boundaries, isolated server data access, validated mutations, authz... |
 | [`applied_algorithms`](./applied_algorithms.md) | deep | 9 | 26 | 9 | M12 (`forgeboard-m12-algorithms`) | Complexity profiling in web apps, Map/Set indexing vs O(N²), undo stacks and bounded queues, determini... |
 | [`go_fundamentals`](./go_fundamentals.md) | deep | 7 | 27 | 7 | — | Packages, types, slices, interfaces, goroutines, testing, and bounded HTTP service handling. |
-| [`web_accessibility`](./web_accessibility.md) | deep | 7 | 27 | 7 | — | POUR, keyboard, ARIA, contrast, WCAG 2.2, and an accessible checkout flow. |
-| [`rest_api_design`](./rest_api_design.md) | deep | 7 | 27 | 7 | — | Resource URLs, HTTP methods, idempotency, pagination, errors, OpenAPI, and an applied order API contract. |
-| [`frontend_performance`](./frontend_performance.md) | deep | 7 | 27 | 7 | — | Critical path, rendering, bundles, images, caching, Web Vitals, and product-page diagnosis. |
-| [`browser_web_apis`](./browser_web_apis.md) | deep | 7 | 27 | 7 | — | DOM, fetch, storage, observers, workers, permissions, and a cancellable search flow. |
+| [`web_accessibility`](./web_accessibility.md) | deep | 7 | 29 | 7 | M14 (`forgeboard-m14-web-a11y`) | POUR, keyboard, ARIA, contrast, WCAG 2.2, and an accessible checkout flow. |
+| [`rest_api_design`](./rest_api_design.md) | deep | 7 | 29 | 7 | M15 (`forgeboard-m15-rest-api`) | Resource URLs, HTTP methods, idempotency, pagination, errors, OpenAPI, and an applied order API contract. |
+| [`frontend_performance`](./frontend_performance.md) | deep | 7 | 29 | 7 | M16 (`forgeboard-m16-perf`) | Critical path, rendering, bundles, images, caching, Web Vitals, and product-page diagnosis. |
+| [`browser_web_apis`](./browser_web_apis.md) | deep | 7 | 29 | 7 | M17 (`forgeboard-m17-browser-apis`) | DOM, fetch, storage, observers, workers, permissions, and a cancellable search flow. |
 | [`electrical_engineering`](./electrical_engineering.md) | skill | 60 | 360 | 60 | — | Comprehensive electrical engineering: nature of electricity, DC/AC circuits, components & transients, semiconductors, op-amps, power electronics, electrical machines, and 3 capstone projects. |

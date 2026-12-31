@@ -11,6 +11,10 @@ Recommended next: `frontend_performance`, `web_security`
 
 Practical browser APIs: the DOM and events, fetch and streams, storage, observers, workers and messaging, history, the clipboard, and permissions.
 
+## Local Practice Pack
+
+- **Milestone 17 (`forgeboard-m17-browser-apis` v1.0.0)** on lesson `browser-forgeboard-capstone-lab` — `/labs/forgeboard-m17-browser-apis-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `browser_dom_events` — The DOM and events
@@ -32,6 +36,7 @@ Practical browser APIs: the DOM and events, fetch and streams, storage, observer
 - `br-web-storage` — localStorage is synchronous and shared per origin; do not put secrets there
 - `br-indexeddb` — IndexedDB is an asynchronous database in the browser for large structures
 - `br-cookies-cache-api` — A cookie is for the server, with flags; the Cache API is for HTTP responses
+- `browser-mid-project-abort-fetch` — Mini-project: Abortable Fetch & Storage Quota Guard (4 exercises)
 - `browser_storage-exam` — Exam: storage [exam]
 
 ### `browser_observers` — Observers

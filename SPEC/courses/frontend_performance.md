@@ -11,6 +11,10 @@ Recommended next: `nextjs_fullstack`, `browser_web_apis`
 
 Critical rendering path, main-thread work, bundles and code splitting, images, HTTP caching, and Core Web Vitals (LCP, INP, CLS) — measured in the field, not only in the lab.
 
+## Local Practice Pack
+
+- **Milestone 16 (`forgeboard-m16-perf` v1.0.0)** on lesson `perf-forgeboard-capstone-lab` — `/labs/forgeboard-m16-perf-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `perf_critical_path` — The critical rendering path
@@ -32,6 +36,7 @@ Critical rendering path, main-thread work, bundles and code splitting, images, H
 - `perf-tree-shake` — Import graphs and tree-shaking: inspect the build output
 - `perf-dynamic-import` — A dynamic import() defers route code that is not needed now
 - `perf-budget` — A size budget: a limit in CI, not 'we will look after the release'
+- `perf-mid-project-budget` — Mini-project: Bundle Budget & Dynamic Code Splitting (4 exercises)
 - `perf_bundles-exam` — Exam: bundles [exam]
 
 ### `perf_images` — Images and media
