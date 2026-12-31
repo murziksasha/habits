@@ -141,7 +141,7 @@ describeIntegration("API integration", () => {
       if (ex.type === "mcq" || ex.type === "logic_puzzle") {
         return { exerciseId: ex.id, answer: ex.correctIndex ?? 0 };
       }
-      if (ex.type === "translate" || ex.type === "fill_blank") {
+      if (ex.type === "translate" || ex.type === "fill_blank" || ex.type === "listening") {
         return { exerciseId: ex.id, answer: ex.accepted?.[0] ?? "" };
       }
       if (ex.type === "match") {
@@ -191,7 +191,7 @@ describeIntegration("API integration", () => {
       if (ex.type === "mcq" || ex.type === "logic_puzzle") {
         return { exerciseId: ex.id, answer: ex.correctIndex ?? 0 };
       }
-      if (ex.type === "translate" || ex.type === "fill_blank") {
+      if (ex.type === "translate" || ex.type === "fill_blank" || ex.type === "listening") {
         return { exerciseId: ex.id, answer: ex.accepted?.[0] ?? "" };
       }
       if (ex.type === "match") {

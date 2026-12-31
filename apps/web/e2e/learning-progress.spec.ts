@@ -103,6 +103,12 @@ test.describe("My progress, history, weekly goals & lesson results", () => {
         .click();
     }
     await page.getByRole("button", { name: /Перевірити|Check/i }).click();
+    await expect(page.locator(".ef-celebrate")).toBeVisible();
+
+    // Ex 5: listening "Good morning, nice to meet you"
+    await expect(page.locator("main input").first()).toBeVisible({ timeout: 10_000 });
+    await page.locator("main input").first().fill("Good morning, nice to meet you");
+    await page.getByRole("button", { name: /Перевірити|Check/i }).click();
 
     // Enhanced lesson results assertions
     await expect(
@@ -134,7 +140,7 @@ test.describe("My progress, history, weekly goals & lesson results", () => {
     };
     const solvedAnswers = lessonJson.lesson.exercises.map((ex) => {
       if (ex.type === "mcq") return { exerciseId: ex.id, answer: ex.correctIndex ?? 0 };
-      if (ex.type === "translate") return { exerciseId: ex.id, answer: ex.accepted?.[0] ?? "" };
+      if (ex.type === "translate" || ex.type === "listening") return { exerciseId: ex.id, answer: ex.accepted?.[0] ?? "" };
       if (ex.type === "match") return { exerciseId: ex.id, answer: ex.pairs ?? [] };
       if (ex.type === "order_words") return { exerciseId: ex.id, answer: ex.correct ?? [] };
       return { exerciseId: ex.id, answer: true };
