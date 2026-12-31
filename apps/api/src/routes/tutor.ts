@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, desc, eq } from "drizzle-orm";
-import { activityEvents, tutorMessages } from "@eduforge/db";
+import { activityEvents, lessons, tutorMessages } from "@eduforge/db";
 import { sanitizeUserText } from "@eduforge/shared";
 import { z } from "zod";
 import { authMiddleware, type AuthedUser } from "../auth.js";
@@ -8,6 +8,7 @@ import { db } from "../db.js";
 import { rateLimit } from "../rate-limit.js";
 import { configuredTutorProviders, fallbackTutor, tutorTimeoutMs, xaiChat, xaiConfigured } from "../xai.js";
 import { consumeTutorBudget, isTutorBudgetEnforced } from "../services/tutor-budget.js";
+import { buildLessonTutorContext } from "../services/tutor-context.js";
 
 type Vars = { user: AuthedUser };
 
@@ -107,6 +108,8 @@ const chatSchema = z.object({
   message: z.string().min(1).max(4000),
   courseSlug: z.string().max(32).optional().nullable(),
   locale: z.enum(["uk", "en"]).optional(),
+  lessonId: z.string().uuid().optional().nullable(),
+  exerciseId: z.string().max(128).optional().nullable(),
 });
 
 tutorRoutes.post("/chat", authMiddleware, async (c) => {
@@ -190,10 +193,27 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
       ? "User asked for a full solution dump — refuse full answers; give a scaffold, 1–2 hints, and ask them to try first."
       : "Do not dump full solutions on the first ask; prefer Socratic hints and partial scaffolding.";
 
+  let lessonContextHint = "";
+  let lessonRef: { id: string; titleUk: string; titleEn: string | null } | null = null;
+  if (parsed.data.lessonId) {
+    const lesson = await db.query.lessons.findFirst({
+      where: eq(lessons.id, parsed.data.lessonId),
+    });
+    if (lesson) {
+      lessonContextHint = buildLessonTutorContext(lesson, {
+        exerciseId: parsed.data.exerciseId ?? null,
+        locale: parsed.data.locale ?? "uk",
+      });
+      lessonRef = { id: lesson.id, titleUk: lesson.titleUk, titleEn: lesson.titleEn ?? null };
+    }
+  }
+
   const messages = [
     {
       role: "system" as const,
-      content: `${baseSystem}\n${localeHint}\n${courseHint}\n${guard}\n${failHint}`,
+      content: [baseSystem, localeHint, courseHint, lessonContextHint, guard, failHint]
+        .filter(Boolean)
+        .join("\n"),
     },
     ...chronological.map((m) => ({
       role: (m.role === "assistant" ? "assistant" : "user") as "assistant" | "user",
@@ -225,5 +245,6 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
     source: result.source,
     ...(result.degraded ? { degraded: true } : {}),
     ...(!budget.allowed ? { budgetExceeded: true } : {}),
+    ...(lessonRef ? { lessonRef } : {}),
   });
 });
