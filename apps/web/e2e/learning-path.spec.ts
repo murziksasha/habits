@@ -132,7 +132,7 @@ test.describe("Core learning path (register -> lesson -> review)", () => {
       await clickContinue();
 
       // Ex 5: listening "Good morning, nice to meet you"
-      await expect(page.locator("main input").first()).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByRole("button", { name: /Прослухати|Listen/i }).first()).toBeVisible({ timeout: 15_000 });
       await page.locator("main input").first().fill("Good morning, nice to meet you");
       await clickCheck();
       await expect(page.locator(".ef-celebrate")).toBeVisible();
