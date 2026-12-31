@@ -69,7 +69,23 @@ export const englishContent: CourseContent = {
               words: ["My", "name", "is", "Anna"],
               correct: ["My", "name", "is", "Anna"],
             },
-          ],
+          {
+            "id": "en-l-basics1",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Good morning, nice to meet you",
+            "accepted": [
+              "Good morning, nice to meet you",
+              "Good morning nice to meet you"
+            ],
+            "lang": "en-US",
+            "hintUk": "Починається з Good morning…",
+            "hintEn": "Starts with Good morning…",
+            "explanationUk": "Стандартне ввічливе вітання під час знайомства вранці.",
+            "explanationEn": "A standard polite morning greeting when meeting someone."
+          }
+        ],
         },
         {
           slug: "introductions",
@@ -365,7 +381,23 @@ export const englishContent: CourseContent = {
               accepted: ["котра година", "котра година?", "яка година", "яка година?"],
               direction: "en_uk",
             },
-          ],
+          {
+            "id": "en-l-basics2",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "What time does the train leave?",
+            "accepted": [
+              "What time does the train leave?",
+              "What time does the train leave"
+            ],
+            "lang": "en-US",
+            "hintUk": "Питання про час відправлення потяга (What time does…)",
+            "hintEn": "Question about train departure time (What time does…)",
+            "explanationUk": "У Present Simple питання про розклад будуємо з does + початкова форма дієслова (leave).",
+            "explanationEn": "Questions about schedules in Present Simple use does + base verb (leave)."
+          }
+        ],
         },
         {
           slug: "places",
@@ -459,7 +491,24 @@ export const englishContent: CourseContent = {
               accepted: ["where is the gate", "where's the gate", "where is my gate", "where's my gate", "where is the boarding gate", "where's the boarding gate"],
               direction: "uk_en",
             },
-          ],
+          {
+            "id": "en-l-travel",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Where is the boarding gate?",
+            "accepted": [
+              "Where is the boarding gate?",
+              "Where is the boarding gate",
+              "Where's the boarding gate?"
+            ],
+            "lang": "en-US",
+            "hintUk": "Питання про вихід на посадку (boarding gate).",
+            "hintEn": "Question about the boarding gate.",
+            "explanationUk": "Boarding gate — вихід на посадку в аеропорту.",
+            "explanationEn": "Boarding gate is where you board your flight at the airport."
+          }
+        ],
         },
         {
           slug: "hotel",
@@ -612,7 +661,23 @@ export const englishContent: CourseContent = {
               explanationUk: "I'll send означає «я надішлю»; email — електронний лист.",
               explanationEn: "I'll send means «я надішлю»; an email is an electronic message.",
             },
-          ],
+          {
+            "id": "en-l-worklife",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "I have a meeting at ten o'clock",
+            "accepted": [
+              "I have a meeting at ten o'clock",
+              "I have a meeting at 10 o'clock"
+            ],
+            "lang": "en-US",
+            "hintUk": "Речення про зустріч о десятій годині.",
+            "hintEn": "Sentence about a meeting at 10 o'clock.",
+            "explanationUk": "З точним часом завжди вживаємо прийменник at (at ten o'clock).",
+            "explanationEn": "Always use the preposition 'at' with exact clock times (at ten o'clock)."
+          }
+        ],
         },
         {
           slug: "present-continuous",
@@ -953,7 +1018,22 @@ export const englishContent: CourseContent = {
                 { left: "Long time no see", right: "We haven't met in a while" },
               ],
             },
-          ],
+          {
+            "id": "en-l-conversation",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "It looks like it might rain later",
+            "accepted": [
+              "It looks like it might rain later"
+            ],
+            "lang": "en-US",
+            "hintUk": "Фраза для small talk про можливий дощ (It looks like…).",
+            "hintEn": "Small-talk phrase about possible rain (It looks like…).",
+            "explanationUk": "Конструкція It looks like + clause природно звучить у повсякденній розмові про погоду.",
+            "explanationEn": "'It looks like + clause' is natural for everyday small talk about the weather."
+          }
+        ],
         },
         {
           slug: "small-talk-weekend",
@@ -1158,7 +1238,23 @@ export const englishContent: CourseContent = {
               sentence: "Could you speak a bit ___? I can't hear you.",
               accepted: ["louder"],
             },
-          ],
+          {
+            "id": "en-l-meetings",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Could you repeat that, please?",
+            "accepted": [
+              "Could you repeat that, please?",
+              "Could you repeat that please"
+            ],
+            "lang": "en-US",
+            "hintUk": "Ввічливе прохання повторити під час дзвінка.",
+            "hintEn": "Polite request to repeat something on a call.",
+            "explanationUk": "Could you… звучить ввічливіше за Can you… на робочих дзвінках.",
+            "explanationEn": "'Could you…' sounds more polite than 'Can you…' on work calls."
+          }
+        ],
         },
         {
           slug: "meeting-open",
@@ -1348,7 +1444,24 @@ export const englishContent: CourseContent = {
               accepted: ["Can I pay by card?", "May I pay by card?", "Can I pay with a card?", "May I pay with a card?"],
               direction: "uk_en",
             },
-          ],
+          {
+            "id": "en-l-dialogues",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "I would like a large coffee to go, please",
+            "accepted": [
+              "I would like a large coffee to go, please",
+              "I'd like a large coffee to go, please",
+              "I would like a large coffee to go please"
+            ],
+            "lang": "en-US",
+            "hintUk": "Замовлення великої кави із собою (to go).",
+            "hintEn": "Ordering a large coffee to go.",
+            "explanationUk": "I would like / I'd like — найприродніша ввічлива форма для замовлення.",
+            "explanationEn": "'I would like' / 'I'd like' is the standard polite way to order."
+          }
+        ],
         },
         {
           slug: "asking-directions",
@@ -1569,7 +1682,23 @@ export const englishContent: CourseContent = {
               words: ["posted", "I", "will", "keep", "you", "on", "any", "updates"],
               correct: ["I", "will", "keep", "you", "posted", "on", "any", "updates"],
             },
-          ],
+          {
+            "id": "en-l-workcollab",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "I will share an update after lunch",
+            "accepted": [
+              "I will share an update after lunch",
+              "I'll share an update after lunch"
+            ],
+            "lang": "en-US",
+            "hintUk": "Обіцянка поділитися оновленням після обіду.",
+            "hintEn": "Promise to share an update after lunch.",
+            "explanationUk": "Короткі асинхронні оновлення в командному чаті зазвичай містять конкретний час (after lunch).",
+            "explanationEn": "Clear async updates in team chat specify when the next update will arrive."
+          }
+        ],
         },
         {
           slug: "meeting-interjections",
@@ -1832,7 +1961,22 @@ export const englishContent: CourseContent = {
               ],
               direction: "uk_en",
             },
-          ],
+          {
+            "id": "en-l-engcollab",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "We can reproduce the bug on staging",
+            "accepted": [
+              "We can reproduce the bug on staging"
+            ],
+            "lang": "en-US",
+            "hintUk": "Технічна фраза про відтворення бага на staging.",
+            "hintEn": "Technical phrase about reproducing a bug on staging.",
+            "explanationUk": "Reproduce a bug — сталий інженерний вислів для відтворення помилки.",
+            "explanationEn": "'Reproduce a bug' is the standard engineering phrase for repeating a defect."
+          }
+        ],
         },
         {
           slug: "pr-review-comments-en",

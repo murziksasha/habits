@@ -7,6 +7,7 @@ import {
   exerciseExplanation,
   exercisePrompt,
   exerciseTypeLabel,
+  findRecommendedVoiceScenario,
 
   LESSON_MATE_RESULT_MS,
   LESSON_RESULT_SHEET_MS,
@@ -18,6 +19,7 @@ import {
 } from "@eduforge/shared";
 import { useAuth } from "@/lib/auth-context";
 import { useLocale } from "@/lib/locale-context";
+import { useVoiceDialoguesStatus } from "@/lib/use-voice-dialogues";
 import { api, isNetworkOrOfflineError } from "@/lib/api";
 import { ExercisePlayer, type Exercise } from "@/components/exercises";
 import { ConfidencePicker, isConfidenceRateable } from "@/components/confidence-picker";
@@ -124,10 +126,13 @@ export function LessonClient() {
     id: string;
     titleUk: string;
     titleEn?: string | null;
+    unitSlug?: string | null;
+    difficulty?: number | null;
     exercises: Exercise[];
     isExam?: boolean;
     passThreshold?: number | null;
   } | null>(null);
+  const voiceDialogues = useVoiceDialoguesStatus(token, slug === "english" && Boolean(user));
   const [localLab, setLocalLab] = useState<LocalLabManifest | null>(null);
   const [hearts, setHearts] = useState(5);
   const [maxHearts, setMaxHearts] = useState(5);
@@ -1056,6 +1061,22 @@ export function LessonClient() {
             />
           </div>
         )}
+        {slug === "english" && voiceDialogues.enabled && !examFail ? (() => {
+          const rec = findRecommendedVoiceScenario(lesson.unitSlug, lesson.difficulty);
+          return (
+            <div className="rounded-2xl border border-sky/30 bg-sky/10 p-3 text-left space-y-1.5">
+              <p className="text-xs font-black uppercase text-sky-dark dark:text-sky-light">
+                🎙️ {t.voiceDialogues.lessonCta} ({rec.cefr})
+              </p>
+              <Link
+                href={`/courses/english/dialogues?cefr=${rec.cefr}&scenario=${rec.id}`}
+                className="btn-secondary inline-flex !py-1.5 !px-3 text-xs"
+              >
+                {pickLocale(locale, rec.titleUk, rec.titleEn)} →
+              </Link>
+            </div>
+          );
+        })() : null}
         <div className="flex flex-wrap justify-center gap-3">
           {examFail ? (
             <button

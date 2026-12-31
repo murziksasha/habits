@@ -54,6 +54,19 @@ type ExerciseBody =
     }
   | {
       id: string;
+      type: "listening";
+      promptUk: string;
+      promptEn?: string;
+      audioText: string;
+      accepted: string[];
+      lang?: string;
+      hintUk?: string;
+      hintEn?: string;
+      explanationUk?: string;
+      explanationEn?: string;
+    }
+  | {
+      id: string;
       type: "typing";
       promptUk: string;
       promptEn?: string;

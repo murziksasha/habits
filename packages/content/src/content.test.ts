@@ -113,6 +113,7 @@ const EXERCISE_TYPES = new Set([
   "match",
   "order_words",
   "fill_blank",
+  "listening",
   "typing",
   "rsvp",
   "comprehension",

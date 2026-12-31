@@ -22,6 +22,7 @@ const TYPES = [
   "mcq",
   "translate",
   "fill_blank",
+  "listening",
   "match",
   "order_words",
   "logic_puzzle",
@@ -77,6 +78,16 @@ function blankExercise(type: string): BuilderExercise {
         promptUk: "Заповни пропуск",
         sentence: "I ___ a book",
         accepted: ["read", "have"],
+      };
+    case "listening":
+      return {
+        id,
+        type,
+        promptUk: "Прослухай фразу та запиши її англійською",
+        promptEn: "Listen to the phrase and type it in English",
+        audioText: "Good morning, nice to meet you",
+        accepted: ["Good morning, nice to meet you"],
+        lang: "en-US",
       };
     case "match":
       return {

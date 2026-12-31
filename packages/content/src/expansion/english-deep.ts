@@ -149,6 +149,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Present Perfect утворюється з have або has і третьої форми дієслова. Has стоїть з he, she, it. Це допоміжне дієслово, а не have у значенні «мати машину».",
             "sampleAnswerEn": "The Present Perfect is formed with have or has plus the past participle. We use has with he, she and it. This have is an auxiliary, not possess as in I have a car."
+          },
+          {
+            "id": "en-dl-perfect",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "She has already finished the report",
+            "accepted": [
+              "She has already finished the report",
+              "She's already finished the report"
+            ],
+            "lang": "en-US",
+            "hintUk": "Present Perfect: has + already + V3.",
+            "hintEn": "Present Perfect: has + already + past participle.",
+            "explanationUk": "Present Perfect з already підкреслює результат на теперішній момент.",
+            "explanationEn": "Present Perfect with 'already' highlights a completed result relevant now."
           }
         ]
       },
@@ -902,6 +918,23 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Форма — have або has been і дієслово з -ing. Часто стоїть із питанням how long. Станні дієслова на кшталт know не ставлять у Continuous, тож I have been knowing — помилка.",
             "sampleAnswerEn": "The form is have or has been plus a verb with -ing. It often goes with the question how long. Stative verbs such as know do not take Continuous, so I have been knowing is wrong."
+          },
+          {
+            "id": "en-dl-perfect-plus",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "I have been studying English for two years",
+            "accepted": [
+              "I have been studying English for two years",
+              "I've been studying English for two years",
+              "I have been studying English for 2 years"
+            ],
+            "lang": "en-US",
+            "hintUk": "Present Perfect Continuous: have been + V-ing.",
+            "hintEn": "Present Perfect Continuous: have been + verb-ing.",
+            "explanationUk": "have been studying описує дію, що почалася в минулому і триває досі.",
+            "explanationEn": "'have been studying' describes an action that started in the past and continues now."
           }
         ]
       },
@@ -1652,6 +1685,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Past Continuous утворюється з was або were і дієсловом з -ing. Він описує дію в процесі в певний минулий момент. Для простої послідовності завершених подій зазвичай використовують Past Simple.",
             "sampleAnswerEn": "Past Continuous is formed with was or were and a verb with -ing. It describes an action in progress at a past moment. Past Simple usually carries a simple sequence of completed events."
+          },
+          {
+            "id": "en-dl-past-story",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "It was raining when we arrived at the station",
+            "accepted": [
+              "It was raining when we arrived at the station"
+            ],
+            "lang": "en-US",
+            "hintUk": "Фонова дія (Past Continuous) + коротка подія (Past Simple).",
+            "hintEn": "Background action (Past Continuous) + short event (Past Simple).",
+            "explanationUk": "was raining задає фон, а arrived — подію, яка його перервала.",
+            "explanationEn": "'was raining' sets the background and 'arrived' marks the interrupting event."
           }
         ]
       },
@@ -2385,6 +2433,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Will обираємо для рішення в моменті мовлення і для обіцянки, наприклад I'll get it. Going to — для наміру заздалегідь і для прогнозу за ознаками, коли видно хмари. Після will не ставлять to.",
             "sampleAnswerEn": "We choose will for a decision at the moment of speaking and for a promise, for example I'll get it. Going to is for a prior intention and for a prediction from evidence, when we can see clouds. There is no to after will."
+          },
+          {
+            "id": "en-dl-future",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "We are going to launch the feature next Monday",
+            "accepted": [
+              "We are going to launch the feature next Monday",
+              "We're going to launch the feature next Monday"
+            ],
+            "lang": "en-US",
+            "hintUk": "План на майбутнє через be going to.",
+            "hintEn": "Future plan using 'be going to'.",
+            "explanationUk": "be going to вживаємо для заздалегідь узгоджених намірів і планів.",
+            "explanationEn": "'be going to' expresses a previously decided plan."
           }
         ]
       },
@@ -3131,6 +3195,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Пасив утворюється з be у потрібному часі і третьої форми дієслова, наприклад the bug was fixed. Він доречний, коли виконавець невідомий або неважливий, а важливий об'єкт чи результат.",
             "sampleAnswerEn": "The passive is formed with be in the right tense and a past participle, for example the bug was fixed. It is appropriate when the agent is unknown or unimportant, and the object or result matters."
+          },
+          {
+            "id": "en-dl-passive",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "The release was deployed automatically",
+            "accepted": [
+              "The release was deployed automatically"
+            ],
+            "lang": "en-US",
+            "hintUk": "Пасивний стан у минулому: was + V3.",
+            "hintEn": "Past simple passive: was + past participle.",
+            "explanationUk": "Пасив доречний, коли фокус на результаті (the release), а не на виконавці.",
+            "explanationEn": "The passive focuses on the result ('the release') rather than the agent."
           }
         ]
       },
@@ -3861,6 +3940,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Після enjoy, suggest, mind і avoid наступне дієслово часто має форму -ing: I enjoy learning. Якщо після прийменника стоїть дієслово, зазвичай вживають герундій: interested in joining. Також можливий іменник: interested in music.",
             "sampleAnswerEn": "After enjoy, suggest, mind and avoid, a following verb often takes -ing, as in I enjoy learning. A verb after a preposition normally takes a gerund: interested in joining. A noun is possible too: interested in music."
+          },
+          {
+            "id": "en-dl-gerunds",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "She enjoys solving complex problems",
+            "accepted": [
+              "She enjoys solving complex problems"
+            ],
+            "lang": "en-US",
+            "hintUk": "Після дієслова enjoy завжди йде герундій (-ing).",
+            "hintEn": "After 'enjoy', always use a gerund (-ing).",
+            "explanationUk": "enjoy + V-ing (solving), а не інфінітив з to.",
+            "explanationEn": "'enjoy' takes a gerund ('solving'), never a to-infinitive."
           }
         ]
       },
@@ -4628,6 +4722,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Короткі прикметники зазвичай беруть -er і -est, наприклад older і oldest. Довші часто беруть more і most, як more careful. More older — помилка, бо ступінь уже виражений через -er; для названого об'єкта порівняння вживають than.",
             "sampleAnswerEn": "Short adjectives usually take -er and -est, for example older and oldest. Longer ones often take more and most, as in more careful. More older is wrong because -er already marks the comparative; use than when naming the item compared."
+          },
+          {
+            "id": "en-dl-comparison",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "This solution is much faster than the old one",
+            "accepted": [
+              "This solution is much faster than the old one"
+            ],
+            "lang": "en-US",
+            "hintUk": "Порівняння з підсилювачем much + faster than.",
+            "hintEn": "Comparative with intensifier 'much faster than'.",
+            "explanationUk": "Перед вищим ступенем порівняння вживаємо much (а не very).",
+            "explanationEn": "Use 'much' (not 'very') to intensify comparative adjectives."
           }
         ]
       },
@@ -5358,6 +5467,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Must have left — сильне припущення про минуле; can't have forgotten — висновок, що подія малоймовірна. В обох випадках для минулого вживають have і третю форму, тому must left не підходить.",
             "sampleAnswerEn": "Must have left is a strong inference about the past; can't have forgotten is an inference that the event is unlikely. Both use have and a past participle for the past, so must left does not fit."
+          },
+          {
+            "id": "en-dl-modals-plus",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "They must have missed the last bus",
+            "accepted": [
+              "They must have missed the last bus"
+            ],
+            "lang": "en-US",
+            "hintUk": "Логічний висновок про минуле: must have + V3.",
+            "hintEn": "Deduction about the past: must have + past participle.",
+            "explanationUk": "must have missed виражає високу впевненість у тому, що сталося в минулому.",
+            "explanationEn": "'must have missed' expresses strong certainty about a past event."
           }
         ]
       },
@@ -6110,6 +6234,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "I wish I knew означає, що зараз я не знаю і хотів би знати: форма минула, значення теперішнє. I hope you pass виражає надію на майбутній результат, але hope також можливе щодо теперішнього або минулого.",
             "sampleAnswerEn": "I wish I knew means I do not know now and would like to: the form is past, the meaning is present. I hope you pass expresses hope for a future outcome, but hope can also refer to the present or past."
+          },
+          {
+            "id": "en-dl-wish",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "I wish I had more time to practice",
+            "accepted": [
+              "I wish I had more time to practice"
+            ],
+            "lang": "en-US",
+            "hintUk": "Нереальне бажання щодо теперішнього: I wish I + Past Simple.",
+            "hintEn": "Unreal wish about the present: I wish I + Past Simple.",
+            "explanationUk": "Після I wish для теперішнього часу робимо крок назад у Past Simple (had).",
+            "explanationEn": "After 'I wish', use Past Simple ('had') to talk about an unreal present."
           }
         ]
       },
@@ -6848,6 +6987,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Who called — підметове питання без did, бо who і є підметом. Who did you call питає про додаток і потребує допоміжного did. Перевірка — відповідь: Maria called (підмет) чи I called Maria (додаток).",
             "sampleAnswerEn": "Who called is a subject question without did, because who is the subject. Who did you call asks about the object and needs the auxiliary did. A check is the answer: Maria called (subject) or I called Maria (object)."
+          },
+          {
+            "id": "en-dl-questions-plus",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Who wrote this documentation?",
+            "accepted": [
+              "Who wrote this documentation?",
+              "Who wrote this documentation"
+            ],
+            "lang": "en-US",
+            "hintUk": "Питання до підмета без допоміжного did.",
+            "hintEn": "Subject question without auxiliary 'did'.",
+            "explanationUk": "У питанні до підмета (Who wrote…?) порядок слів прямий, без did.",
+            "explanationEn": "Subject questions ('Who wrote…?') keep statement word order with no 'did'."
           }
         ]
       },
@@ -7584,6 +7739,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Although вводить речення, наприклад Although the test failed. Despite бере іменник або -ing: despite the failure. However зазвичай починає нове речення після крапки, а не стоїть після самої коми.",
             "sampleAnswerEn": "Although introduces a clause, for example Although the test failed. Despite takes a noun or -ing: despite the failure. However usually starts a new sentence after a full stop, and does not sit after a comma alone."
+          },
+          {
+            "id": "en-dl-linking",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Although the test failed, the logs were clear",
+            "accepted": [
+              "Although the test failed, the logs were clear",
+              "Although the test failed the logs were clear"
+            ],
+            "lang": "en-US",
+            "hintUk": "Контрастне зв'язування: Although + підмет + присудок.",
+            "hintEn": "Contrastive linking with 'Although + clause'.",
+            "explanationUk": "Although вводить повне підрядне речення, на відміну від despite + іменник.",
+            "explanationEn": "'Although' introduces a full clause, unlike 'despite' + noun phrase."
           }
         ]
       },
@@ -8343,6 +8514,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Негативну інверсію роблять після never, not only, rarely: допоміжне стоїть перед підметом, наприклад Never have I seen. Had we known — це формальний умовний без if, рівний If we had known. Це письмовий, формальний стиль, не для кожного чату.",
             "sampleAnswerEn": "We use negative inversion after never, not only and rarely: the auxiliary comes before the subject, for example Never have I seen. Had we known is a formal conditional without if, equal to If we had known. This is a written, formal style, not for every chat."
+          },
+          {
+            "id": "en-dl-c1-style",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Rarely have I seen such a clean migration",
+            "accepted": [
+              "Rarely have I seen such a clean migration"
+            ],
+            "lang": "en-US",
+            "hintUk": "Емфатична інверсія C1: Rarely + have + I + seen…",
+            "hintEn": "C1 negative inversion: Rarely + have + I + seen…",
+            "explanationUk": "Після негативних/обмежувальних прислівників на початку речення (Rarely) дієслово стоїть перед підметом.",
+            "explanationEn": "Fronted negative adverbs like 'Rarely' trigger subject-auxiliary inversion."
           }
         ]
       },
@@ -9119,6 +9305,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "IPA корисна, бо англійський правопис не завжди показує вимову: though і tough пишуться схоже, але звучать по-різному. Слеші позначають фонемну транскрипцію, а знак наголосу стоїть перед наголошеним складом.",
             "sampleAnswerEn": "IPA is useful because English spelling does not reliably show pronunciation: though and tough look similar but sound different. Slashes mark phonemic transcription, and the stress mark stands before the stressed syllable."
+          },
+          {
+            "id": "en-dl-ipa-vowels",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Please leave the keys on the seat",
+            "accepted": [
+              "Please leave the keys on the seat"
+            ],
+            "lang": "en-US",
+            "hintUk": "Довгий звук /iː/ у словах leave, keys, seat.",
+            "hintEn": "Long /iː/ vowel in 'leave', 'keys', and 'seat'.",
+            "explanationUk": "Слова leave, keys та seat мають довгий голосний /iː/.",
+            "explanationEn": "'Leave', 'keys', and 'seat' all share the long /iː/ vowel sound."
           }
         ]
       },
@@ -9891,6 +10092,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "/θ/ у think — глухий, /ð/ у this — дзвінкий; обидва роблять язиком між зубами. Це не /s/ і не /z/. Типова помилка — сказати sink замість think або dis замість this.",
             "sampleAnswerEn": "/θ/ in think is voiceless and /ð/ in this is voiced; both are made with the tongue between the teeth. They are not /s/ or /z/. A typical mistake is to say sink instead of think, or dis instead of this."
+          },
+          {
+            "id": "en-dl-consonants",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Think carefully through both options",
+            "accepted": [
+              "Think carefully through both options"
+            ],
+            "lang": "en-US",
+            "hintUk": "Глухий звук /θ/ у словах Think, through, both.",
+            "hintEn": "Voiceless /θ/ sound in 'Think', 'through', and 'both'.",
+            "explanationUk": "Глухий міжзубний /θ/ вимовляється без голосу: think, through, both.",
+            "explanationEn": "The voiceless dental fricative /θ/ appears in 'think', 'through', and 'both'."
           }
         ]
       },
@@ -10698,6 +10914,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Наголос розрізняє іменник ˈrecord і дієслово reˈcord, тобто змінює слово. У словах на -tion наголос стоїть на складі перед суфіксом, як у information. Українські запозичення на кшталт «інтерне́т» не треба переносити: англійською ˈinternet.",
             "sampleAnswerEn": "Stress distinguishes the noun ˈrecord from the verb reˈcord, so it changes the word. In -tion words the stress is on the syllable before the suffix, as in information. Ukrainian loans such as a last-syllable “internet” should not be carried over: in English it is ˈinternet."
+          },
+          {
+            "id": "en-dl-stress",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "We need to record a clear progress report",
+            "accepted": [
+              "We need to record a clear progress report"
+            ],
+            "lang": "en-US",
+            "hintUk": "Дієслово reCORD має наголос на другому складі.",
+            "hintEn": "The verb 'reCORD' stresses the second syllable.",
+            "explanationUk": "В англійській наголос часто розрізняє іменник (REcord) і дієслово (reCORD).",
+            "explanationEn": "Word stress often distinguishes noun ('REcord') from verb ('reCORD')."
           }
         ]
       },
@@ -11505,6 +11736,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Make беруть для результату і створення, наприклад make a decision і make a mistake. Do — для роботи і діяльності: do homework і do research. Типові помилки — do a decision і make homework; фрази треба вчити цілком.",
             "sampleAnswerEn": "We use make for a result and for creating, for example make a decision and make a mistake. Do is for work and activity: do homework and do research. Typical mistakes are do a decision and make homework; the phrases must be learned as wholes."
+          },
+          {
+            "id": "en-dl-collocations",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Let us make a decision before noon",
+            "accepted": [
+              "Let us make a decision before noon",
+              "Let's make a decision before noon"
+            ],
+            "lang": "en-US",
+            "hintUk": "Стійка колокація make a decision (не do).",
+            "hintEn": "Fixed collocation: 'make a decision' (not 'do').",
+            "explanationUk": "З іменником decision завжди вживаємо make: make a decision.",
+            "explanationEn": "English pairs 'decision' with 'make': 'make a decision'."
           }
         ]
       },
@@ -12271,6 +12518,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Заперечні префікси — un-, in- з варіантами im-, il-, ir- за наступною літерою, і dis-. Mis- означає неправильно, re- — знову, over- — надмір, under- — брак. *Unpossible немає, правильне слово — impossible; префікс треба перевіряти в словнику.",
             "sampleAnswerEn": "The negative prefixes are un-, in- with the variants im-, il- and ir- according to the next letter, and dis-. Mis- means wrongly, re- means again, over- means too much, and under- means too little. *Unpossible does not exist; the right word is impossible, and you should check the prefix in a dictionary."
+          },
+          {
+            "id": "en-dl-word-formation",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "The requirement was completely misunderstood",
+            "accepted": [
+              "The requirement was completely misunderstood"
+            ],
+            "lang": "en-US",
+            "hintUk": "Префікс mis- означає «неправильно» (misunderstood).",
+            "hintEn": "The prefix 'mis-' means 'wrongly' ('misunderstood').",
+            "explanationUk": "mis- + understand утворює дієслово «неправильно зрозуміти».",
+            "explanationEn": "The prefix 'mis-' combines with 'understand' to mean 'understand wrongly'."
           }
         ]
       },
@@ -13027,6 +13289,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "У відокремлюваних можна сказати turn off the light або turn the light off, а з займенником лише turn it off. Look after невідокремлюване: look after the cat. У look forward to прийменник to, тому далі -ing: look forward to meeting you.",
             "sampleAnswerEn": "With separable verbs you can say turn off the light or turn the light off, and with a pronoun only turn it off. Look after is inseparable: look after the cat. In look forward to, to is a preposition, so you continue with -ing: look forward to meeting you."
+          },
+          {
+            "id": "en-dl-phrasals",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Please follow up with the client tomorrow",
+            "accepted": [
+              "Please follow up with the client tomorrow"
+            ],
+            "lang": "en-US",
+            "hintUk": "Фразове дієслово follow up with (повернутися з уточненням).",
+            "hintEn": "Phrasal verb 'follow up with' (check back in).",
+            "explanationUk": "follow up with someone — зв'язатися повторно для уточнення статусу.",
+            "explanationEn": "'Follow up with someone' means to check back in on an earlier topic."
           }
         ]
       },
@@ -13754,6 +14031,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Give a hand означає допомогти, learn by heart — вивчити напам'ять, get cold feet — злякатися перед рішенням, cost an arm and a leg — коштувати дуже дорого. Дослівний переклад ламає значення, бо ідіома — фіксована фраза.",
             "sampleAnswerEn": "Give a hand means helping, learn by heart means memorising, get cold feet means becoming nervous or hesitant before an important action, and cost an arm and a leg means being very expensive. A word-for-word translation breaks the meaning, because an idiom is a fixed phrase."
+          },
+          {
+            "id": "en-dl-idioms",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Keep an eye on the server metrics",
+            "accepted": [
+              "Keep an eye on the server metrics"
+            ],
+            "lang": "en-US",
+            "hintUk": "Ідіома keep an eye on (стежити за чимось).",
+            "hintEn": "Idiom 'keep an eye on' (watch closely).",
+            "explanationUk": "Keep an eye on — природна ідіома зі значенням «наглядати / стежити».",
+            "explanationEn": "'Keep an eye on' is a natural idiom meaning to monitor closely."
           }
         ]
       },
@@ -14540,6 +14832,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Кажемо apply for a job, з прийменником for. Resign означає піти самому, be laid off — бути скороченим. Job — конкретна посада, career — професійний шлях. Deadline — кінцевий термін, який можна meet або miss.",
             "sampleAnswerEn": "We say apply for a job, with the preposition for. Resign means leaving yourself, and be laid off means being made redundant. A job is a concrete post, and a career is a professional path. A deadline is a final date that you can meet or miss."
+          },
+          {
+            "id": "en-dl-themes-a",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "She works remotely three days a week",
+            "accepted": [
+              "She works remotely three days a week",
+              "She works remotely 3 days a week"
+            ],
+            "lang": "en-US",
+            "hintUk": "Лексика про роботу: works remotely.",
+            "hintEn": "Work vocabulary: 'works remotely'.",
+            "explanationUk": "work remotely — працювати віддалено.",
+            "explanationEn": "'Work remotely' means working outside a central office."
           }
         ]
       },
@@ -15274,6 +15582,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Sign up — зареєструватися, sign in — увійти. Зарядити телефон — charge, не download. Кажемо on the internet. Update — оновлення, upgrade — перехід на вищий рівень.",
             "sampleAnswerEn": "Sign up is registering, and sign in is logging in. Giving a phone power is charge, not download. We say on the internet. An update brings software up to date, often with fixes or features; an upgrade usually moves it to a newer or more capable version."
+          },
+          {
+            "id": "en-dl-themes-b",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Strong encryption protects user data in transit",
+            "accepted": [
+              "Strong encryption protects user data in transit"
+            ],
+            "lang": "en-US",
+            "hintUk": "Технічна лексика: encryption, data in transit.",
+            "hintEn": "Tech vocabulary: 'encryption', 'data in transit'.",
+            "explanationUk": "data in transit — дані під час передачі мережею.",
+            "explanationEn": "'Data in transit' refers to data actively moving across a network."
           }
         ]
       },
@@ -16019,6 +16342,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Skim дає загальну ідею через заголовок і перші речення, scan шукає конкретний факт. На іспиті спочатку дивляться питання, потім сканують ключові слова і лише тоді уважно читають фрагмент. Синоніми важливі, бо в тексті може не бути того самого слова.",
             "sampleAnswerEn": "Skimming gives the main idea through the title and first sentences, and scanning hunts for a concrete fact. In an exam you look at the questions first, then scan for keywords, and only then read the fragment carefully. Synonyms matter because the text may not use the same word."
+          },
+          {
+            "id": "en-dl-reading",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Skim the headings before reading the full article",
+            "accepted": [
+              "Skim the headings before reading the full article"
+            ],
+            "lang": "en-US",
+            "hintUk": "Стратегія читання: skim the headings.",
+            "hintEn": "Reading strategy: 'skim the headings'.",
+            "explanationUk": "Skim — швидко переглянути текст, щоб схопити головну структуру.",
+            "explanationEn": "'Skim' means reading quickly to grasp the overall structure and main ideas."
           }
         ]
       },
@@ -16830,6 +17168,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "У традиційному британському листі Yours sincerely — коли ім’я відоме, Yours faithfully — після Dear Sir or Madam. Dear friend і Good day залежать від контексту; для невідомого адресата оберіть доречне нейтральне привітання. Формальне прохання — I would be grateful if you could або I would like you to, не I want that you.",
             "sampleAnswerEn": "In traditional British correspondence Yours sincerely is used when the name is known, and Yours faithfully follows Dear Sir or Madam. Dear friend and Good day depend on context; choose an appropriate neutral greeting for an unknown recipient. A formal request is I would be grateful if you could or I would like you to, not I want that you."
+          },
+          {
+            "id": "en-dl-writing-email",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Please find the updated schedule attached",
+            "accepted": [
+              "Please find the updated schedule attached"
+            ],
+            "lang": "en-US",
+            "hintUk": "Класична ділова фраза для листа з вкладенням.",
+            "hintEn": "Classic business email phrase for an attachment.",
+            "explanationUk": "Please find … attached — стандартний формальний оборот у діловому листуванні.",
+            "explanationEn": "'Please find … attached' is a standard formal email formula."
           }
         ]
       },
@@ -17585,6 +17938,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "PEEL — це Point, Evidence, Explain і Link. В одному абзаці одна головна ідея, підкріплена фактом і поясненням. У висновку не додають нової ідеї, а стискають уже сказане.",
             "sampleAnswerEn": "PEEL is Point, Evidence, Explain and Link. One paragraph has one main idea, supported by a fact and an explanation. In the conclusion you do not add a new idea; you compress what you have already said."
+          },
+          {
+            "id": "en-dl-writing-essay",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Each paragraph should focus on one clear claim",
+            "accepted": [
+              "Each paragraph should focus on one clear claim"
+            ],
+            "lang": "en-US",
+            "hintUk": "Структура академічного абзацу (one clear claim).",
+            "hintEn": "Academic paragraph structure ('one clear claim').",
+            "explanationUk": "Один абзац — одна головна теза, підкріплена аргументами та прикладами.",
+            "explanationEn": "Each paragraph should develop one clear central claim supported by evidence."
           }
         ]
       },
@@ -18368,6 +18736,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Коротка історія тримається на Situation, Task, Action, Result і Reflection і триває одну-дві хвилини. Маркери At first і Looking back допомагають структурі. Якщо слово забули, його пояснюють іншими словами, а не мовчать.",
             "sampleAnswerEn": "A short story rests on Situation, Task, Action, Result and Reflection and lasts one to two minutes. Markers such as At first and Looking back help the structure. If you forget a word, you explain it in other words, rather than going silent."
+          },
+          {
+            "id": "en-dl-speaking",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "To cut a long story short, we shipped on time",
+            "accepted": [
+              "To cut a long story short, we shipped on time",
+              "To cut a long story short we shipped on time"
+            ],
+            "lang": "en-US",
+            "hintUk": "Розмовний маркер підсумку: To cut a long story short…",
+            "hintEn": "Spoken summary marker: 'To cut a long story short…'",
+            "explanationUk": "To cut a long story short допомагає швидко перейти до суті розповіді.",
+            "explanationEn": "'To cut a long story short' lets you jump straight to the outcome."
           }
         ]
       },
@@ -19145,6 +19529,22 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Спочатку повторюють запит, називають обмеження і дають варіанти: додати X, зняти Y або зрушити дату. Must-have — обов'язкове, nice-to-have можна відкласти. Best effort — не дата, і перед обіцянкою дивляться backlog.",
             "sampleAnswerEn": "First you restate the request, name the constraint and offer options: add X, drop Y or move the date. Must-have is essential, and nice-to-have can wait. Best effort is not a date, and before a promise you look at the backlog."
+          },
+          {
+            "id": "en-dl-business-it",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Let us align on the scope and delivery timeline",
+            "accepted": [
+              "Let us align on the scope and delivery timeline",
+              "Let's align on the scope and delivery timeline"
+            ],
+            "lang": "en-US",
+            "hintUk": "Ділова IT-лексика: align on the scope, delivery timeline.",
+            "hintEn": "Business IT phrase: 'align on the scope and delivery timeline'.",
+            "explanationUk": "align on — узгодити спільне бачення між командами або стейкхолдерами.",
+            "explanationEn": "'Align on' means reaching shared agreement across teams or stakeholders."
           }
         ]
       },
@@ -19941,6 +20341,21 @@ const newUnits: UnitContent[] = [
             "passRatio": 0.6,
             "sampleAnswerUk": "Task 1 має вступ-перефраз, обов'язковий overview головних тенденцій і два абзаци з порівнянням даних, щонайменше 150 слів. Без огляду знижується бал. Особистої думки і копії завдання треба уникати.",
             "sampleAnswerEn": "Task 1 has a paraphrased introduction, a required overview of the main trends and two paragraphs comparing data, at least 150 words. Without an overview the score falls. You should avoid personal opinion and copying the task."
+          },
+          {
+            "id": "en-dl-exam-prep",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "The chart illustrates a steady rise in renewable energy",
+            "accepted": [
+              "The chart illustrates a steady rise in renewable energy"
+            ],
+            "lang": "en-US",
+            "hintUk": "Академічний опис графіка для IELTS Task 1.",
+            "hintEn": "Academic chart description for IELTS Task 1.",
+            "explanationUk": "illustrates a steady rise — точний академічний вислів для опису трендів на графіках.",
+            "explanationEn": "'Illustrates a steady rise' is idiomatic academic English for describing upward trends."
           }
         ]
       },

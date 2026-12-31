@@ -74,6 +74,21 @@ const newUnits: UnitContent[] = [
             "accepted": [
               "an"
             ]
+          },
+          {
+            "id": "en-el-articles",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "She bought an umbrella and a raincoat",
+            "accepted": [
+              "She bought an umbrella and a raincoat"
+            ],
+            "lang": "en-US",
+            "hintUk": "Артикль an перед голосним звуком (an umbrella) і a перед приголосним (a raincoat).",
+            "hintEn": "Use 'an' before a vowel sound ('an umbrella') and 'a' before a consonant sound ('a raincoat').",
+            "explanationUk": "Вибір між a та an залежить від першого звуку наступного слова.",
+            "explanationEn": "Choosing between 'a' and 'an' depends on the opening sound of the next word."
           }
         ],
       },
@@ -443,6 +458,22 @@ const newUnits: UnitContent[] = [
               "get",
               "purple"
             ]
+          },
+          {
+            "id": "en-el-conditionals",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "If you heat water, it boils",
+            "accepted": [
+              "If you heat water, it boils",
+              "If you heat water it boils"
+            ],
+            "lang": "en-US",
+            "hintUk": "Zero Conditional: If + Present Simple, Present Simple.",
+            "hintEn": "Zero Conditional: If + Present Simple, Present Simple.",
+            "explanationUk": "Zero Conditional описує загальні факти й наукові закономірності.",
+            "explanationEn": "The Zero Conditional expresses general truths and scientific facts."
           }
         ],
       },
@@ -804,6 +835,21 @@ const newUnits: UnitContent[] = [
             "correctIndex": 0,
             "explanationUk": "follow up with — наступний контакт.",
             "explanationEn": "follow up with is the next contact."
+          },
+          {
+            "id": "en-el-phrasal-work",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "We need to wrap up the sprint today",
+            "accepted": [
+              "We need to wrap up the sprint today"
+            ],
+            "lang": "en-US",
+            "hintUk": "Фразове дієслово wrap up (завершити).",
+            "hintEn": "Phrasal verb 'wrap up' (finish).",
+            "explanationUk": "wrap up — завершити зустріч, задачу або спринт.",
+            "explanationEn": "'Wrap up' means to bring a meeting, task, or sprint to a close."
           }
         ],
       },
@@ -1173,6 +1219,22 @@ const newUnits: UnitContent[] = [
               "вона сказала що закінчила"
             ],
             "direction": "en_uk"
+          },
+          {
+            "id": "en-el-reported",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "He said that the build was ready",
+            "accepted": [
+              "He said that the build was ready",
+              "He said the build was ready"
+            ],
+            "lang": "en-US",
+            "hintUk": "Непряма мова: is → was (He said that…).",
+            "hintEn": "Reported speech backshift: is → was ('He said that…').",
+            "explanationUk": "У непрямій мові після said час зазвичай зміщується на крок назад (is → was).",
+            "explanationEn": "After a past reporting verb ('said'), tenses usually backshift ('is' → 'was')."
           }
         ],
       },
@@ -1536,6 +1598,21 @@ const newUnits: UnitContent[] = [
             "correctIndex": 0,
             "explanationUk": "Поверхня столу — on.",
             "explanationEn": "The table surface takes on."
+          },
+          {
+            "id": "en-el-prepositions",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "The notebook is on the desk beside the lamp",
+            "accepted": [
+              "The notebook is on the desk beside the lamp"
+            ],
+            "lang": "en-US",
+            "hintUk": "Прийменники місця: on the desk, beside the lamp.",
+            "hintEn": "Prepositions of place: 'on the desk', 'beside the lamp'.",
+            "explanationUk": "on — на поверхні, beside — поруч із чимось.",
+            "explanationEn": "'On' marks a surface and 'beside' means right next to something."
           }
         ],
       },
@@ -1889,6 +1966,21 @@ const newUnits: UnitContent[] = [
             "correctIndex": 0,
             "explanationUk": "після коми that не вживають.",
             "explanationEn": "that is not used after a comma."
+          },
+          {
+            "id": "en-el-relative",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "The engineer who fixed the bug wrote a test",
+            "accepted": [
+              "The engineer who fixed the bug wrote a test"
+            ],
+            "lang": "en-US",
+            "hintUk": "Відносне речення про людину: who fixed the bug.",
+            "hintEn": "Relative clause for a person: 'who fixed the bug'.",
+            "explanationUk": "Для людей у визначальних відносних реченнях вживаємо who (або that).",
+            "explanationEn": "Use 'who' (or 'that') in defining relative clauses referring to people."
           }
         ],
       },
@@ -2240,6 +2332,23 @@ const newUnits: UnitContent[] = [
               "їй вдалося виправити збій за годину"
             ],
             "direction": "en_uk"
+          },
+          {
+            "id": "en-el-modals",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Could you send me the link before five?",
+            "accepted": [
+              "Could you send me the link before five?",
+              "Could you send me the link before 5?",
+              "Could you send me the link before five"
+            ],
+            "lang": "en-US",
+            "hintUk": "Ввічливе прохання через Could you…",
+            "hintEn": "Polite request with 'Could you…'",
+            "explanationUk": "Could you + початкова форма дієслова — ввічливий спосіб попросити про допомогу.",
+            "explanationEn": "'Could you + base verb' is a polite way to make a request."
           }
         ],
       },
@@ -2604,6 +2713,21 @@ const newUnits: UnitContent[] = [
               "by",
               "Friday"
             ]
+          },
+          {
+            "id": "en-el-tech-english",
+            "type": "listening",
+            "promptUk": "Прослухай фразу та запиши її англійською",
+            "promptEn": "Listen to the phrase and type it in English",
+            "audioText": "Please review the pull request when you have a moment",
+            "accepted": [
+              "Please review the pull request when you have a moment"
+            ],
+            "lang": "en-US",
+            "hintUk": "Ввічливе прохання про рев'ю PR (when you have a moment).",
+            "hintEn": "Polite PR review request ('when you have a moment').",
+            "explanationUk": "when you have a moment пом'якшує прохання в робочому листуванні.",
+            "explanationEn": "'When you have a moment' softens a request in workplace communication."
           }
         ],
       },

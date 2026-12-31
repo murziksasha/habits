@@ -37,6 +37,11 @@ export type ProjectCheck = {
   minCount?: number;
 };
 
+/** Normalize dictation/listening answers: ignores case, quotes, and common punctuation (,;:). */
+export function normListeningText(s: string) {
+  return normText(s.replace(/[,;:]/g, " "));
+}
+
 export function normText(s: string) {
   let res = s
     .trim()
@@ -402,6 +407,18 @@ export function gradeExercise(
       const text = String(answer ?? "");
       const accepted = (exercise.accepted as string[]) ?? [];
       return { correct: accepted.some((a) => normText(a) === normText(text)) };
+    }
+    case "listening": {
+      const text = String(answer ?? "");
+      if (!text.trim()) return { correct: false };
+      const accepted = (exercise.accepted as string[]) ?? [];
+      const fallback =
+        typeof exercise.audioText === "string" && exercise.audioText.trim()
+          ? [exercise.audioText]
+          : [];
+      const pool = accepted.length > 0 ? accepted : fallback;
+      const got = normListeningText(text);
+      return { correct: pool.some((a) => normListeningText(a) === got) };
     }
     case "match": {
       const pairs = Array.isArray(exercise.pairs) ? exercise.pairs : [];

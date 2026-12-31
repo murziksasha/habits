@@ -16,6 +16,7 @@ import {
 import { OracleSectionBar, prerequisiteLabels, unitInOracleSection } from "@/components/oracle-sections";
 import { useAuth } from "@/lib/auth-context";
 import { useLocale } from "@/lib/locale-context";
+import { useVoiceDialoguesStatus } from "@/lib/use-voice-dialogues";
 import { api } from "@/lib/api";
 import { XpBar } from "@/components/xp-bar";
 import { HeartsBar } from "@/components/hearts";
@@ -49,6 +50,7 @@ export function CourseDetailClient() {
   const { slug } = useParams<{ slug: string }>();
   const { token, user, loading } = useAuth();
   const { locale, t } = useLocale();
+  const voiceStatus = useVoiceDialoguesStatus(token, slug === "english" && Boolean(user));
   const [section, setSection] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [openUnits, setOpenUnits] = useState<Record<string, boolean>>({});
@@ -197,6 +199,14 @@ export function CourseDetailClient() {
               className="mt-3 inline-flex rounded-xl bg-sky px-4 py-2 text-sm font-black text-white"
             >
               {t.circuitLab.labLink}
+            </Link>
+          ) : null}
+          {slug === "english" && voiceStatus.enabled ? (
+            <Link
+              href="/courses/english/dialogues"
+              className="mt-3 inline-flex rounded-xl bg-sky px-4 py-2 text-sm font-black text-white"
+            >
+              🎙️ {t.voiceDialogues.cta} →
             </Link>
           ) : null}
           {(() => {
