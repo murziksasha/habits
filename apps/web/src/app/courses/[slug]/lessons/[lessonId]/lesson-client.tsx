@@ -1076,7 +1076,7 @@ export function LessonClient() {
           ) : null}
           {examFail ? (
             <Link
-              href={`/tutor?course=${encodeURIComponent(slug)}`}
+              href={`/tutor?course=${encodeURIComponent(slug)}&lessonId=${encodeURIComponent(lessonId)}`}
               className="btn-secondary"
             >
               🤖 {t.nav.tutor}

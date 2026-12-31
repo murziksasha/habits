@@ -18,6 +18,8 @@ function TutorPageInner() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [courseSlug, setCourseSlug] = useState("programming");
+  const [lessonId, setLessonId] = useState<string | null>(null);
+  const [exerciseId, setExerciseId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [aiOnline, setAiOnline] = useState(false);
   const [deepLinked, setDeepLinked] = useState(false);
@@ -32,9 +34,13 @@ function TutorPageInner() {
     if (deepLinked) return;
     const q = search.get("q");
     const course = search.get("course");
+    const lid = search.get("lessonId");
+    const exId = search.get("exerciseId");
     if (course && (COURSE_SLUGS as readonly string[]).includes(course)) {
       setCourseSlug(course);
     }
+    if (lid) setLessonId(lid);
+    if (exId) setExerciseId(exId);
     if (q) setInput(q);
     setDeepLinked(true);
   }, [search, deepLinked]);
@@ -67,13 +73,15 @@ function TutorPageInner() {
           message: text,
           courseSlug: courseSlug || null,
           locale,
+          ...(lessonId ? { lessonId } : {}),
+          ...(exerciseId ? { exerciseId } : {}),
         },
       });
       setMessages((m) => [
         ...m,
         { role: "assistant", content: d.reply, model: d.model },
       ]);
-      setAiOnline(d.source === "xai");
+      setAiOnline(d.source !== "fallback");
     } catch (e) {
       const err = e as Error;
       setMessages((m) => [
@@ -121,6 +129,21 @@ function TutorPageInner() {
         <button type="button" className="btn-secondary !py-2 text-sm" onClick={() => void clear()}>
           {t.tutor.clear}
         </button>
+        {lessonId ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky/10 px-3 py-1 text-xs font-bold text-sky">
+            📘 {locale === "en" ? "Lesson context active" : "Контекст уроку активний"}
+            <button
+              type="button"
+              className="underline hover:opacity-80"
+              onClick={() => {
+                setLessonId(null);
+                setExerciseId(null);
+              }}
+            >
+              ×
+            </button>
+          </span>
+        ) : null}
       </div>
 
       <div className="card flex-1 space-y-3 overflow-y-auto max-h-[50vh]">
