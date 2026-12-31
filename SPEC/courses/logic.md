@@ -11,97 +11,134 @@ Sequences, patterns, and critical thinking puzzles.
 
 ## Program
 
-### `sequences` — Послідовності
+### `sequences` — Sequences
 
-- `seq-1` — Числа 1 (2 exercises)
-- `seq-2` — Числа 2 (2 exercises)
-- `seq-3` — Числа 3 (2 exercises)
-- `seq-4` — Числа 4 (2 exercises)
-- `seq-5` — Літери (2 exercises)
+- `seq-1` — Numbers 1 (4 exercises)
+- `seq-2` — Numbers 2 (4 exercises)
+- `seq-3` — Numbers 3 (4 exercises)
+- `seq-4` — Numbers 4 (4 exercises)
+- `seq-5` — Letters (4 exercises)
+- `logic-exam-sequences` — Unit exam: Sequences (4 exercises) [exam]
 
-### `patterns` — Патерни
+### `patterns` — Patterns
 
-- `pat-1` — Фігури (текст) (2 exercises)
-- `pat-2` — Матриця 2×2 (2 exercises)
-- `pat-3` — Odd one out 1 (2 exercises)
-- `pat-4` — Odd one out 2 (2 exercises)
+- `pat-1` — Shapes (text) (4 exercises)
+- `pat-2` — 2×2 Matrix (4 exercises)
+- `pat-3` — Odd one out 1 (4 exercises)
+- `pat-4` — Odd one out 2 (4 exercises)
+- `logic-exam-patterns` — Unit exam: Patterns (4 exercises) [exam]
 
-### `verbal` — Вербальна логіка
+### `verbal` — Verbal Logic
 
-- `ver-1` — Аналогії 1 (2 exercises)
-- `ver-2` — Аналогії 2 (2 exercises)
-- `ver-3` — Умови (2 exercises)
-- `ver-4` — Ранжування (2 exercises)
+- `ver-1` — Analogies 1 (4 exercises)
+- `ver-2` — Analogies 2 (4 exercises)
+- `ver-3` — Conditions (4 exercises)
+- `ver-4` — Ranking (4 exercises)
+- `logic-exam-verbal` — Unit exam: Verbal Logic (4 exercises) [exam]
 
-### `mixed` — Мікс
+### `mixed` — Mixed Practice
 
-- `mix-1` — Мікс 1 (2 exercises)
-- `mix-2` — Мікс 2 (2 exercises)
-- `mix-3` — Мікс 3 (2 exercises)
-- `mix-4` — Мікс 4 (2 exercises)
-- `mix-5` — Фінал логіки (4 exercises)
-- `mix-6` — Мікс 5 (2 exercises)
-- `mix-7` — Мікс 6 (2 exercises)
-- `mix-8` — Силогізми (2 exercises)
-- `mix-9` — Числові патерни (2 exercises)
-- `mix-10` — Фінал+ (4 exercises)
+- `mix-1` — Mixed 1 (4 exercises)
+- `mix-2` — Mixed 2 (4 exercises)
+- `mix-3` — Mixed 3 (4 exercises)
+- `mix-4` — Mixed 4 (4 exercises)
+- `mix-5` — Logic Finale (5 exercises)
+- `mix-6` — Mixed 5 (4 exercises)
+- `mix-7` — Mixed 6 (4 exercises)
+- `mix-8` — Syllogisms (4 exercises)
+- `mix-9` — Number Patterns (4 exercises)
+- `mix-10` — Finale+ (6 exercises)
+- `logic-exam-mixed` — Unit exam: Mixed Practice (4 exercises) [exam]
 
 ### `advanced` — Advanced logic
 
-- `adv-1` — Graphs & paths (2 exercises)
-- `adv-2` — Probability intuition (2 exercises)
-- `adv-3` — Coding puzzles (2 exercises)
-- `adv-4` — Choice optimization (2 exercises)
-- `adv-5` — Advanced finale (4 exercises)
-- `adv-6` — Light combinatorics (2 exercises)
-- `adv-7` — Conditional logic (2 exercises)
+- `adv-1` — Graphs & paths (4 exercises)
+- `adv-2` — Probability intuition (4 exercises)
+- `adv-3` — Coding puzzles (4 exercises)
+- `adv-4` — Choice optimization (4 exercises)
+- `adv-5` — Advanced finale (5 exercises)
+- `adv-6` — Light combinatorics (4 exercises)
+- `adv-7` — Conditional logic (4 exercises)
+- `logic-exam-advanced` — Unit exam: Advanced logic (4 exercises) [exam]
 
 ### `deduction` — Deduction · sets
 
-- `ded-0` — Deduction intro (3 exercises)
-- `ded-1` — Syllogisms light (2 exercises)
-- `ded-2` — Sets (3 exercises)
-- `ded-3` — Odd one out (2 exercises)
-- `ded-4` — If-then conditions (2 exercises)
+- `ded-0` — Deduction intro (5 exercises)
+- `ded-1` — Syllogisms light (4 exercises)
+- `ded-2` — Sets (4 exercises)
+- `ded-3` — Odd one out (4 exercises)
+- `ded-4` — If-then conditions (4 exercises)
+- `logic-exam-deduction` — Unit exam: Deduction · sets (4 exercises) [exam]
 
 ### `multi-step-deductions` — Multi-Step Deductions
 
-- `grid-deductions-order` — Order and positions: grid deductions (2 exercises)
-- `knights-and-knaves` — Knights and knaves logic (2 exercises)
-- `conditional-syllogisms` — Conditional syllogisms & fallacies (2 exercises)
-- `checkpoint-deduction-1` — Checkpoint: deduction reasoning 1 [exam] (4 exercises)
-- `set-intersections-venn` — Set intersections & Euler circles (2 exercises)
-- `temporal-scheduling` — Task scheduling & dependency ordering (2 exercises)
-- `elimination-matrices` — Elimination matrices & constraint solving (2 exercises)
-- `cause-and-fallacy` — Cause, correlation & cognitive traps (2 exercises)
-- `checkpoint-deduction-2` — Checkpoint: multi-step logic exam [exam] (4 exercises)
+- `grid-deductions-order` — Order and positions: grid deductions (4 exercises)
+- `knights-and-knaves` — Knights and knaves logic (4 exercises)
+- `conditional-syllogisms` — Conditional syllogisms & fallacies (4 exercises)
+- `checkpoint-deduction-1` — Checkpoint: deduction reasoning 1 (4 exercises) [exam]
+- `set-intersections-venn` — Set intersections & Euler circles (4 exercises)
+- `temporal-scheduling` — Task scheduling & dependency ordering (4 exercises)
+- `elimination-matrices` — Elimination matrices & constraint solving (4 exercises)
+- `cause-and-fallacy` — Cause, correlation & cognitive traps (4 exercises)
+- `checkpoint-deduction-2` — Checkpoint: multi-step logic exam (4 exercises) [exam]
 
 ### `invariants-debugging-logic` — Invariants, Counterexamples & Bug Triage
 
-- `loop-state-invariants` — State Invariants & Boundary Cases (2 exercises)
-- `hypothesis-elimination-triage` — Hypothesis Elimination & Boolean Reasoning (2 exercises)
-- `logic-debugging-exam` — Checkpoint: Invariants & Bug Reasoning [exam] (2 exercises)
+- `loop-state-invariants` — State Invariants & Boundary Cases (4 exercises)
+- `hypothesis-elimination-triage` — Hypothesis Elimination & Boolean Reasoning (5 exercises)
+- `logic-debugging-exam` — Checkpoint: Invariants & Bug Reasoning (4 exercises) [exam]
 
-## Depth now
+### `propositional` — Propositional logic
 
-- Units: 14
-- Lessons: 78
-- Exams: 3
-- Free non-exam lessons: 6
-- Exercise types in seed: concept, logic_puzzle
+- `lg-truth-tables` — Truth tables (5 exercises)
+- `lg-demorgan` — De Morgan's laws (5 exercises)
+- `lg-implication` — Implication and contraposition (4 exercises)
+- `lg-biconditional` — Biconditional and exclusive or (4 exercises)
+- `lg-tautology` — Tautology and contradiction (5 exercises)
+- `logic-exam-propositional` — Unit exam: Propositional logic (4 exercises) [exam]
 
-## Expansion (Nov 2026)
+### `fallacies` — Logical fallacies
 
-The advanced and deduction exercises now state probability assumptions and the letter encoding rule explicitly, and provide English prompts and localized choices where needed.
+- `lg-ad-hominem` — Ad hominem and authority (5 exercises)
+- `lg-straw-slippery` — Straw man and slippery slope (5 exercises)
+- `lg-false-dilemma` — False dilemma and circular argument (4 exercises)
+- `lg-correlation-cause` — Correlation and cause (4 exercises)
+- `lg-post-hoc-anecdote` — Post hoc and anecdote (5 exercises)
+- `logic-exam-fallacies` — Unit exam: Logical fallacies (4 exercises) [exam]
 
-The earlier pattern and analogy lessons now name the comparison criterion, clarify the custom numeric rule, and include English choices and hints. The former book-to-house analogy was replaced with a calendar analogy with a single intended answer.
+### `probability` — Probability and counting
 
-Additional bilingual (uk+en) units in `packages/content/src/expansion/logic-exp.ts`.
+- `lg-prob-basic` — Basic probability (5 exercises)
+- `lg-conditional` — Conditional probability (5 exercises)
+- `lg-bayes-intuition` — Bayes intuition (4 exercises)
+- `lg-expected-value` — Expected value (4 exercises)
+- `lg-counting` — Counting, briefly (5 exercises)
+- `logic-exam-probability` — Unit exam: Probability and counting (4 exercises) [exam]
 
-- `propositional` — Propositional logic
-- `fallacies` — Logical fallacies
-- `probability` — Probability and counting
-- `graphs-invariants` — Graphs and invariants
-- `quantifiers` — Quantifiers
-- `necessary-sufficient` — Necessary and sufficient conditions
-- `lg-transfer-counterexample` — Refute universal claims with a concrete counterexample
+### `graphs-invariants` — Graphs and invariants
+
+- `lg-graph-path` — Paths and cycles (5 exercises)
+- `lg-euler-handshaking` — Degrees and handshaking (5 exercises)
+- `lg-invariant` — An invariant in a puzzle (4 exercises)
+- `lg-parity-puzzles` — Parity puzzles (4 exercises)
+- `lg-counterexample` — Counterexamples (5 exercises)
+- `logic-exam-graphs-invariants` — Unit exam: Graphs and invariants (4 exercises) [exam]
+
+### `quantifiers` — Quantifiers
+
+- `lg-forall` — The universal quantifier (5 exercises)
+- `lg-exists` — The existential quantifier (5 exercises)
+- `lg-neg-quant` — Negating quantifiers (4 exercises)
+- `lg-quant-order` — Quantifier order (4 exercises)
+- `lg-vacuous-empty` — Empty domains and vacuous truth (5 exercises)
+- `logic-exam-quantifiers` — Unit exam: Quantifiers (4 exercises) [exam]
+
+### `necessary-sufficient` — Necessary and sufficient conditions
+
+- `lg-sufficient` — Sufficient conditions (5 exercises)
+- `lg-necessary` — Necessary conditions (5 exercises)
+- `lg-iff-def` — If and only if, and definitions (4 exercises)
+- `lg-hidden-assumptions` — Hidden assumptions (4 exercises)
+- `lg-strengthen-weaken` — Strengthening and weakening claims (4 exercises)
+- `lg-transfer-counterexample` — Find a counterexample (5 exercises)
+- `logic-exam-necessary-sufficient` — Unit exam: Necessary and sufficient conditions (4 exercises) [exam]

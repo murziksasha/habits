@@ -50,6 +50,7 @@ import { expandTypingDepth } from "./expansion/typing-depth.js";
 import { expandSpeedReading } from "./expansion/speed-reading-exp.js";
 import { expandSpeedReadingDepth } from "./expansion/speed-reading-depth.js";
 import { expandLogic } from "./expansion/logic-exp.js";
+import { expandLogicDepth } from "./expansion/logic-depth.js";
 import { expandJsFundamentals } from "./expansion/js-fundamentals-exp.js";
 import { expandTypescript } from "./expansion/typescript-exp.js";
 import { expandReactFundamentals } from "./expansion/react-fundamentals-exp.js";
@@ -86,7 +87,7 @@ export const englishContent = normalizeCourseLocales(expandFoundationTransfer(ex
 export const chessContent = normalizeCourseLocales(applyChessUpgrade(expandFoundationTransfer(expandChessDeep(expandChess(chessRaw)))));
 export const typingContent = normalizeCourseLocales(expandTypingDepth(expandFoundationTransfer(expandTyping(typingRaw))));
 export const speedReadingContent = normalizeCourseLocales(expandSpeedReadingDepth(expandFoundationTransfer(expandSpeedReading(speedReadingRaw))));
-export const logicContent = normalizeCourseLocales(expandFoundationTransfer(expandLogic(logicRaw)));
+export const logicContent = normalizeCourseLocales(expandLogicDepth(expandFoundationTransfer(expandLogic(logicRaw))));
 export const programmingContent = normalizeCourseLocales(attachConceptCards(expandCoreTransfer(expandProgramming(programmingRaw)), programmingConceptCards));
 export const typescriptContent = normalizeCourseLocales(expandCoreTransfer(expandTypescript(typescriptRaw)));
 export const htmlSemanticsContent = normalizeCourseLocales(expandCoreTransfer(expandHtmlSemantics(htmlSemanticsRaw)));
