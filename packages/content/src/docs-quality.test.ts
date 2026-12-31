@@ -71,7 +71,7 @@ describe("documentation quality and consistency gate", () => {
     for (const lab of LOCAL_LAB_MANIFESTS) {
       expect(readmeContent).toContain(lab.labId);
     }
-    expect(LOCAL_LAB_MANIFESTS.length).toBe(17);
+    expect(LOCAL_LAB_MANIFESTS.length).toBe(20);
   });
 
   it("active core specs contain no cancelled paywall or bearer-in-localstorage rules", () => {

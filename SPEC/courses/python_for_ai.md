@@ -11,6 +11,10 @@ Recommended next: `agentic_systems`, `typescript`
 
 Read and repair agent-style Python: values, collections, typed functions, JSON/HTTP shapes, async/await, and AI snippet review. No live Python execution or paid API key required.
 
+## Local Practice Pack
+
+- **Milestone 18 (`forgeboard-m18-python-ai` v1.0.0)** on lesson `py-forgeboard-capstone-lab` — `/labs/forgeboard-m18-python-ai-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `py_values` — Values, Booleans, None, and f-strings
@@ -41,6 +45,7 @@ Read and repair agent-style Python: values, collections, typed functions, JSON/H
 
 - `py-as-await` — Coroutines, Missing await, and Blocking I/O Traps (3 exercises)
 - `py-as-gather` — Bounded Concurrency with gather and Semaphore (3 exercises)
+- `py-mid-project-jsonl-cleaner` — Mini-project: Python JSONL Dataset Validator & Batcher (4 exercises)
 - `py-as-exam` — Checkpoint: async / await [exam] (3 exercises)
 
 ### `py_review` — Repairing AI-Written Python Snippets

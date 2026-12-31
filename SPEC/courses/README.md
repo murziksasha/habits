@@ -1,6 +1,6 @@
 # Course depth
 
-One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,600 lessons including 547 exams, and 17 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
+One file per course slug. Programs reflect seeded units/lessons plus linked `ForgeBoard` local practice packs (`LOCAL_LAB_MANIFESTS`, `assessmentMode: "local_practice"`). There are 36 registered courses, 569 units, 2,606 lessons including 547 exams, and 20 ForgeBoard packs. These content totals include unpublished courses and do not describe the currently published catalog of an instance.
 
 Electrical engineering also has an in-app SPICE laboratory and seven graded circuit exercise cards; these are not ForgeBoard packs and are not counted in the Local Lab column.
 
@@ -31,9 +31,9 @@ Update in the same change as `packages/content`. See `SPEC/CONTENT-DX.md`.
 | [`git_workflows`](./git_workflows.md) | deep | 8 | 26 | 8 | M8 (`forgeboard-m8-git`) | Commit history and bisect, branching and rebase safety, conflict resolution without dropped fixes, cod... |
 | [`web_security`](./web_security.md) | deep | 9 | 31 | 9 | M9 (`forgeboard-m9-security`) | OWASP Top 10:2025 in practice: trust boundaries, validation and XSS/SQLi defenses, hashed sessions and... |
 | [`ai_development`](./ai_development.md) | deep | 10 | 31 | 10 | M10 (`forgeboard-m10-ai`) | Clear specifications, safe context curation, reviewing saved AI diffs, catching hallucinated APIs, test-backed verification, ForgeBoard review lab, and controlling AI coders. |
-| [`python_for_ai`](./python_for_ai.md) | deep | 10 | 30 | 10 | — | Read and repair agent-style Python, including validated JSON input and bounded async calls. |
-| [`agentic_systems`](./agentic_systems.md) | deep | 10 | 30 | 10 | — | Script vs model vs agent, tool schemas, RAG, and a bounded support-agent flow. |
-| [`llmops`](./llmops.md) | deep | 10 | 30 | 10 | — | Tracing, token cost, fixture evals, delivery choices, budgets, and an evidence-based release gate. |
+| [`python_for_ai`](./python_for_ai.md) | deep | 10 | 32 | 10 | M18 (`forgeboard-m18-python-ai`) | Read and repair agent-style Python, including validated JSON input and bounded async calls. |
+| [`agentic_systems`](./agentic_systems.md) | deep | 10 | 32 | 10 | M19 (`forgeboard-m19-agentic`) | Script vs model vs agent, tool schemas, RAG, and a bounded support-agent flow. |
+| [`llmops`](./llmops.md) | deep | 10 | 32 | 10 | M20 (`forgeboard-m20-llmops`) | Tracing, token cost, fixture evals, delivery choices, budgets, and an evidence-based release gate. |
 | [`ai_security`](./ai_security.md) | deep | 10 | 30 | 10 | — | Agent trust boundaries, injection defenses, scoped tools, approval, secret-safe traces, and local models. |
 | [`ai_product`](./ai_product.md) | deep | 9 | 27 | 9 | — | Model/code routing, product briefs, approve/edit/undo, failure modes, and a support handoff scenario. |
 | [`nextjs_fullstack`](./nextjs_fullstack.md) | deep | 10 | 28 | 10 | M11 (`forgeboard-m11-nextjs`) | App Router, explicit Server/Client boundaries, isolated server data access, validated mutations, authz... |
