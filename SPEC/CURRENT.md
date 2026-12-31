@@ -394,4 +394,8 @@ Still later: CRDT collab, judge worker pool, OAuth/SSO, store binaries, trained 
 - [65-learning-maturity.md](./65-learning-maturity.md)  
 - [58-docs-freeze.md](./58-docs-freeze.md) (historical closeout 01–58; product continued through 71)  
 - [COURSE-REGISTRY.md](./COURSE-REGISTRY.md)  
-- [OPS.md](./OPS.md) · [CRON.md](./CRON.md) · [CONTENT-DX.md](./CONTENT-DX.md)  
+- [OPS.md](./OPS.md) · [CRON.md](./CRON.md) · [CONTENT-DX.md](./CONTENT-DX.md)
+
+### FSRS-4.5 review & cohort metrics
+
+- FSRS-4.5 wired into `/review` queue, spaced review due checks, mistake notebook (`exercise_reviews`), and admin cohort comparison (`GET /admin/metrics/fsrs-cohorts`), gated by `FSRS_SHADOW_ENABLED` / `FSRS_ROLLOUT_PERCENT` (default 0).

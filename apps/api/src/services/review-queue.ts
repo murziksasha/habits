@@ -8,7 +8,8 @@ export type ReviewReasonCode =
   | "leech"
   | "exam_related"
   | "incomplete_progress"
-  | "theme_sibling";
+  | "theme_sibling"
+  | "fsrs_low_retrievability";
 
 export type ReviewReason = {
   code: ReviewReasonCode;
@@ -23,6 +24,7 @@ export function buildReviewReasons(input: {
   threshold?: number;
   leech?: boolean;
   examCourseMatch?: boolean;
+  fsrsRetrievabilityPct?: number | null;
 }): ReviewReason[] {
   const threshold = input.threshold ?? 0.85;
   const reasons: ReviewReason[] = [];
@@ -55,6 +57,16 @@ export function buildReviewReasons(input: {
       code: "exam_related",
       labelUk: "Повʼязано з останньою контрольною",
       labelEn: "Related to last exam attempt",
+    });
+  }
+  if (
+    typeof input.fsrsRetrievabilityPct === "number" &&
+    input.fsrsRetrievabilityPct < 85
+  ) {
+    reasons.push({
+      code: "fsrs_low_retrievability",
+      labelUk: `FSRS: імовірність пригадування ${input.fsrsRetrievabilityPct}% — час повторити`,
+      labelEn: `FSRS: recall probability ${input.fsrsRetrievabilityPct}% — due for review`,
     });
   }
   if (input.status !== "completed" && attempts >= 2) {

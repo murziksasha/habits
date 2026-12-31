@@ -1,7 +1,8 @@
 import { and, asc, desc, eq, lt, sql } from "drizzle-orm";
 import { courses, lessons, userLessonProgress } from "@eduforge/db";
 import { db } from "../db.js";
-import { isSpacedReviewDue } from "./spaced-due.js";
+import { isSpacedReviewDueWithScheduler } from "./spaced-due.js";
+import { resolveFsrsRuntimeConfig } from "./fsrs-config.js";
 
 export type WeakLesson = {
   lessonId: string;
@@ -106,14 +107,20 @@ export async function getSpacedReviewLessons(
     .orderBy(asc(userLessonProgress.bestScore), desc(userLessonProgress.completedAt))
     .limit(40);
 
+  const fsrsCfg = resolveFsrsRuntimeConfig(userId);
   const due = rows.filter((r) =>
-    isSpacedReviewDue(
+    isSpacedReviewDueWithScheduler(
       {
         bestScore: r.bestScore ?? 0,
+        attempts: r.attempts ?? 1,
         completedAt: r.completedAt,
         lastPracticedAt: r.lastPracticedAt,
       },
-      now,
+      {
+        now,
+        scheduler: fsrsCfg.scheduler,
+        targetRetention: fsrsCfg.targetRetention,
+      },
     ),
   );
 

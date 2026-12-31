@@ -23,6 +23,8 @@ import {
   reviewXpEarnedToday,
 } from "../services/exercise-learning.js";
 import { buildReviewReasons, THEME_SIBLING_REASON } from "../services/review-queue.js";
+import { resolveFsrsRuntimeConfig } from "../services/fsrs-config.js";
+import { computeLessonFsrsMetrics } from "../services/spaced-due.js";
 
 type Vars = { user: AuthedUser };
 
@@ -45,7 +47,8 @@ reviewRoutes.get("/due-count", authMiddleware, async (c) => {
   ]);
   const exerciseDue = exercise?.n ?? 0;
   const flashcardDue = flashcard?.n ?? 0;
-  return c.json({ exerciseDue, flashcardDue, due: exerciseDue + flashcardDue });
+  const fsrsCfg = resolveFsrsRuntimeConfig(user.id);
+  return c.json({ exerciseDue, flashcardDue, due: exerciseDue + flashcardDue, scheduler: fsrsCfg.scheduler });
 });
 
 
@@ -120,19 +123,12 @@ reviewRoutes.get("/", authMiddleware, async (c) => {
   }
 
   const now = new Date();
+  const fsrsCfg = resolveFsrsRuntimeConfig(user.id);
   const items = rows.map((r) => {
     const leech = (r.attempts ?? 0) >= 4 && (r.bestScore ?? 0) < 0.7;
     const examCourseMatch = Boolean(
       examContext?.courseSlug && r.courseSlug === examContext.courseSlug,
     );
-    const reasons = buildReviewReasons({
-      bestScore: r.bestScore ?? 0,
-      attempts: r.attempts ?? 0,
-      status: r.status ?? "available",
-      threshold,
-      leech,
-      examCourseMatch,
-    });
     // Forgetting-curve estimate (SPEC 91): only meaningful once the lesson was completed
     const memory = r.completedAt
       ? retentionSummary(
@@ -144,11 +140,36 @@ reviewRoutes.get("/", authMiddleware, async (c) => {
           now,
         )
       : null;
+    const fsrsMetrics =
+      r.completedAt && fsrsCfg.computeFsrs
+        ? computeLessonFsrsMetrics(
+            {
+              bestScore: r.bestScore ?? 0,
+              attempts: r.attempts ?? 1,
+              completedAt: r.completedAt,
+              lastPracticedAt: r.lastPracticedAt,
+            },
+            now,
+            fsrsCfg.targetRetention,
+          )
+        : null;
+    const useFsrs = fsrsCfg.scheduler === "fsrs" && fsrsMetrics != null;
+    const reasons = buildReviewReasons({
+      bestScore: r.bestScore ?? 0,
+      attempts: r.attempts ?? 0,
+      status: r.status ?? "available",
+      threshold,
+      leech,
+      examCourseMatch,
+      fsrsRetrievabilityPct: useFsrs ? fsrsMetrics.retrievabilityPct : null,
+    });
     return {
       ...r,
-      retentionPct: memory?.retentionPct ?? null,
-      stabilityDays: memory?.stabilityDays ?? null,
-      dueInDays: memory?.dueInDays ?? null,
+      retentionPct: useFsrs ? fsrsMetrics.retrievabilityPct : (memory?.retentionPct ?? null),
+      stabilityDays: useFsrs ? fsrsMetrics.stabilityDays : (memory?.stabilityDays ?? null),
+      dueInDays: useFsrs ? fsrsMetrics.dueInDays : (memory?.dueInDays ?? null),
+      ...(fsrsCfg.shadowEnabled && fsrsMetrics ? { fsrsShadow: fsrsMetrics } : {}),
+      scheduler: fsrsCfg.scheduler,
       masteryPct: Math.round((r.bestScore ?? 0) * 100),
       needsReview: true,
       leech,
@@ -158,18 +179,26 @@ reviewRoutes.get("/", authMiddleware, async (c) => {
     };
   });
 
-  // Boost non-exam lessons in same course as last failed exam
-  if (examContext?.courseSlug) {
+  // Sort by FSRS retrievability when in FSRS cohort; always boost non-exam lessons in same course as last failed exam
+  if (examContext?.courseSlug || fsrsCfg.scheduler === "fsrs") {
     items.sort((a, b) => {
-      const aBoost = a.courseSlug === examContext!.courseSlug && !a.isExam ? 1 : 0;
-      const bBoost = b.courseSlug === examContext!.courseSlug && !b.isExam ? 1 : 0;
-      if (aBoost !== bBoost) return bBoost - aBoost;
+      if (examContext?.courseSlug) {
+        const aBoost = a.courseSlug === examContext.courseSlug && !a.isExam ? 1 : 0;
+        const bBoost = b.courseSlug === examContext.courseSlug && !b.isExam ? 1 : 0;
+        if (aBoost !== bBoost) return bBoost - aBoost;
+      }
+      if (fsrsCfg.scheduler === "fsrs") {
+        const aRet = a.retentionPct ?? 100;
+        const bRet = b.retentionPct ?? 100;
+        if (aRet !== bRet) return aRet - bRet;
+      }
       return (a.bestScore ?? 0) - (b.bestScore ?? 0);
     });
   }
 
   return c.json({
     threshold,
+    scheduler: fsrsCfg.scheduler,
     items,
     count: items.length,
     examContext,
@@ -399,6 +428,10 @@ reviewRoutes.get("/mistakes", authMiddleware, async (c) => {
       repetitions: exerciseReviews.repetitions,
       lapses: exerciseReviews.lapses,
       dueAt: exerciseReviews.dueAt,
+      fsrsStability: exerciseReviews.fsrsStability,
+      fsrsDifficulty: exerciseReviews.fsrsDifficulty,
+      fsrsDueAt: exerciseReviews.fsrsDueAt,
+      scheduler: exerciseReviews.scheduler,
       reason: exerciseReviews.reason,
       lessonTitleUk: lessons.titleUk,
       lessonTitleEn: lessons.titleEn,
@@ -423,6 +456,10 @@ reviewRoutes.get("/mistakes", authMiddleware, async (c) => {
         lessonTitleEn: r.lessonTitleEn || r.lessonTitleUk,
         lapses: r.lapses,
         repetitions: r.repetitions,
+        scheduler: r.scheduler,
+        fsrsStability: r.fsrsStability,
+        fsrsDifficulty: r.fsrsDifficulty,
+        fsrsDueAt: r.fsrsDueAt,
         reason: r.reason === "theme_sibling" ? THEME_SIBLING_REASON : null,
         exercise,
       };
@@ -446,10 +483,12 @@ reviewRoutes.get("/mistakes", authMiddleware, async (c) => {
     })),
   ];
 
+  const fsrsCfg = resolveFsrsRuntimeConfig(user.id);
   const [agg] = await db
     .select({
       total: sql<number>`count(*)::int`,
       due: sql<number>`count(*) filter (where ${exerciseReviews.dueAt} <= now())::int`,
+      fsrsDue: sql<number>`count(*) filter (where ${exerciseReviews.fsrsDueAt} <= now())::int`,
       graduated: sql<number>`count(*) filter (where ${exerciseReviews.repetitions} >= 4 and ${exerciseReviews.intervalDays} >= 21)::int`,
     })
     .from(exerciseReviews)
@@ -466,6 +505,8 @@ reviewRoutes.get("/mistakes", authMiddleware, async (c) => {
     /** Due puzzles from the learner's own games (reason "own_game"); some are in `items`, all are at /play/puzzles. */
     ownGameDue: own?.due ?? 0,
     due: agg?.due ?? 0,
+    ...(fsrsCfg.computeFsrs ? { fsrsDue: agg?.fsrsDue ?? 0 } : {}),
+    scheduler: fsrsCfg.scheduler,
     total: agg?.total ?? 0,
     graduated: agg?.graduated ?? 0,
   });

@@ -6,6 +6,8 @@ import {
   certificates,
   characters,
   courses,
+  exerciseReviews,
+  flashcardStates,
   learningMilestones,
   lessons,
   skillAttempts,
@@ -16,6 +18,8 @@ import {
 import {
   isoWeekBounds,
   PLAYGROUND_CHALLENGES,
+  type ReviewOutcomeSample,
+  type SchedulerKind,
   PROGRAMMING_MINI_LESSON_SLUGS,
   weeklyMinisRaceSlugs,
 } from "@eduforge/shared";
@@ -25,6 +29,7 @@ import {
   productFunnelCompare,
   productFunnelCounts,
 } from "../../services/product-analytics.js";
+import { buildFsrsCohortReport, resolveFsrsRuntimeConfig } from "../../services/fsrs-config.js";
 import type { AdminVars } from "./types.js";
 
 export const adminMetricsRoutes = new Hono<{ Variables: AdminVars }>();
@@ -428,4 +433,63 @@ adminMetricsRoutes.get("/metrics/funnel.csv", async (c) => {
       "Content-Disposition": `attachment; filename="${filename}"`,
     },
   });
+});
+
+/** FSRS vs SM-2 cohort comparison across mistake notebook exercises and flashcards */
+adminMetricsRoutes.get("/metrics/fsrs-cohorts", async (c) => {
+  const daysRaw = Number(c.req.query("days") ?? 30);
+  const windowDays = Number.isFinite(daysRaw) ? Math.min(90, Math.max(1, Math.floor(daysRaw))) : 30;
+  const since = new Date(Date.now() - windowDays * 86_400_000);
+  const cfg = resolveFsrsRuntimeConfig("admin");
+
+  const [exRows, fcRows] = await Promise.all([
+    db
+      .select({
+        userId: exerciseReviews.userId,
+        scheduler: exerciseReviews.scheduler,
+        repetitions: exerciseReviews.repetitions,
+        lastReviewedAt: exerciseReviews.lastReviewedAt,
+      })
+      .from(exerciseReviews)
+      .where(gte(exerciseReviews.lastReviewedAt, since))
+      .limit(10_000),
+    db
+      .select({
+        userId: flashcardStates.userId,
+        scheduler: flashcardStates.scheduler,
+        lastRating: flashcardStates.lastRating,
+        lastReviewedAt: flashcardStates.lastReviewedAt,
+      })
+      .from(flashcardStates)
+      .where(gte(flashcardStates.lastReviewedAt, since))
+      .limit(10_000),
+  ]);
+
+  const toDayKey = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : since.toISOString().slice(0, 10));
+  const normalizeSched = (s: string | null): SchedulerKind => (s === "fsrs" ? "fsrs" : "sm2");
+
+  const exerciseSamples: ReviewOutcomeSample[] = exRows.map((r) => ({
+    scheduler: normalizeSched(r.scheduler),
+    userId: r.userId,
+    recalled: r.repetitions > 0,
+    dayKey: toDayKey(r.lastReviewedAt),
+  }));
+
+  const flashcardSamples: ReviewOutcomeSample[] = fcRows.map((r) => ({
+    scheduler: normalizeSched(r.scheduler),
+    userId: r.userId,
+    recalled: (r.lastRating ?? 0) >= 2,
+    dayKey: toDayKey(r.lastReviewedAt),
+  }));
+
+  return c.json(
+    buildFsrsCohortReport({
+      windowDays,
+      rolloutPercent: cfg.rolloutPercent,
+      shadowEnabled: cfg.shadowEnabled,
+      targetRetention: cfg.targetRetention,
+      exerciseSamples,
+      flashcardSamples,
+    }),
+  );
 });
