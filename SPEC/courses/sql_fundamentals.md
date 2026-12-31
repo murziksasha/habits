@@ -11,6 +11,10 @@ Recommended next: `postgresql_apps`
 
 Oracle SQL along the public 1Z0-071 checklist: SELECT, functions, joins, subqueries, set operators, DML/DDL, views, privileges, query repair, and explicit Oracle ↔ PostgreSQL dialect notes.
 
+## Local Practice Pack
+
+- **Milestone 26 (`forgeboard-m26-sql` v1.0.0)** on lesson `sql-forgeboard-capstone-lab` — `/labs/forgeboard-m26-sql-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `select` — SELECT and the model

@@ -1,0 +1,6 @@
+[Service]
+User=root
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ExecStart=/usr/bin/node /srv/forgeboard/server.js

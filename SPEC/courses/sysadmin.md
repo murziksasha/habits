@@ -10,6 +10,10 @@ Recommended next: `devops`
 
 From a small office to the console: network, backups, Windows desks, bash, permissions, packages, git for configs, systemd, a VPN instead of port forwards, RAID, and recovery.
 
+## Local Practice Pack
+
+- **Milestone 25 (`forgeboard-m25-sysadmin` v1.0.0)** on lesson `sa-forgeboard-capstone-lab` — `/labs/forgeboard-m25-sysadmin-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `foundations` — What you are responsible for
@@ -74,6 +78,7 @@ From a small office to the console: network, backups, Windows desks, bash, permi
 - `sa-signals` — Signals (6 exercises, including an introductory concept card)
 - `sa-systemctl` — systemctl (8 exercises, including an introductory concept card)
 - `sa-journal` — journalctl (6 exercises, including an introductory concept card)
+- `sa-mid-project-systemd-hardening` — Mini-project: Hardened systemd Service Unit & Log Rotation (4 exercises)
 - `sa-exam-processes` — Exam: processes [exam] (6 exercises)
 
 ### `net-cli` — Network from the shell

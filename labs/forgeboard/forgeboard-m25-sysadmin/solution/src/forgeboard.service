@@ -1,0 +1,16 @@
+[Unit]
+Description=ForgeBoard API
+After=network-online.target
+
+[Service]
+User=forgeboard
+Group=forgeboard
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/forgeboard
+ExecStart=/usr/bin/node /srv/forgeboard/server.js
+
+[Install]
+WantedBy=multi-user.target
