@@ -1,6 +1,29 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-brand: var(--ef-brand);
+  --color-brand-dark: var(--ef-brand-dark);
+  --color-brand-soft: var(--ef-brand-soft);
+  --color-ink: var(--ef-ink);
+  --color-ink-muted: var(--ef-ink-muted);
+  --color-sky: var(--ef-sky);
+  --color-grape: var(--ef-grape);
+  --color-sun: var(--ef-sun);
+  --shadow-card: var(--ef-shadow-card);
+  --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.12);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   color-scheme: light;
@@ -58,10 +81,11 @@ html.lesson-focus main {
   }
 }
 
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition active:translate-y-0.5 active:shadow-none disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky;
+}
+
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition active:translate-y-0.5 active:shadow-none disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky;
-  }
   .btn-primary {
     @apply btn shadow-btn hover:brightness-110;
     background-color: var(--ef-brand-dark);
