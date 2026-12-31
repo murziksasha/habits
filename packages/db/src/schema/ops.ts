@@ -3,6 +3,7 @@ import {
   uuid,
   text,
   timestamp,
+  integer,
   jsonb,
   uniqueIndex,
   index,
@@ -64,5 +65,26 @@ export const feedbackMessages = pgTable("feedback_messages", {
  * One row per answered exercise (lesson / mixed / mistakes sessions).
  * `firstTry` = graded correct with no wrong soft attempts; `confidence` 1 guess · 2 unsure · 3 sure.
  */
+
+export const idempotencyKeys = pgTable(
+  "idempotency_keys",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    scope: varchar("scope", { length: 64 }).notNull(),
+    key: varchar("key", { length: 64 }).notNull(),
+    requestHash: varchar("request_hash", { length: 64 }).notNull(),
+    responseStatus: integer("response_status").notNull().default(200),
+    responseBody: jsonb("response_body").$type<Record<string, unknown>>().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex("idempotency_keys_user_scope_key_uniq").on(t.userId, t.scope, t.key),
+    index("idempotency_keys_expires_idx").on(t.expiresAt),
+  ],
+);
 
 export { platformSettings, adminStepUpTokens } from "./identity.js";
