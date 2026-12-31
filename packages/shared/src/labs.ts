@@ -637,6 +637,146 @@ export const LOCAL_LAB_MANIFESTS: readonly LocalLabManifest[] = [
       },
     ],
   }),
+  makeLab({
+    labId: "forgeboard-m14-web-a11y",
+    version: "1.0.0",
+    milestone: 14,
+    courseSlug: "web_accessibility",
+    lessonSlug: "a11y-forgeboard-capstone-lab",
+    titleUk: "ForgeBoard M14: Аудит і виправлення доступності чекауту (WCAG 2.2 AA)",
+    titleEn: "ForgeBoard M14: Checkout Accessibility Audit & Remediation (WCAG 2.2 AA)",
+    objectiveUk:
+      "Виправте чекаут ForgeBoard до вимог WCAG 2.2 AA: skip-link, landmark <main>, role=alert, фокус, prefers-reduced-motion та розрахунок контрасту 4.5:1.",
+    objectiveEn:
+      "Remediate the ForgeBoard checkout to WCAG 2.2 AA: skip-link, <main> landmark, role=alert, focus ring, prefers-reduced-motion, and 4.5:1 contrast checking.",
+    instructionsUk:
+      "Оновіть src/checkout.html, src/checkout.css та src/audit.mjs у стартері й запустіть pnpm test.",
+    instructionsEn:
+      "Update src/checkout.html, src/checkout.css, and src/audit.mjs in the starter and run pnpm test.",
+    prerequisitesUk: "Web Accessibility (POUR, клавіатура, ARIA, контраст)",
+    prerequisitesEn: "Web Accessibility (POUR, keyboard, ARIA, contrast)",
+    acceptanceCriteriaUk: [
+      "Наявні skip-link, <main id='main-content'>, role='alert' та підписи для всіх полів і діалогу.",
+      "CSS зберігає :focus-visible і підтримує prefers-reduced-motion: reduce.",
+      "Функція contrastRatio коректно визначає відповідність AA (4.5:1).",
+    ],
+    acceptanceCriteriaEn: [
+      "Skip-link, <main id='main-content'>, role='alert', and programmatic labels are present.",
+      "CSS preserves :focus-visible and honors prefers-reduced-motion: reduce.",
+      "contrastRatio accurately evaluates WCAG 2.2 AA (4.5:1) compliance.",
+    ],
+    supportedRuntime: "Node >= 20, pnpm >= 9",
+    setupCommands: ["pnpm install --frozen-lockfile"],
+    testCommands: ["pnpm test"],
+    windowsNotesUk: NODE_WINDOWS_UK,
+    windowsNotesEn: NODE_WINDOWS_EN,
+    commonFailures: [...COMMON_PNPM_FAILURES],
+  }),
+  makeLab({
+    labId: "forgeboard-m15-rest-api",
+    version: "1.0.0",
+    milestone: 15,
+    courseSlug: "rest_api_design",
+    lessonSlug: "rest-forgeboard-capstone-lab",
+    titleUk: "ForgeBoard M15: REST API контракт, ідемпотентність та курсорна пагінація",
+    titleEn: "ForgeBoard M15: REST API Contract, Idempotency & Cursor Pagination",
+    objectiveUk:
+      "Реалізуйте retry-safe POST /v1/orders з Idempotency-Key (201/409), RFC 9457 application/problem+json та стабільну курсорну пагінацію.",
+    objectiveEn:
+      "Implement retry-safe POST /v1/orders with Idempotency-Key (201/409), RFC 9457 application/problem+json, and stable cursor pagination.",
+    instructionsUk:
+      "Завершіть src/orders-api.mjs і перевірте всі контракти командою pnpm test.",
+    instructionsEn:
+      "Complete src/orders-api.mjs and verify every API contract with pnpm test.",
+    prerequisitesUk: "REST API Design (ресурси, ідемпотентність, пагінація, Problem Details)",
+    prerequisitesEn: "REST API Design (resources, idempotency, pagination, Problem Details)",
+    acceptanceCriteriaUk: [
+      "Помилки повертають Content-Type: application/problem+json і поля RFC 9457.",
+      "Повтор того самого Idempotency-Key з іншим payload повертає 409 Conflict.",
+      "Курсорна пагінація не дублює записи й коректно обчислює nextCursor.",
+    ],
+    acceptanceCriteriaEn: [
+      "Errors return Content-Type: application/problem+json with RFC 9457 fields.",
+      "Reusing an Idempotency-Key with a different payload returns 409 Conflict.",
+      "Cursor pagination avoids duplicates and computes nextCursor accurately.",
+    ],
+    supportedRuntime: "Node >= 20, pnpm >= 9",
+    setupCommands: ["pnpm install --frozen-lockfile"],
+    testCommands: ["pnpm test"],
+    windowsNotesUk: NODE_WINDOWS_UK,
+    windowsNotesEn: NODE_WINDOWS_EN,
+    commonFailures: [...COMMON_PNPM_FAILURES],
+  }),
+  makeLab({
+    labId: "forgeboard-m16-perf",
+    version: "1.0.0",
+    milestone: 16,
+    courseSlug: "frontend_performance",
+    lessonSlug: "perf-forgeboard-capstone-lab",
+    titleUk: "ForgeBoard M16: Core Web Vitals бюджет та оптимізація LCP/CLS",
+    titleEn: "ForgeBoard M16: Core Web Vitals Budget & LCP/CLS Remediation",
+    objectiveUk:
+      "Оптимізуйте hero-зображення LCP (без lazy, з fetchpriority=high і розмірами) та реалізуйте числовий p75 RUM-контроль бюджету.",
+    objectiveEn:
+      "Optimize the LCP hero image (eager, fetchpriority=high, explicit dimensions) and implement numeric p75 RUM budget verification.",
+    instructionsUk:
+      "Виправте src/product.html та src/cwv.mjs і запустіть pnpm test.",
+    instructionsEn:
+      "Fix src/product.html and src/cwv.mjs, then run pnpm test.",
+    prerequisitesUk: "Frontend Performance (CRP, бандли, зображення, Core Web Vitals)",
+    prerequisitesEn: "Frontend Performance (CRP, bundles, images, Core Web Vitals)",
+    acceptanceCriteriaUk: [
+      "Hero-зображення має fetchpriority='high', width, height і не має loading='lazy'.",
+      "p75 сортує числа числовим компаратором і коректно бере 75-й перцентиль.",
+      "checkBudget виявляє всі метрики, що перевищили поріг.",
+    ],
+    acceptanceCriteriaEn: [
+      "Hero image uses fetchpriority='high', explicit width/height, and no loading='lazy'.",
+      "p75 sorts numerically and selects the 75th percentile accurately.",
+      "checkBudget reports every metric exceeding its budget threshold.",
+    ],
+    supportedRuntime: "Node >= 20, pnpm >= 9",
+    setupCommands: ["pnpm install --frozen-lockfile"],
+    testCommands: ["pnpm test"],
+    windowsNotesUk: NODE_WINDOWS_UK,
+    windowsNotesEn: NODE_WINDOWS_EN,
+    commonFailures: [...COMMON_PNPM_FAILURES],
+  }),
+  makeLab({
+    labId: "forgeboard-m17-browser-apis",
+    version: "1.0.0",
+    milestone: 17,
+    courseSlug: "browser_web_apis",
+    lessonSlug: "browser-forgeboard-capstone-lab",
+    titleUk: "ForgeBoard M17: Стійкий пошук, AbortController та квота сховища",
+    titleEn: "ForgeBoard M17: Resilient Search, AbortController & Storage Quota Guard",
+    objectiveUk:
+      "Реалізуйте пошуковий клієнт із AbortController і захистом від застарілих відповідей за requestId, плюс безпечний запис у сховище з витісненням при QuotaExceededError.",
+    objectiveEn:
+      "Implement a search client with AbortController and requestId stale-response guarding, plus QuotaExceededError eviction on storage writes.",
+    instructionsUk:
+      "Доповніть src/search-client.mjs і перевірте сценарії гонок та квоти командою pnpm test.",
+    instructionsEn:
+      "Complete src/search-client.mjs and verify race and quota scenarios with pnpm test.",
+    prerequisitesUk: "Browser Web APIs (DOM, Fetch, AbortController, Storage)",
+    prerequisitesEn: "Browser Web APIs (DOM, Fetch, AbortController, Storage)",
+    acceptanceCriteriaUk: [
+      "Попередній запит скасовується через AbortController.abort().",
+      "Застарілий проміс не перезаписує новіший результат пошуку.",
+      "QuotaExceededError очищає cache:stale і повторює запис.",
+    ],
+    acceptanceCriteriaEn: [
+      "Previous in-flight requests are cancelled via AbortController.abort().",
+      "Stale promises never overwrite newer search results.",
+      "QuotaExceededError evicts cache:stale and retries the write.",
+    ],
+    supportedRuntime: "Node >= 20, pnpm >= 9",
+    setupCommands: ["pnpm install --frozen-lockfile"],
+    testCommands: ["pnpm test"],
+    windowsNotesUk: NODE_WINDOWS_UK,
+    windowsNotesEn: NODE_WINDOWS_EN,
+    commonFailures: [...COMMON_PNPM_FAILURES],
+  }),
 ];
 
 export function getLocalLabForLesson(

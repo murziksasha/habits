@@ -11,6 +11,10 @@ Recommended next: `frontend_performance`, `react_fundamentals`
 
 POUR principles, keyboard access, ARIA, contrast, and accessibility testing against WCAG 2.2.
 
+## Local Practice Pack
+
+- **Milestone 14 (`forgeboard-m14-web-a11y` v1.0.0)** on lesson `a11y-forgeboard-capstone-lab` — `/labs/forgeboard-m14-web-a11y-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `pour_wcag` — POUR and WCAG levels
@@ -39,6 +43,7 @@ POUR principles, keyboard access, ARIA, contrast, and accessibility testing agai
 - `a11y-aria-when` — The first rule of ARIA: use native HTML when it fits
 - `a11y-live-announce` — aria-live announces a change without focus: polite for most cases, assertive rarely
 - `a11y-dialog-modal` — A dialog: role, name, modality, focus, and close
+- `a11y-mid-project-form` — Mini-project: Accessible Feedback Modal & Form (4 exercises)
 - `aria_patterns-exam` — Exam: ARIA patterns [exam]
 
 ### `contrast_motion` — Contrast, motion, and scaling

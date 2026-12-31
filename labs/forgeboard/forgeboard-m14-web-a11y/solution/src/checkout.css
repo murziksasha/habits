@@ -1,0 +1,13 @@
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+.banner {
+  transition: transform 400ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    transition: none;
+  }
+}

@@ -66,12 +66,12 @@ describe("documentation quality and consistency gate", () => {
     expect(Number(summary![4]!.replaceAll(",", ""))).toBe(docExamsTotal);
   });
 
-  it("all 13 LocalLabManifests are accounted for in SPEC/courses/README.md", () => {
+  it("all LocalLabManifests are accounted for in SPEC/courses/README.md", () => {
     const readmeContent = fs.readFileSync(path.join(specCoursesDir, "README.md"), "utf8");
     for (const lab of LOCAL_LAB_MANIFESTS) {
       expect(readmeContent).toContain(lab.labId);
     }
-    expect(LOCAL_LAB_MANIFESTS.length).toBe(13);
+    expect(LOCAL_LAB_MANIFESTS.length).toBe(17);
   });
 
   it("active core specs contain no cancelled paywall or bearer-in-localstorage rules", () => {

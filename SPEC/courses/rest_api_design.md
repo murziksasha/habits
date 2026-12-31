@@ -11,6 +11,10 @@ Recommended next: `postgresql_apps`, `web_security`
 
 Resource URLs, HTTP methods and status codes, idempotency, versioning, pagination and problem+json errors, auth, rate limits, and OpenAPI as a contract — 24 bilingual lessons.
 
+## Local Practice Pack
+
+- **Milestone 15 (`forgeboard-m15-rest-api` v1.0.0)** on lesson `rest-forgeboard-capstone-lab` — `/labs/forgeboard-m15-rest-api-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `resources_urls` — Resources and URLs
@@ -32,6 +36,7 @@ Resource URLs, HTTP methods and status codes, idempotency, versioning, paginatio
 - `rest-put-idem` — Idempotent effects and concurrent-update risks
 - `rest-idem-key` — Idempotency keys: a POST retry contract
 - `rest-safe-retry` — A retry on 408/429/503: with backoff, only when the operation allows it
+- `rest-mid-project-idempotency` — Mini-project: Idempotent Order Creation Contract (4 exercises)
 - `idempotency_safety-exam` — Exam: idempotency [exam]
 
 ### `rest_versioning` — Versioning and compatibility

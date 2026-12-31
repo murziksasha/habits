@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { gradeCodeProjectChecks } from "@eduforge/shared";
+import { ALL_COURSE_CONTENTS } from "./index.js";
+import type { Exercise } from "./types.js";
+
+function findEx(id: string): Exercise {
+  const ex = ALL_COURSE_CONTENTS.flatMap((c) => c.units)
+    .flatMap((u) => u.lessons)
+    .flatMap((l) => l.exercises)
+    .find((e) => e.id === id);
+  if (!ex) throw new Error(`Exercise ${id} not found`);
+  return ex;
+}
+
+const CODE_PROJECT_CASES: Array<{ id: string; solution: Record<string, string> }> = [
+  {
+    id: "a11y-mid-proj",
+    solution: {
+      html: '<dialog id="feedback-modal" aria-labelledby="fb-title"><h2 id="fb-title">Feedback</h2><button type="button" aria-label="Close">×</button><form><label for="fb-email">Email</label><input id="fb-email" aria-describedby="fb-err" /><p id="fb-err">Invalid</p><div id="fb-status" role="status"></div></form></dialog>',
+      css: "button:focus-visible { outline: 3px solid #2563eb; }",
+    },
+  },
+  {
+    id: "a11y-cap-proj",
+    solution: {
+      html: '<a href="#main-content">Skip</a><main id="main-content"><div id="error-summary" role="alert"></div><form><label for="card-name">Name</label><input id="card-name" /></form></main>',
+      css: "@media (prefers-reduced-motion: reduce) { .promo-banner { transition: none; } }",
+      md: "# WCAG 2.2 AA Audit\n- keyboard pass\n- contrast 4.5:1\n- screen reader live alert",
+    },
+  },
+  {
+    id: "rest-mid-proj",
+    solution: {
+      js: "export function handleOrder(store, key, payloadHash, createOrder) { const prev = store.get(key); if (prev) return prev.payloadHash === payloadHash ? prev.res : { status: 409 }; const res = { status: 201, body: createOrder() }; store.set(key, { payloadHash, res }); return res; }",
+      yaml: 'paths:\n  /v1/orders:\n    post:\n      parameters:\n        - name: Idempotency-Key\n      responses:\n        "409":\n          content:\n            application/problem+json: {}',
+    },
+  },
+  {
+    id: "rest-cap-proj",
+    solution: {
+      paginate: "export function paginateOrders(items, cursor, limit = 2) { const idx = items.findIndex((i) => i.id === cursor); const start = idx >= 0 ? idx + 1 : 0; const page = items.slice(start, start + limit); const nextCursor = start + limit < items.length ? page[page.length - 1].id : null; return { items: page, nextCursor }; }",
+      problem: 'export function problemJson(status, title, detail, instance) { return { status, headers: { "content-type": "application/problem+json" }, body: { title, status, detail, instance } }; }',
+      md: "# Orders API Contract\nSupports Idempotency-Key, Retry-After on 429, and Deprecation headers.",
+    },
+  },
+  {
+    id: "perf-mid-proj",
+    solution: {
+      js: 'export async function openAnalytics(container, data) { const { renderChart } = await import("./heavy-chart.js"); renderChart(container, data); }',
+      json: '{"maxInitialJsKb":150,"maxLcpMs":2500,"maxCls":0.1}',
+    },
+  },
+  {
+    id: "perf-cap-proj",
+    solution: {
+      html: '<section class="hero"><img src="/hero.jpg" fetchpriority="high" width="1200" height="630" alt="ForgeBoard Pro" /></section>',
+      js: "export function p75(values) { const s = [...values].sort((a, b) => a - b); return s[Math.ceil(s.length * 0.75) - 1]; }",
+      md: "# CWV Triage Report\nTargets: LCP <= 2.5s, CLS <= 0.1, INP <= 200ms.",
+    },
+  },
+  {
+    id: "br-mid-proj",
+    solution: {
+      js: 'let currentController = null; export async function searchApi(url) { currentController?.abort(); currentController = new AbortController(); const res = await fetch(url, { signal: currentController.signal }); if (!res.ok) throw new Error("HTTP"); return res.json(); } export function safeSave(storage, key, value) { try { storage.setItem(key, value); return true; } catch (e) { if (e.name === "QuotaExceededError") return false; throw e; } }',
+    },
+  },
+  {
+    id: "br-cap-proj",
+    solution: {
+      search: "export function createSearchController(fetcher, render) { let latestId = 0; let ctrl = null; return async (q) => { ctrl?.abort(); ctrl = new AbortController(); const requestId = ++latestId; const data = await fetcher(q, ctrl.signal); if (requestId === latestId) render(data); }; }",
+      sync: "export function createTabSync(name, onMessage) { const ch = new BroadcastChannel(name); ch.onmessage = (e) => onMessage(e.data); return { publish: (m) => ch.postMessage(m), close: () => ch.close() }; }",
+      md: "# Browser APIs Architecture\nUses AbortController for cancellation, BroadcastChannel for tab sync, and textContent for XSS-safe DOM updates.",
+    },
+  },
+];
+
+describe("course hands-on projects: starter fails and reference solution passes", () => {
+  for (const { id, solution } of CODE_PROJECT_CASES) {
+    it(`${id}: starter fails checks and reference solution passes`, () => {
+      const ex = findEx(id);
+      expect(ex.type).toBe("code_project");
+      if (ex.type !== "code_project") return;
+      const starter = Object.fromEntries(ex.files.map((f) => [f.id, f.starter]));
+      expect(gradeCodeProjectChecks(starter, ex.checks).ok).toBe(false);
+      expect(gradeCodeProjectChecks(solution, ex.checks).ok).toBe(true);
+    });
+  }
+});

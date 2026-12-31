@@ -1075,26 +1075,27 @@ describe("new and extended deep tracks (learning-improvements)", () => {
       browserWebApisContent,
     ]) {
       const applied = course.units.at(-1)!;
-      expect(applied.lessons, course.slug).toHaveLength(3);
-      const [first, second, control] = applied.lessons;
-      for (const taught of [first!, second!]) {
+      expect(applied.lessons.length, course.slug).toBeGreaterThanOrEqual(3);
+      const control = applied.lessons.at(-1)!;
+      const taughtLessons = applied.lessons.slice(0, -1);
+      for (const taught of taughtLessons) {
         expect(taught.isExam, taught.slug).not.toBe(true);
         expect(taught.exercises[0]?.type, taught.slug).toBe("concept");
         expect(taught.exercises.length, taught.slug).toBeGreaterThanOrEqual(4);
       }
-      expect(control!.isExam, control!.slug).toBe(true);
-      expect(control!.exercises, control!.slug).toHaveLength(4);
-      const taughtPrompts = new Set([first!, second!].flatMap((row) => row.exercises.map((ex) => ex.promptUk)));
+      expect(control.isExam, control.slug).toBe(true);
+      expect(control.exercises, control.slug).toHaveLength(4);
+      const taughtPrompts = new Set(taughtLessons.flatMap((row) => row.exercises.map((ex) => ex.promptUk)));
       for (const exercise of control!.exercises) {
         expect(taughtPrompts.has(exercise.promptUk), exercise.id).toBe(false);
       }
     }
   });
 
-  it("REST API Design has 27 bilingual lessons across 7 units", () => {
+  it("REST API Design has 29 bilingual lessons across 7 units", () => {
     expect(restApiDesignContent.units).toHaveLength(7);
     const lessons = restApiDesignContent.units.flatMap((u) => u.lessons);
-    expect(lessons).toHaveLength(27);
+    expect(lessons).toHaveLength(29);
     expect(lessons.filter((l) => l.isExam)).toHaveLength(7);
     for (const l of lessons) {
       expect(l.titleUk.trim().length).toBeGreaterThan(0);
@@ -1102,11 +1103,11 @@ describe("new and extended deep tracks (learning-improvements)", () => {
     }
   });
 
-  it("Frontend Performance and Browser Web APIs have 27 bilingual lessons each", () => {
+  it("Frontend Performance and Browser Web APIs have 29 bilingual lessons each", () => {
     for (const c of [frontendPerformanceContent, browserWebApisContent]) {
       expect(c.units, c.slug).toHaveLength(7);
       const lessons = c.units.flatMap((u) => u.lessons);
-      expect(lessons, c.slug).toHaveLength(27);
+      expect(lessons, c.slug).toHaveLength(29);
       expect(lessons.filter((l) => l.isExam), c.slug).toHaveLength(7);
       for (const l of lessons) {
         expect(l.titleUk.trim().length).toBeGreaterThan(0);
