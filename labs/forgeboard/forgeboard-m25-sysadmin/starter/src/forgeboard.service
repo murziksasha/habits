@@ -1,0 +1,6 @@
+[Unit]
+Description=ForgeBoard API
+
+[Service]
+User=root
+ExecStart=/usr/bin/node /srv/forgeboard/server.js

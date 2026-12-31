@@ -154,6 +154,49 @@ const CODE_PROJECT_CASES: Array<{ id: string; solution: Record<string, string> }
       md: "# Exploratory Test Charter\nExplore checkout With boundary inputs To discover validation regressions.",
     },
   },
+  {
+    id: "go-mid-proj",
+    solution: {
+      go: 'package tasks\nimport ("errors"; "fmt")\nvar ErrNotFound = errors.New("not found")\ntype TaskReader interface { GetTask(id string) (string, error) }\nfunc LoadTitle(id string, err error) (string, error) { return "", fmt.Errorf("load %s: %w", id, err) }',
+      test: 'package tasks\nimport ("errors"; "testing")\nfunc TestLoad(t *testing.T) { t.Run("not found", func(t *testing.T) { _ = errors.Is(ErrNotFound, ErrNotFound) }) }',
+    },
+  },
+  {
+    id: "go-cap-proj",
+    solution: {
+      go: 'package main\nimport ("context"; "net/http"; "time")\nfunc main() { srv := &http.Server{ Addr: ":8080", ReadHeaderTimeout: 5 * time.Second, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { r.Body = http.MaxBytesReader(w, r.Body, 1<<20); _ = r.Context() }) }; _ = srv.Shutdown(context.Background()) }',
+      md: "# Go Service Ops\nUses MaxBytesReader, ReadHeaderTimeout, and graceful SIGTERM shutdown.",
+    },
+  },
+  {
+    id: "sa-mid-proj",
+    solution: {
+      unit: "[Service]\nUser=forgeboard\nRestart=on-failure\nNoNewPrivileges=true\nProtectSystem=strict\nExecStart=/usr/bin/node /srv/forgeboard/server.js",
+      log: "/var/log/forgeboard/*.log {\n  daily\n  rotate 14\n  compress\n}",
+    },
+  },
+  {
+    id: "sa-cap-proj",
+    solution: {
+      js: 'export function classifyHost({ diskPct, inodePct }) { const m = Math.max(diskPct, inodePct); if (m >= 95) return "critical"; if (m >= 85) return "warn"; return "ok"; }',
+      md: "# Host Incident Runbook\nInspect logs with journalctl, check inodes with df -i, verify backups via sha256.",
+    },
+  },
+  {
+    id: "sql-mid-proj",
+    solution: {
+      query: "WITH ranked AS (SELECT region, customer_id, revenue, DENSE_RANK() OVER (PARTITION BY region ORDER BY revenue DESC) AS rnk FROM orders) SELECT region, customer_id, revenue, rnk FROM ranked WHERE rnk <= 3;",
+      idx: "CREATE INDEX idx_orders_status_created ON orders (status, created_at DESC);",
+    },
+  },
+  {
+    id: "sql-cap-proj",
+    solution: {
+      schema: "CREATE TABLE wallets (id BIGINT PRIMARY KEY, user_id BIGINT REFERENCES users(id), balance BIGINT CHECK (balance >= 0));",
+      tx: "BEGIN; SELECT id FROM wallets WHERE id IN (1,2) ORDER BY id FOR UPDATE; UPDATE wallets SET balance = balance - 100 WHERE id = 1; COMMIT;",
+      md: "# Query Profiling Audit\nUse EXPLAIN (ANALYZE, BUFFERS) to replace large Seq Scan with Index Scan.",
+    },
+  },
 ];
 
 describe("course hands-on projects: starter fails and reference solution passes", () => {

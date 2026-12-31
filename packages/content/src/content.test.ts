@@ -349,7 +349,7 @@ describe("course content integrity", () => {
       for (const e of exams) {
         expect(e.exercises.length).toBeGreaterThanOrEqual(6);
       }
-      expect(lessons).toHaveLength(77);
+      expect(lessons).toHaveLength(79);
       const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
       expect(bySlug["sa-etc"]?.titleEn).toBe("Git for configs");
       expect(bySlug["sa-least"]?.titleEn).toBe("VPN instead of an open port");

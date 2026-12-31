@@ -11,6 +11,10 @@ Recommended next: `devops`, `web_security`
 
 Packages, modules, types, slices, interfaces, goroutines, and testing — a bilingual practical start in Go.
 
+## Local Practice Pack
+
+- **Milestone 24 (`forgeboard-m24-go` v1.0.0)** on lesson `go-forgeboard-capstone-lab` — `/labs/forgeboard-m24-go-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `go_packages_modules` — Packages, modules, and name visibility
@@ -32,6 +36,7 @@ Packages, modules, types, slices, interfaces, goroutines, and testing — a bili
 - `go-interface-small` — A small interface: what the caller needs, not 'every method of the package'
 - `go-error-wrap` — Wrapping errors: %w keeps the chain, %v does not
 - `go-methods-ptr` — A method on a pointer can change the receiver; on a value, a copy
+- `go-mid-project-error-chain` — Mini-project: Small Store Interface & %w Error Wrapping in Go (4 exercises)
 - `go_interfaces_errors-exam` — Exam: interfaces and errors [exam]
 
 ### `go_concurrency` — Goroutines, channels, and context

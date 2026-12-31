@@ -28,8 +28,8 @@ describe("local lab delivery and roadmap helpers", () => {
     expect(resolveLessonLocalLab("html_semantics", "non-lab-lesson", "seed")).toBeNull();
   });
 
-  it("exposes all 23 ForgeBoard labs across deep tracks + devops without self-reported XP", () => {
-    expect(LOCAL_LAB_MANIFESTS).toHaveLength(23);
+  it("exposes all 26 ForgeBoard labs across deep tracks + devops without self-reported XP", () => {
+    expect(LOCAL_LAB_MANIFESTS).toHaveLength(26);
     for (const lab of LOCAL_LAB_MANIFESTS) {
       expect(lab.assessmentMode).toBe("local_practice");
       expect(lab.downloadPath).toMatch(/^\/labs\/forgeboard-m\d+-[a-z0-9-]+-v\d+\.\d+\.\d+\.zip$/);
