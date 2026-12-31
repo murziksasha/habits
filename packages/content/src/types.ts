@@ -257,6 +257,10 @@ type ExerciseBody =
       language?: string;
       /** Optional 1-question self-check; without it the card is graded as acknowledged */
       check?: { qUk: string; qEn?: string; options: string[]; correctIndex: number };
+      /** Optional chess position (FEN) shown as a board on the card */
+      fen?: string;
+      /** Optional SAN line played from `fen`, shown under the board */
+      lineSans?: string[];
     }
   | {
       id: string;
