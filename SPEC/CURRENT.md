@@ -403,3 +403,7 @@ Still later: CRDT collab, judge worker pool, OAuth/SSO, store binaries, trained 
 ### Placement & adaptive difficulty
 
 - Placement test CTA surfaced on large course pages (`sql_fundamentals`, `js_fundamentals`, `chess`, `english`, `programming`, and courses with ≥12 lessons) plus adaptive next-lesson/difficulty suggestions (`review` vs `skip_ahead`, gated in `next-steps.ts` by `ADAPTIVE_DIFFICULTY_ENABLED=0`).
+
+### Certificates with capstone project
+
+- Generic capstone/project lesson detection (`isCapstoneLesson`, `evaluateCertificateEligibility`) in `apps/api/src/services/certificate-rules.ts`, optional passing requirement gated by `CERT_REQUIRE_CAPSTONE=0`, and capstone title displayed on certificates (`CertificateArt`).

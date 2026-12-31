@@ -17,6 +17,8 @@ export type CertificateArtData = {
   courseSlug?: string;
   lessonsCompleted?: number;
   lessonsTotal?: number;
+  capstoneTitleUk?: string | null;
+  capstoneTitleEn?: string | null;
   verifyPath?: string;
 };
 
@@ -68,6 +70,10 @@ export const CertificateArt = forwardRef<HTMLDivElement, Props>(
     const grape = theme.tokens.light.grape;
 
     const title = locale === "en" ? cert.titleEn || cert.titleUk : cert.titleUk;
+    const capstoneTitle =
+      locale === "en"
+        ? cert.capstoneTitleEn || cert.capstoneTitleUk || null
+        : cert.capstoneTitleUk || cert.capstoneTitleEn || null;
     const courseTitle =
       locale === "en"
         ? cert.courseTitleEn || cert.courseTitleUk || ""
@@ -232,6 +238,17 @@ export const CertificateArt = forwardRef<HTMLDivElement, Props>(
                     </p>
                   ) : null}
                   <p className="text-sm font-bold text-slate-600 sm:text-base">{title}</p>
+                  {capstoneTitle ? (
+                    <p
+                      className="mt-1 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700"
+                      data-certificate-capstone
+                    >
+                      <span>🏗️</span>
+                      <span>
+                        {locale === "en" ? "Capstone:" : "Підсумковий проєкт:"} {capstoneTitle}
+                      </span>
+                    </p>
+                  ) : null}
                 </div>
               </div>
             </div>
