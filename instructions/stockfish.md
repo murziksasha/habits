@@ -44,7 +44,7 @@ Stockfish — внешний UCI-движок. Он **не** нужен для �
 
 `docker/Dockerfile.api` содержит отдельную стадию `stockfish`:
 
-- база `node:22-alpine` (та же, что у runner, — одинаковые musl и libstdc++);
+- база `node:26-alpine` (та же, что у runner, — одинаковые musl и libstdc++);
 - скачивает исходники официального тега `sf_19` с GitHub, проверяет SHA-256 (`STOCKFISH_SHA256`), собирает `make -C src build ARCH=…` (amd64 → `x86-64-sse41-popcnt`, arm64 → `armv8`, по `TARGETARCH`); NNUE-сеть скачивается Makefile'ом при сборке и вшивается в бинарник;
 - runner копирует `/usr/local/bin/stockfish` и ставит `ENV STOCKFISH_PATH=/usr/local/bin/stockfish`.
 

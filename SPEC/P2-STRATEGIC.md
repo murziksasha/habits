@@ -29,7 +29,7 @@ JUDGE_MODE=docker
 # JUDGE_ALLOW_BASH_LOCAL=1     # allow bash under local mode
 ```
 
-Images default: `node:22-alpine`, `python:3.12-alpine`, `bash:5.2`. Network disabled, 128MB RAM, 0.5 CPU.  
+Images default: `node:26-alpine`, `python:3.12-alpine`, `bash:5.2`. Network disabled, 128MB RAM, 0.5 CPU.  
 Local runner strips secrets from child env and hard-blocks common escape patterns.
 
 ## OTel
