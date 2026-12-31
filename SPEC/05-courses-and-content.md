@@ -121,3 +121,21 @@ After seed:
 - 18 drills in `packages/content/src/chess-upgrade/endgame-drills.ts` (ids `ch-eg-*`), appended to lessons of `endgames-intro`, `ch-deep-kp-theory`, `ch-deep-rook-theory`, `ch-deep-minor-end`: 10 win/promote (opposition ×3, Lucena ×2, KBN ×2, KQ, KR, queen vs pawn) and 8 hold (Philidor ×2, Vancura ×2, rook pawn, wrong bishop, c-pawn fortress, opposite bishops).
 - `node scripts/chess-qa/endgame-drill-qa.mjs --depth 30` (after `pnpm --filter @eduforge/content build`) writes `chess-endgame-qa.generated.ts`; the gate `chess-endgame-drills.test.ts` requires win ≥ +500 cp or mate and draw within ±80 cp, and fails when a FEN changes without a re-run.
 - No tablebase: "losing the win" is judged by state only (rules draw or move limit).
+
+## Content QA gate
+
+`pnpm content:qa` (and `packages/content/src/content-qa.test.ts` inside `pnpm test`) audits every course:
+
+- Hard rules, which must be 0: duplicate `explain` prompts within a course, generic rubric labels
+  (“окрема ознака пояснення” / “a separate point in the explanation”), and key-idea stems or labels ending with glued
+  sentence punctuation (“themselves.”).
+- Ratchet rules: teaching lessons without a theory card, teaching lessons with fewer than
+  3 assessed exercises, and units without an exam. Per-course baselines live in
+  `packages/content/src/content-qa-baseline.json`; a course fails only if a count grows above its baseline.
+  Lower the baseline after improving content with `node scripts/content-qa.mjs --update-baseline`.
+- Informational: exact-duplicate exercise groups within a course are reported but not enforced, because unit exams
+  and repeated drills legitimately reuse exercises.
+
+Electrical-engineering `explain` exercises get a lesson-specific prompt (lesson title + concept question, UK/EN) and a
+labelled second rubric point drawn from the lesson's characteristic mistake or model limit. See
+`instructions/content-qa.md`.

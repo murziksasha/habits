@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "courses": {
+    "agentic_systems": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "ai_development": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 8,
+      "unitsWithoutExam": 0
+    },
+    "ai_product": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "ai_security": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "applied_algorithms": {
+      "lessonsWithoutConcept": 7,
+      "lessonsWithFewExercises": 6,
+      "unitsWithoutExam": 0
+    },
+    "browser_web_apis": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "chess": {
+      "lessonsWithoutConcept": 164,
+      "lessonsWithFewExercises": 5,
+      "unitsWithoutExam": 11
+    },
+    "css_layout": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 19,
+      "unitsWithoutExam": 0
+    },
+    "devops": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "electrical_engineering": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "embedded_cpp": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 7,
+      "unitsWithoutExam": 0
+    },
+    "english": {
+      "lessonsWithoutConcept": 23,
+      "lessonsWithFewExercises": 7,
+      "unitsWithoutExam": 15
+    },
+    "express_fundamentals": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 1,
+      "unitsWithoutExam": 0
+    },
+    "frontend_performance": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "git_workflows": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 8,
+      "unitsWithoutExam": 0
+    },
+    "go_fundamentals": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "html_semantics": {
+      "lessonsWithoutConcept": 1,
+      "lessonsWithFewExercises": 15,
+      "unitsWithoutExam": 0
+    },
+    "js_fundamentals": {
+      "lessonsWithoutConcept": 1,
+      "lessonsWithFewExercises": 6,
+      "unitsWithoutExam": 0
+    },
+    "llmops": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "logic": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "nextjs_fullstack": {
+      "lessonsWithoutConcept": 8,
+      "lessonsWithFewExercises": 7,
+      "unitsWithoutExam": 0
+    },
+    "node_fundamentals": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 2,
+      "unitsWithoutExam": 0
+    },
+    "postgresql_apps": {
+      "lessonsWithoutConcept": 12,
+      "lessonsWithFewExercises": 10,
+      "unitsWithoutExam": 0
+    },
+    "programming": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 19,
+      "unitsWithoutExam": 0
+    },
+    "python_for_ai": {
+      "lessonsWithoutConcept": 12,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "qa_theory": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "react_fundamentals": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 10,
+      "unitsWithoutExam": 0
+    },
+    "rest_api_design": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "software_testing": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 11,
+      "unitsWithoutExam": 0
+    },
+    "speed_reading": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "sql_fundamentals": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 1,
+      "unitsWithoutExam": 0
+    },
+    "sysadmin": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 1,
+      "unitsWithoutExam": 0
+    },
+    "typescript": {
+      "lessonsWithoutConcept": 1,
+      "lessonsWithFewExercises": 14,
+      "unitsWithoutExam": 0
+    },
+    "typing": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "web_accessibility": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "web_security": {
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 3,
+      "unitsWithoutExam": 0
+    }
+  },
+  "description": ""
+}

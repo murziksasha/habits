@@ -41,7 +41,7 @@ export const electricalEngineeringContent: CourseContent = {
     lessons: unit.lessons.map((lesson) => ({
       ...lesson,
       exercises: lesson.exercises.map((exercise) =>
-        exercise.type === "explain" ? enrichExplain(exercise) : exercise,
+        exercise.type === "explain" ? enrichExplain(exercise, lesson) : exercise,
       ),
     })),
   })),
