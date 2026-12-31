@@ -340,6 +340,10 @@ export const exerciseReviews = pgTable(
     lapses: integer("lapses").notNull().default(0),
     dueAt: timestamp("due_at", { withTimezone: true }).defaultNow().notNull(),
     lastReviewedAt: timestamp("last_reviewed_at", { withTimezone: true }),
+    fsrsStability: real("fsrs_stability"),
+    fsrsDifficulty: real("fsrs_difficulty"),
+    fsrsDueAt: timestamp("fsrs_due_at", { withTimezone: true }),
+    scheduler: varchar("scheduler", { length: 16 }).notNull().default("sm2"),
     /** Why the row exists when not a direct miss, e.g. "theme_sibling" (chess). */
     reason: varchar("reason", { length: 32 }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
