@@ -11,6 +11,10 @@ Recommended next: `ai_product`
 
 Defensive agent security: tool trust boundaries, indirect prompt injection separation, allowlists and human confirmation, output policy guardrails (NeMo Guardrails, Llama Guard), keeping secrets out of prompts, and local model boundaries (Ollama, vLLM).
 
+## Local Practice Pack
+
+- **Milestone 21 (`forgeboard-m21-ai-security` v1.0.0)** on lesson `as-forgeboard-capstone-lab` — `/labs/forgeboard-m21-ai-security-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `as_threat` — Threat Model and Trust Boundaries for Agent Tools
@@ -41,6 +45,7 @@ Defensive agent security: tool trust boundaries, indirect prompt injection separ
 
 - `as-sc-prompt` — Secrets Never Belong Inside Any Prompt (4 exercises, including a concept card)
 - `as-sc-hosted` — Data Minimization Before Outbound Hosted Model Calls (4 exercises, including a concept card)
+- `as-mid-project-pii-redactor` — Mini-project: PII Redactor & Untrusted Data Delimiter (4 exercises)
 - `as-sc-exam` — Checkpoint: Secrets and Data Minimization [exam] (3 exercises)
 
 ### `as_local` — Local Models: Ollama and vLLM Boundaries

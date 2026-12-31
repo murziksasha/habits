@@ -113,6 +113,47 @@ const CODE_PROJECT_CASES: Array<{ id: string; solution: Record<string, string> }
       md: "# LLMOps Release Policy\nRoll out via canary, trigger automatic rollback on SLO breach, and keep provider fallback ready.",
     },
   },
+  {
+    id: "as-mid-proj",
+    solution: {
+      js: 'export function redactPii(text) { return text.replace(/[^ ]+@[^ ]+/g, "[EMAIL]").replace(/sk-[a-z0-9]+/gi, "[SECRET]"); } export function fenceUntrusted(doc) { return "<untrusted_data>\n" + doc + "\n</untrusted_data>"; }',
+    },
+  },
+  {
+    id: "as-cap-proj",
+    solution: {
+      js: 'const WRITE_TOOLS = new Set(["send_email", "delete_record"]); export function authorizeTool(tool, source, userApproved) { if (WRITE_TOOLS.has(tool) && (source === "untrusted_doc" || !userApproved)) return { allowed: false }; return { allowed: true }; }',
+      md: "# AI Threat Model\nDefend against prompt injection and data exfiltration with least privilege.",
+    },
+  },
+  {
+    id: "ap-mid-proj",
+    solution: {
+      json: '{"autoReplyMin":0.85,"draftMin":0.6,"alwaysHandoffCategories":["billing","security"]}',
+      md: "# Support Copilot PRD\nTrack CSAT, reopen rate, and human handoff UX.",
+    },
+  },
+  {
+    id: "ap-cap-proj",
+    solution: {
+      js: "export function evaluateEconomics(arpuUsd, aiCostPerUserUsd, minMargin = 0.7) { const grossMargin = (arpuUsd - aiCostPerUserUsd) / arpuUsd; return { grossMargin, launchReady: grossMargin >= minMargin }; }",
+      md: "# Go / No-Go Review\nVerify gross margin, quality guardrail metrics, and rollback plan.",
+    },
+  },
+  {
+    id: "qa-mid-proj",
+    solution: {
+      json: '{"boundaries":[0,1,2,49,50,51]}',
+      md: "# Bug Report\n## Steps\n1. Enter 50\n## Actual\nRejected\n## Expected\nAccepted",
+    },
+  },
+  {
+    id: "qa-cap-proj",
+    solution: {
+      js: 'export function evaluateReleaseGate(summary) { const reasons = []; if (summary.openBlockers > 0) reasons.push("blockers"); if (summary.passRate < 0.95) reasons.push("passRate"); return { go: reasons.length === 0, reasons }; }',
+      md: "# Exploratory Test Charter\nExplore checkout With boundary inputs To discover validation regressions.",
+    },
+  },
 ];
 
 describe("course hands-on projects: starter fails and reference solution passes", () => {

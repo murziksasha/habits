@@ -11,6 +11,10 @@ Recommended next: `software_testing`
 
 Deep testing theory: principles, levels, types, black/white-box, STLC, defects, automation, metrics.
 
+## Local Practice Pack
+
+- **Milestone 23 (`forgeboard-m23-qa-theory` v1.0.0)** on lesson `qa-forgeboard-capstone-lab` — `/labs/forgeboard-m23-qa-theory-v1.0.0.zip` (`assessmentMode: "local_practice"`, runtime: Node >= 20, pnpm >= 9)
+
 ## Program
 
 ### `foundations` — Quality foundations
@@ -75,6 +79,7 @@ Deep testing theory: principles, levels, types, black/white-box, STLC, defects, 
 - `qt-ar-plan` — Test plan & strategy (4 exercises)
 - `qt-ar-cases` — Test cases & RTM (4 exercises)
 - `qt-ar-checklist` — Checklists (4 exercises)
+- `qa-mid-project-bva-matrix` — Mini-project: Equivalence Partitioning & Boundary Value Matrix (4 exercises)
 - `qt-ar-exam` — Exam: artifacts [exam] (4 exercises)
 
 ### `defects` — Defects

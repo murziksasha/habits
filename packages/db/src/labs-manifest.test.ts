@@ -38,7 +38,7 @@ test("all shared COURSE_SLUGS have matching course content", () => {
 
 test("every LocalLabManifest maps to an existing non-exam lesson and has a clean starter zip", () => {
   const bySlug = new Map(ALL_CONTENT.map((c) => [c.slug, c]));
-  assert.equal(LOCAL_LAB_MANIFESTS.length, 20);
+  assert.equal(LOCAL_LAB_MANIFESTS.length, 23);
 
   for (const manifest of LOCAL_LAB_MANIFESTS) {
     const course = bySlug.get(manifest.courseSlug);
