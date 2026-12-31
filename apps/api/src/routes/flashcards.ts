@@ -9,6 +9,7 @@ import {
 } from "@eduforge/db";
 import {
   applySrsRating,
+  resolveUserScheduler,
   reviewFsrsState,
   type FsrsRating,
   defaultSrsState,
@@ -146,8 +147,11 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
     : defaultSrsState();
 
   const next = applySrsRating(prev, parsed.data.rating as SrsRating);
+  const fsrsRolloutPct = Number(process.env.FSRS_ROLLOUT_PERCENT ?? 0) || 0;
+  const userScheduler = resolveUserScheduler(user.id, fsrsRolloutPct);
+  const computeFsrs = userScheduler === "fsrs" || process.env.FSRS_SHADOW_ENABLED === "1";
   const fsrsShadow =
-    process.env.FSRS_SHADOW_ENABLED === "1"
+    computeFsrs
       ? reviewFsrsState(
           state && state.fsrsStability != null && state.fsrsDifficulty != null
             ? {
@@ -163,7 +167,7 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
         )
       : null;
   const now = new Date();
-  const nextAt = nextReviewDate(now, next.nextIntervalDays);
+  const nextAt = userScheduler === "fsrs" && fsrsShadow ? fsrsShadow.dueAt : nextReviewDate(now, next.nextIntervalDays);
 
   if (state) {
     const [updated] = await db
@@ -181,6 +185,7 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
               fsrsStability: fsrsShadow.stability,
               fsrsDifficulty: fsrsShadow.difficulty,
               fsrsDueAt: fsrsShadow.dueAt,
+              scheduler: userScheduler,
             }
           : {}),
       })
