@@ -1,4 +1,4 @@
-import { and, asc, eq, gt } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import {
   characters,
   courses,
@@ -14,8 +14,8 @@ import {
   TITLE_CATALOG,
   applyStreakOnActivity,
   chessPuzzleXpAward,
+  evidenceForLessonSubmit,
   globalXpFromCourseGain,
-  lessonCompleteThreshold,
   lessonXpAward,
   levelFromXp,
   logicXpAward,
@@ -23,437 +23,66 @@ import {
   normalizeProgression,
   readingXpAward,
   regenerateHearts,
+  resolveExamVariantId,
   rollLevelUpLoot,
+  selectExamVariantExercises,
   typingXpAward,
   utcDateKey,
-  evidenceForLessonSubmit,
-  resolveExamVariantId,
-  isTransferCheckDue,
-  type MasteryEvidenceLevel,
   type GrantedRewardItem,
   type LevelChangeTrigger,
-  type LootDrop,
-
+  type MasteryEvidenceLevel,
 } from "@eduforge/shared";
-import type { AuthedUser } from "../auth.js";
 import { db } from "../db.js";
 import { logActivity, notifyUser } from "../engagement.js";
-import { gradeExercise, gradeCodeJudgeText } from "../grade.js";
-import { runJudge, getJudgeMode, type JudgeTest, type JudgeLang } from "@eduforge/judge";
-import { evaluateCircuitLab } from "@eduforge/circuit-engine";
-import { gradeCircuitServerEvaluation, selectExamVariantExercises } from "@eduforge/shared";
-import { CircuitQueueFull, withCircuitSlot } from "./circuit-queue.js";
 import { log } from "../logger.js";
 import { lessonCountsAsCurrentMastery } from "./certificate-rules.js";
 import { buildXpPatch } from "./character-progression.js";
 import { applyLootDrop } from "./loot-apply.js";
 import { runSubmitSideEffects } from "./submit-side-effects.js";
+import {
+  gradeLessonAttempt,
+  gradeLessonAttemptAsync,
+  lootDropToRewardItem,
+} from "./submit-lesson/grading.js";
+import {
+  buildGuestSubmitResult,
+  buildGuestSubmitResultAsync,
+  getNextCourseLesson,
+} from "./submit-lesson/guest.js";
+import type {
+  GradedExerciseResult,
+  GuestSubmitResultBody,
+  LessonGradingResult,
+  NextLessonSummary,
+  SubmitAnswer,
+  SubmitLessonCircuitEngineUnavailable,
+  SubmitLessonError,
+  SubmitLessonInput,
+  SubmitLessonJudgeUnavailable,
+  SubmitLessonResult,
+  SubmitLessonSuccess,
+} from "./submit-lesson/types.js";
 
-export type SubmitAnswer = {
-  exerciseId: string;
-  answer: unknown;
-  /** Wrong soft attempts before this answer (client-reported, SPEC 92) */
-  wrongAttempts?: number;
-  /** 1 guess · 2 unsure · 3 sure (optional, SPEC 92) */
-  confidence?: number | null;
-  /** Hint levels opened before this answer. */
-  hintsUsed?: number;
-  /** The learner opened the worked solution before this answer. */
-  solutionRevealed?: boolean;
+export {
+  buildGuestSubmitResult,
+  buildGuestSubmitResultAsync,
+  getNextCourseLesson,
+  gradeLessonAttempt,
+  gradeLessonAttemptAsync,
 };
-
-export type GradedExerciseResult = {
-  exerciseId: string;
-  type: string;
-  correct: boolean;
-  partial?: number;
-  meta?: Record<string, unknown>;
-  [k: string]: unknown;
+export type {
+  GradedExerciseResult,
+  GuestSubmitResultBody,
+  LessonGradingResult,
+  NextLessonSummary,
+  SubmitAnswer,
+  SubmitLessonCircuitEngineUnavailable,
+  SubmitLessonError,
+  SubmitLessonInput,
+  SubmitLessonJudgeUnavailable,
+  SubmitLessonResult,
+  SubmitLessonSuccess,
 };
-
-export type LessonGradingResult = {
-  results: GradedExerciseResult[];
-  correctCount: number;
-  accuracy: number;
-  passThreshold: number;
-  passed: boolean;
-  isExam: boolean;
-  examFailed: boolean;
-};
-
-export type NextLessonSummary = {
-  id: string;
-  titleUk: string;
-  titleEn: string | null;
-  href: string;
-};
-
-function lootDropToRewardItem(drop: LootDrop): GrantedRewardItem {
-  switch (drop.kind) {
-    case "xp":
-      return {
-        kind: "bonus_xp",
-        amount: drop.amount ?? 0,
-        labelUk: drop.labelUk,
-        labelEn: drop.labelEn,
-        icon: drop.icon,
-        source: "loot",
-      };
-    case "freeze":
-      return {
-        kind: "freeze",
-        amount: drop.amount ?? 1,
-        labelUk: drop.labelUk,
-        labelEn: drop.labelEn,
-        icon: drop.icon,
-        source: "loot",
-      };
-    case "avatar":
-      return {
-        kind: "avatar",
-        key: drop.key,
-        labelUk: drop.labelUk,
-        labelEn: drop.labelEn,
-        icon: drop.icon,
-        source: "loot",
-      };
-    case "title":
-      return {
-        kind: "title",
-        key: drop.key,
-        labelUk: drop.labelUk,
-        labelEn: drop.labelEn,
-        icon: drop.icon,
-        source: "loot",
-      };
-    case "frame":
-      return {
-        kind: "frame",
-        key: drop.key,
-        labelUk: drop.labelUk,
-        labelEn: drop.labelEn,
-        icon: drop.icon,
-        source: "loot",
-      };
-    case "skill_point":
-      return {
-        kind: "skill_points",
-        amount: drop.amount ?? 1,
-        labelUk: drop.labelUk,
-        labelEn: drop.labelEn,
-        icon: drop.icon,
-        source: "loot",
-      };
-  }
-}
-
-export async function gradeLessonAttemptAsync(
-  exercises: { id: string; type: string; [k: string]: unknown }[],
-  answers: SubmitAnswer[],
-  isExam: boolean,
-  passThreshold?: number | null,
-  userId?: string | null,
-): Promise<
-  | { ok: true; grading: LessonGradingResult }
-  | { ok: false; error: "judge_unavailable" | "circuit_engine_unavailable"; exerciseId: string }
-> {
-  const results: GradedExerciseResult[] = [];
-
-  for (const ex of exercises) {
-    const a = answers.find((x) => x.exerciseId === ex.id);
-
-    if (ex.type === "circuit_lab") {
-      const rawAns = a?.answer;
-      let circuitDoc = rawAns;
-      if (typeof rawAns === "object" && rawAns !== null && "circuit" in rawAns) {
-        circuitDoc = (rawAns as any).circuit;
-      }
-      try {
-        const evalRes = await withCircuitSlot(userId ?? null, () => evaluateCircuitLab(circuitDoc, ex as any));
-        if (evalRes.error && evalRes.error.includes("circuit_engine_unavailable")) {
-          return { ok: false, error: "circuit_engine_unavailable", exerciseId: ex.id };
-        }
-        const graded = gradeCircuitServerEvaluation({
-          ok: evalRes.ok,
-          criteriaPassed: evalRes.criteriaPassed,
-          criteriaTotal: evalRes.criteriaTotal,
-          criteriaResults: evalRes.criteriaResults,
-          error: evalRes.error,
-        });
-        results.push({ exerciseId: ex.id, type: ex.type, ...graded });
-      } catch (err) {
-        if (err instanceof CircuitQueueFull || (err instanceof Error && err.message.includes("circuit_engine_unavailable"))) {
-          return { ok: false, error: "circuit_engine_unavailable", exerciseId: ex.id };
-        }
-        return { ok: false, error: "circuit_engine_unavailable", exerciseId: ex.id };
-      }
-    } else if (ex.type === "code_judge") {
-      const rawAns = a?.answer;
-      const ansObj =
-        typeof rawAns === "object" && rawAns !== null
-          ? (rawAns as Record<string, unknown>)
-          : { source: String(rawAns ?? "") };
-      const mode = ansObj.mode === "text" ? "text" : "behavior";
-      const source = String(ansObj.source ?? ansObj.code ?? "");
-
-      if (mode === "text") {
-        // Text mode verification: pure static analysis, no execution
-        const graded = gradeCodeJudgeText(ex, source);
-        results.push({ exerciseId: ex.id, type: ex.type, ...graded });
-      } else {
-        // Behavior mode: MUST run isolated Docker runner on server!
-        // Client-supplied `ok: true` or test passes are completely ignored!
-        const judgeMode = getJudgeMode();
-        if (judgeMode === "off") {
-          return { ok: false, error: "judge_unavailable", exerciseId: ex.id };
-        }
-        try {
-          const tests = (ex.tests as JudgeTest[]) ?? [];
-          const judgeRes = await runJudge({
-            lang: ex.language as JudgeLang,
-            source,
-            tests,
-            timeoutMs: Number(ex.timeoutMs ?? 3000),
-          });
-          if (judgeRes.mode === "disabled" || judgeRes.error === "judge_disabled") {
-            return { ok: false, error: "judge_unavailable", exerciseId: ex.id };
-          }
-          const total = judgeRes.tests.length || (judgeRes.ok ? 1 : 0);
-          const passed = judgeRes.tests.filter((t) => t.pass).length || (judgeRes.ok ? 1 : 0);
-          const ratio = total > 0 ? passed / total : judgeRes.ok ? 1 : 0;
-          results.push({
-            exerciseId: ex.id,
-            type: ex.type,
-            correct: judgeRes.ok && ratio >= 1,
-            partial: ratio,
-            meta: {
-              judge: true,
-              mode: "behavior",
-              serverVerified: true,
-              stdout: judgeRes.stdout,
-              stderr: judgeRes.stderr,
-              passed,
-              total,
-            },
-          });
-        } catch {
-          return { ok: false, error: "judge_unavailable", exerciseId: ex.id };
-        }
-      }
-    } else {
-      const graded = gradeExercise(ex, a?.answer, { userId });
-      results.push({ exerciseId: ex.id, type: ex.type, ...graded });
-    }
-  }
-
-  for (const row of results) {
-    const ex = exercises.find((item) => item.id === row.exerciseId);
-    const version = ex?.contentVersion ?? ex?.exerciseVersion;
-    row.exerciseVersion = version === undefined || version === null || version === "" ? "1" : String(version);
-  }
-
-  const correctCount = results.filter((r) => r.correct).length;
-  const accuracy = exercises.length
-    ? results.reduce((sum, r) => {
-        if (typeof r.partial === "number") return sum + Math.min(1, Math.max(0, r.partial));
-        return sum + (r.correct ? 1 : 0);
-      }, 0) / exercises.length
-    : 0;
-
-  const completeBar = lessonCompleteThreshold({
-    isExam,
-    passThreshold,
-  });
-  const passed = accuracy + 1e-9 >= completeBar;
-
-  return {
-    ok: true,
-    grading: {
-      results,
-      correctCount,
-      accuracy,
-      passThreshold: completeBar,
-      passed,
-      isExam,
-      examFailed: isExam && !passed,
-    },
-  };
-}
-
-export function gradeLessonAttempt(
-  exercises: { id: string; type: string; [k: string]: unknown }[],
-  answers: SubmitAnswer[],
-  isExam: boolean,
-  passThreshold?: number | null,
-): LessonGradingResult {
-  const results = exercises.map((ex) => {
-    const a = answers.find((x) => x.exerciseId === ex.id);
-    const graded = gradeExercise(ex, a?.answer);
-    return { exerciseId: ex.id, type: ex.type, ...graded };
-  });
-
-  const correctCount = results.filter((r) => r.correct).length;
-  const accuracy = exercises.length
-    ? results.reduce((sum, r) => {
-        if (typeof r.partial === "number") return sum + Math.min(1, Math.max(0, r.partial));
-        return sum + (r.correct ? 1 : 0);
-      }, 0) / exercises.length
-    : 0;
-
-  const completeBar = lessonCompleteThreshold({
-    isExam,
-    passThreshold,
-  });
-  const passed = accuracy + 1e-9 >= completeBar;
-
-  return {
-    results,
-    correctCount,
-    accuracy,
-    passThreshold: completeBar,
-    passed,
-    isExam,
-    examFailed: isExam && !passed,
-  };
-}
-
-export async function getNextCourseLesson(
-  courseId: string,
-  courseSlug: string,
-  currentSortOrder: number,
-): Promise<NextLessonSummary | null> {
-  const next = await db.query.lessons.findFirst({
-    where: and(
-      eq(lessons.courseId, courseId),
-      gt(lessons.sortOrder, currentSortOrder),
-    ),
-    orderBy: [asc(lessons.sortOrder)],
-  });
-  if (!next) return null;
-  return {
-    id: next.id,
-    titleUk: next.titleUk,
-    titleEn: next.titleEn ?? null,
-    href: `/courses/${courseSlug}/lessons/${next.id}`,
-  };
-}
-
-export type GuestSubmitResultBody = {
-  guest: true;
-  accuracy: number;
-  passed: boolean;
-  results: GradedExerciseResult[];
-  correctCount: number;
-  total: number;
-  isExam: boolean;
-  examFailed: boolean;
-  passThreshold: number;
-  nextLesson: NextLessonSummary | null;
-  xpGain: 0;
-};
-
-export function buildGuestSubmitResult(opts: {
-  exercises: { id: string; type: string; [k: string]: unknown }[];
-  answers: SubmitAnswer[];
-  isExam: boolean;
-  passThreshold?: number | null;
-  nextLesson: NextLessonSummary | null;
-}): GuestSubmitResultBody {
-  const grading = gradeLessonAttempt(
-    opts.exercises,
-    opts.answers,
-    opts.isExam,
-    opts.passThreshold,
-  );
-  return {
-    guest: true,
-    accuracy: grading.accuracy,
-    passed: grading.passed,
-    results: grading.results,
-    correctCount: grading.correctCount,
-    total: opts.exercises.length,
-    isExam: grading.isExam,
-    examFailed: grading.examFailed,
-    passThreshold: grading.passThreshold,
-    nextLesson: grading.passed ? opts.nextLesson : null,
-    xpGain: 0,
-  };
-}
-
-export async function buildGuestSubmitResultAsync(opts: {
-  exercises: { id: string; type: string; [k: string]: unknown }[];
-  answers: SubmitAnswer[];
-  isExam: boolean;
-  passThreshold?: number | null;
-  nextLesson: NextLessonSummary | null;
-}): Promise<
-  | GuestSubmitResultBody
-  | { error: "judge_unavailable" | "circuit_engine_unavailable"; exerciseId: string; status: 503 }
-> {
-  const asyncGrading = await gradeLessonAttemptAsync(
-    opts.exercises,
-    opts.answers,
-    opts.isExam,
-    opts.passThreshold,
-  );
-  if (!asyncGrading.ok) {
-    return { error: asyncGrading.error, exerciseId: asyncGrading.exerciseId, status: 503 };
-  }
-  const grading = asyncGrading.grading;
-  return {
-    guest: true,
-    accuracy: grading.accuracy,
-    passed: grading.passed,
-    results: grading.results,
-    correctCount: grading.correctCount,
-    total: opts.exercises.length,
-    isExam: grading.isExam,
-    examFailed: grading.examFailed,
-    passThreshold: grading.passThreshold,
-    nextLesson: grading.passed ? opts.nextLesson : null,
-    xpGain: 0,
-  };
-}
-
-export type SubmitLessonInput = {
-  user: AuthedUser;
-  lessonId: string;
-  courseSlug?: string;
-  answers: SubmitAnswer[];
-  usedHint?: boolean;
-};
-
-export type SubmitLessonError = {
-  ok: false;
-  status: 404 | 403;
-  error: "not_found" | "exam_locked";
-};
-
-export type SubmitLessonSuccess = {
-  ok: true;
-  status: 200;
-  body: Record<string, unknown>;
-};
-
-export type SubmitLessonJudgeUnavailable = {
-  ok: false;
-  status: 503;
-  error: "judge_unavailable";
-  exerciseId: string;
-};
-
-export type SubmitLessonCircuitEngineUnavailable = {
-  ok: false;
-  status: 503;
-  error: "circuit_engine_unavailable";
-  exerciseId: string;
-};
-
-export type SubmitLessonResult =
-  | SubmitLessonError
-  | SubmitLessonSuccess
-  | SubmitLessonJudgeUnavailable
-  | SubmitLessonCircuitEngineUnavailable;
 
 /**
  * Grade a lesson attempt, update progress/XP/streak, side-effects (quests, certs).
@@ -1036,3 +665,4 @@ export async function submitLesson(
     },
   };
 }
+
