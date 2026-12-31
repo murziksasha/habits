@@ -57,6 +57,8 @@ import { expandHtmlSemantics } from "./expansion/html-semantics-exp.js";
 import { expandCssLayout } from "./expansion/css-layout-exp.js";
 import { expandQaTheory } from "./expansion/qa-theory-exp.js";
 import { expandProgramming } from "./expansion/programming-exp.js";
+import { attachConceptCards } from "./concept-cards/apply.js";
+import { programmingConceptCards } from "./concept-cards/programming.js";
 import { expandSqlFundamentals } from "./expansion/sql-fundamentals-exp.js";
 import { expandEmbeddedCpp } from "./expansion/embedded-cpp-exp.js";
 import { expandSysadmin } from "./expansion/sysadmin-exp.js";
@@ -80,7 +82,7 @@ export const chessContent = normalizeCourseLocales(applyChessUpgrade(expandFound
 export const typingContent = normalizeCourseLocales(expandFoundationTransfer(expandTyping(typingRaw)));
 export const speedReadingContent = normalizeCourseLocales(expandFoundationTransfer(expandSpeedReading(speedReadingRaw)));
 export const logicContent = normalizeCourseLocales(expandFoundationTransfer(expandLogic(logicRaw)));
-export const programmingContent = normalizeCourseLocales(expandCoreTransfer(expandProgramming(programmingRaw)));
+export const programmingContent = normalizeCourseLocales(attachConceptCards(expandCoreTransfer(expandProgramming(programmingRaw)), programmingConceptCards));
 export const typescriptContent = normalizeCourseLocales(expandCoreTransfer(expandTypescript(typescriptRaw)));
 export const htmlSemanticsContent = normalizeCourseLocales(expandCoreTransfer(expandHtmlSemantics(htmlSemanticsRaw)));
 export const cssLayoutContent = normalizeCourseLocales(expandCoreTransfer(expandCssLayout(cssLayoutRaw)));

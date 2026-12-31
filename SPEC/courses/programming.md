@@ -15,105 +15,105 @@ Mimo-style path: HTML → CSS → JS → TypeScript → React → Git → Node �
 ### `html` — HTML
 
 - `html-tags` — Tags & structure (5 exercises, including an introductory concept card)
-- `html-links-images` — Links & images (3 exercises)
-- `html-forms` — Forms (3 exercises)
-- `html-forms-polish` — Forms: label & button (3 exercises)
-- `html-semantic` — Semantics (3 exercises)
-- `html-depth-meta` — Depth: meta & a11y (3 exercises)
-- `prog-env-terminal-http` — Environment setup, terminal basics, HTTP overview & deep tracks (4 exercises)
-- `html-mini-card` — Mini-project: Card (2 exercises)
+- `html-links-images` — Links & images (4 exercises, including an introductory concept card)
+- `html-forms` — Forms (4 exercises, including an introductory concept card)
+- `html-forms-polish` — Forms: label & button (4 exercises, including an introductory concept card)
+- `html-semantic` — Semantics (4 exercises, including an introductory concept card)
+- `html-depth-meta` — Depth: meta & a11y (4 exercises, including an introductory concept card)
+- `prog-env-terminal-http` — Environment setup, terminal basics, HTTP overview & deep tracks (5 exercises, including an introductory concept card)
+- `html-mini-card` — Mini-project: Card (3 exercises, including an introductory concept card)
 - `html-exam` — Exam: HTML [exam] (4 exercises)
 
 ### `css` — CSS
 
 - `css-selectors` — Selectors (4 exercises, including an introductory concept card)
-- `css-box` — Box model (3 exercises)
-- `css-flex` — Flexbox (3 exercises)
-- `css-colors` — Colors & background (2 exercises)
-- `css-depth-responsive` — Depth: media queries (3 exercises)
-- `css-mini-hero` — Mini-project: Hero (1 exercises)
+- `css-box` — Box model (4 exercises, including an introductory concept card)
+- `css-flex` — Flexbox (4 exercises, including an introductory concept card)
+- `css-colors` — Colors & background (3 exercises, including an introductory concept card)
+- `css-depth-responsive` — Depth: media queries (4 exercises, including an introductory concept card)
+- `css-mini-hero` — Mini-project: Hero (2 exercises, including an introductory concept card)
 - `css-exam` — Exam: CSS [exam] (4 exercises)
 
 ### `js` — JavaScript
 
 - `js-vars` — Variables & types (4 exercises, including an introductory concept card)
-- `js-functions` — Functions (3 exercises)
-- `js-arrays` — Arrays (3 exercises)
-- `js-map-filter` — map & filter (4 exercises)
-- `js-dom` — DOM intro (3 exercises)
-- `js-classlist-toggle` — classList & styles (3 exercises)
-- `js-event-delegation` — Event delegation (3 exercises)
-- `js-fetch-json` — fetch, res.ok & json() (3 exercises)
-- `js-depth-async` — Depth: promises (3 exercises)
-- `prog-form-handling` — Form handling & validation (3 exercises)
-- `prog-fetch-flow` — POST fetch & error handling (3 exercises)
-- `prog-form-fetch-combined` — Combined task: form input & fetch dispatch (2 exercises)
-- `js-mini-counter` — Mini-project: Counter (1 exercises)
+- `js-functions` — Functions (4 exercises, including an introductory concept card)
+- `js-arrays` — Arrays (4 exercises, including an introductory concept card)
+- `js-map-filter` — map & filter (5 exercises, including an introductory concept card)
+- `js-dom` — DOM intro (4 exercises, including an introductory concept card)
+- `js-classlist-toggle` — classList & styles (4 exercises, including an introductory concept card)
+- `js-event-delegation` — Event delegation (4 exercises, including an introductory concept card)
+- `js-fetch-json` — fetch, res.ok & json() (4 exercises, including an introductory concept card)
+- `js-depth-async` — Depth: promises (4 exercises, including an introductory concept card)
+- `prog-form-handling` — Form handling & validation (4 exercises, including an introductory concept card)
+- `prog-fetch-flow` — POST fetch & error handling (4 exercises, including an introductory concept card)
+- `prog-form-fetch-combined` — Combined task: form input & fetch dispatch (3 exercises, including an introductory concept card)
+- `js-mini-counter` — Mini-project: Counter (2 exercises, including an introductory concept card)
 - `js-exam` — Exam: JS [exam] (4 exercises)
 
 ### `typescript` — TypeScript
 
 - `ts-basics` — Types basics (4 exercises, including an introductory concept card)
-- `ts-interfaces` — Interface & type (3 exercises)
-- `ts-generics-intro` — Generics intro (2 exercises)
-- `ts-depth-union` — Depth: unions & narrowing (2 exercises)
-- `ts-mini-types` — Mini-project: typed util (1 exercises)
+- `ts-interfaces` — Interface & type (4 exercises, including an introductory concept card)
+- `ts-generics-intro` — Generics intro (3 exercises, including an introductory concept card)
+- `ts-depth-union` — Depth: unions & narrowing (3 exercises, including an introductory concept card)
+- `ts-mini-types` — Mini-project: typed util (2 exercises, including an introductory concept card)
 - `ts-exam` — Exam: TypeScript unit [exam] (4 exercises)
 
 ### `react` — React
 
-- `react-components` — Components (3 exercises)
-- `react-props` — Props (3 exercises)
+- `react-components` — Components (4 exercises, including an introductory concept card)
+- `react-props` — Props (4 exercises, including an introductory concept card)
 - `react-state` — State (useState) (4 exercises, including an introductory concept card)
-- `react-capstone` — Capstone: UI checklist (3 exercises)
-- `react-depth-effects` — Depth: useEffect (3 exercises)
-- `react-mini-toggle` — Mini-project: Toggle (1 exercises)
+- `react-capstone` — Capstone: UI checklist (4 exercises, including an introductory concept card)
+- `react-depth-effects` — Depth: useEffect (4 exercises, including an introductory concept card)
+- `react-mini-toggle` — Mini-project: Toggle (2 exercises, including an introductory concept card)
 - `react-exam` — Exam: React [exam] (4 exercises)
 
 ### `git` — Git
 
 - `git-basics` — init / status / commit (4 exercises, including an introductory concept card)
-- `git-branch` — Branches & merge (3 exercises)
-- `git-collab` — PR workflow (2 exercises)
-- `git-depth-rebase` — Depth: rebase vs merge (2 exercises)
-- `git-early-debug` — Early Git workflow: diffs, safe undo & error inspection (2 exercises)
-- `git-mini-commit` — Mini-project: Commit flow (1 exercises)
+- `git-branch` — Branches & merge (4 exercises, including an introductory concept card)
+- `git-collab` — PR workflow (3 exercises, including an introductory concept card)
+- `git-depth-rebase` — Depth: rebase vs merge (3 exercises, including an introductory concept card)
+- `git-early-debug` — Early Git workflow: diffs, safe undo & error inspection (3 exercises, including an introductory concept card)
+- `git-mini-commit` — Mini-project: Commit flow (2 exercises, including an introductory concept card)
 - `git-exam` — Exam: Git [exam] (4 exercises)
 
 ### `node` — Node.js
 
 - `node-intro` — What is Node (4 exercises, including an introductory concept card)
-- `node-modules` — Modules (3 exercises)
-- `node-async` — Async intro (2 exercises)
-- `node-depth-env` — Depth: env & process (3 exercises)
-- `node-mini-server` — Mini-project: tiny server (1 exercises)
+- `node-modules` — Modules (4 exercises, including an introductory concept card)
+- `node-async` — Async intro (3 exercises, including an introductory concept card)
+- `node-depth-env` — Depth: env & process (4 exercises, including an introductory concept card)
+- `node-mini-server` — Mini-project: tiny server (2 exercises, including an introductory concept card)
 - `node-exam` — Exam: Node [exam] (4 exercises)
 
 ### `express` — Express
 
 - `express-routes` — Routes (4 exercises, including an introductory concept card)
-- `express-middleware` — Middleware (3 exercises)
-- `express-rest` — REST basics (2 exercises)
-- `express-capstone` — Capstone: API checklist (3 exercises)
-- `express-depth-errors` — Depth: error middleware (3 exercises)
-- `express-mini-api` — Mini-project: REST stub (1 exercises)
+- `express-middleware` — Middleware (4 exercises, including an introductory concept card)
+- `express-rest` — REST basics (3 exercises, including an introductory concept card)
+- `express-capstone` — Capstone: API checklist (4 exercises, including an introductory concept card)
+- `express-depth-errors` — Depth: error middleware (4 exercises, including an introductory concept card)
+- `express-mini-api` — Mini-project: REST stub (2 exercises, including an introductory concept card)
 - `express-exam` — Exam: Express [exam] (4 exercises)
 
 ### `sql` — SQL
 
 - `sql-select` — SELECT (4 exercises, including an introductory concept card)
-- `sql-filter` — WHERE & ORDER (3 exercises)
-- `sql-join` — JOIN intro (3 exercises)
-- `sql-depth-group` — Depth: GROUP BY (3 exercises)
-- `sql-mini-join` — Mini-project: JOIN query (1 exercises)
+- `sql-filter` — WHERE & ORDER (4 exercises, including an introductory concept card)
+- `sql-join` — JOIN intro (4 exercises, including an introductory concept card)
+- `sql-depth-group` — Depth: GROUP BY (4 exercises, including an introductory concept card)
+- `sql-mini-join` — Mini-project: JOIN query (2 exercises, including an introductory concept card)
 - `sql-exam` — Exam: SQL [exam] (4 exercises)
 
 ### `qa` — QA
 
 - `qa-pyramid` — Test pyramid (4 exercises, including an introductory concept card)
-- `qa-cases` — Test cases (3 exercises)
-- `qa-bugs-api` — Bugs & API checks (3 exercises)
-- `qa-mini-case` — Mini-project: Test case pack (1 exercises)
+- `qa-cases` — Test cases (4 exercises, including an introductory concept card)
+- `qa-bugs-api` — Bugs & API checks (4 exercises, including an introductory concept card)
+- `qa-mini-case` — Mini-project: Test case pack (2 exercises, including an introductory concept card)
 - `qa-exam` — Exam: QA [exam] (4 exercises)
 
 ## Depth now
