@@ -138,17 +138,33 @@ const ICS_DAYS = ["", "MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
 export function buildStudyScheduleIcs(
   prefs: Pick<StudyPrefs, "timezone" | "studyDays" | "reminderTime">,
   opts?: { durationMinutes?: number; productName?: string },
+  now: Date = new Date(),
 ): string {
   const tz = prefs.timezone || "UTC";
   const time = prefs.reminderTime && HHMM_REGEX.test(prefs.reminderTime) ? prefs.reminderTime : "19:00";
   const [hh, mm] = time.split(":");
-  const byDay = (prefs.studyDays.length ? prefs.studyDays : [1, 2, 3, 4, 5])
-    .filter((d) => d >= 1 && d <= 7)
+  const days = (prefs.studyDays.length ? prefs.studyDays : [1, 2, 3, 4, 5])
+    .filter((d) => d >= 1 && d <= 7);
+  const byDay = days
     .map((d) => ICS_DAYS[d])
     .join(",");
+  // RFC 5545: DTSTART is the first occurrence and must match the recurrence rule.
+  const today = localDateKey(now, tz);
+  const currentTime = hhmmToMinutes(localHhMm(now, tz));
+  const reminderMinutes = hhmmToMinutes(time);
+  let firstDay = today;
+  for (let offset = 0; offset <= 7; offset++) {
+    const day = new Date(`${today}T12:00:00.000Z`);
+    day.setUTCDate(day.getUTCDate() + offset);
+    const key = day.toISOString().slice(0, 10);
+    if (days.includes(isoWeekdayFromDateKey(key)) && (offset > 0 || reminderMinutes > currentTime)) {
+      firstDay = key;
+      break;
+    }
+  }
   const dur = Math.min(120, Math.max(5, opts?.durationMinutes ?? 15));
   const summary = opts?.productName ?? "EduForge — щоденне заняття";
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
 
   return [
     "BEGIN:VCALENDAR",
@@ -158,7 +174,7 @@ export function buildStudyScheduleIcs(
     "BEGIN:VEVENT",
     "UID:eduforge-study-schedule@eduforge.local",
     `DTSTAMP:${stamp}`,
-    `DTSTART;TZID=${tz}:20270104T${hh}${mm}00`,
+    `DTSTART;TZID=${tz}:${firstDay.replace(/-/g, "")}T${hh}${mm}00`,
     `DURATION:PT${dur}M`,
     `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
     `SUMMARY:${summary}`,
