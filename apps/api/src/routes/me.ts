@@ -288,3 +288,23 @@ meRoutes.put("/study-prefs", authMiddleware, async (c) => {
     remindersEnabled: next.remindersEnabled,
   });
 });
+
+meRoutes.get("/study-prefs/calendar.ics", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const row = await db.query.userStudyPrefs.findFirst({
+    where: eq(userStudyPrefs.userId, user.id),
+  });
+  const { buildStudyScheduleIcs } = await import("../services/study-reminders.js");
+  const ics = buildStudyScheduleIcs({
+    timezone: row?.timezone ?? DEFAULT_STUDY_PREFS.timezone,
+    studyDays: row?.studyDays ?? DEFAULT_STUDY_PREFS.studyDays,
+    reminderTime: row?.reminderTime ?? "19:00",
+  });
+  return new Response(ics, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/calendar; charset=utf-8",
+      "Content-Disposition": 'attachment; filename="eduforge-study-schedule.ics"',
+    },
+  });
+});
