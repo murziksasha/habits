@@ -9,6 +9,8 @@ import {
 } from "@eduforge/db";
 import {
   applySrsRating,
+  reviewFsrsState,
+  type FsrsRating,
   defaultSrsState,
   levelFromXp,
   nextReviewDate,
@@ -144,6 +146,22 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
     : defaultSrsState();
 
   const next = applySrsRating(prev, parsed.data.rating as SrsRating);
+  const fsrsShadow =
+    process.env.FSRS_SHADOW_ENABLED === "1"
+      ? reviewFsrsState(
+          state && state.fsrsStability != null && state.fsrsDifficulty != null
+            ? {
+                stability: state.fsrsStability,
+                difficulty: state.fsrsDifficulty,
+                reps: state.repetitions,
+                lapses: state.lapses,
+                lastReviewedAt: state.lastReviewedAt,
+              }
+            : null,
+          parsed.data.rating as FsrsRating,
+          { targetRetention: Number(process.env.FSRS_TARGET_RETENTION ?? 0.9) || 0.9 },
+        )
+      : null;
   const now = new Date();
   const nextAt = nextReviewDate(now, next.nextIntervalDays);
 
@@ -158,6 +176,13 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
         nextReviewAt: nextAt,
         lastReviewedAt: now,
         lastRating: parsed.data.rating,
+        ...(fsrsShadow
+          ? {
+              fsrsStability: fsrsShadow.stability,
+              fsrsDifficulty: fsrsShadow.difficulty,
+              fsrsDueAt: fsrsShadow.dueAt,
+            }
+          : {}),
       })
       .where(eq(flashcardStates.id, state.id))
       .returning();
