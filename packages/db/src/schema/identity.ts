@@ -257,3 +257,21 @@ export const platformSettings = pgTable("platform_settings", {
 ]);
 
 /* ——— Tournaments ——— */
+
+export const userStudyPrefs = pgTable(
+  "user_study_prefs",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id, { onDelete: "cascade" }),
+    timezone: varchar("timezone", { length: 64 }).notNull().default("UTC"),
+    studyDays: jsonb("study_days").$type<number[]>().notNull().default([1, 2, 3, 4, 5, 6, 7]),
+    reminderTime: varchar("reminder_time", { length: 5 }),
+    quietHoursStart: varchar("quiet_hours_start", { length: 5 }).default("22:00"),
+    quietHoursEnd: varchar("quiet_hours_end", { length: 5 }).default("07:00"),
+    remindersEnabled: boolean("reminders_enabled").notNull().default(false),
+    lastRemindedDate: varchar("last_reminded_date", { length: 10 }),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("user_study_prefs_reminders_idx").on(t.remindersEnabled)],
+);
