@@ -21,18 +21,17 @@
     "chess.js": "^1.1.0",
     "cors": "^2.8.5",
     "drizzle-orm": "^0.45.4",
-    "express": "^4.22.3",
+    "express": "^5.3.0",
     "ioredis": "^5.6.0",
-    "redis": "^4.7.1",
     "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.1",
-    "@types/node": "^22.14.0",
-    "@vitest/coverage-v8": "3.2.7",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "5.1.2",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

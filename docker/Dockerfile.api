@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 # Shared location so the non-root `node` user (tools stage) can run pnpm too.
 ENV COREPACK_HOME=/usr/local/share/corepack
 RUN corepack enable && corepack prepare pnpm@11.22.0 --activate && chmod -R a+rX /usr/local/share/corepack
@@ -40,7 +40,7 @@ CMD ["pnpm", "--filter", "@eduforge/db", "migrate"]
 # source tarball because Alpine has no stable package and the official Linux binaries
 # are glibc-linked (they do not run on musl, not even with gcompat).
 # Same base as the runner so the engine links against the same musl and libstdc++.
-FROM node:22-alpine AS stockfish
+FROM node:26-alpine AS stockfish
 ARG TARGETARCH
 ARG STOCKFISH_TAG=sf_19
 ARG STOCKFISH_SHA256=519b653d0d1ffb96531d982ccbe5c6a19425e8388e0e3c2f70f34b424ab32d76
@@ -57,7 +57,7 @@ RUN curl -fsSL -o sf.tar.gz "https://github.com/official-stockfish/Stockfish/arc
  && make -C src -j"$(nproc)" build ARCH="${SF_ARCH}" \
  && install -m 0755 src/stockfish /usr/local/bin/stockfish
 
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 ENV NODE_ENV=production
 # libstdc++ ships with node:alpine; add it explicitly so the engine never loses it.
 RUN apk add --no-cache libstdc++

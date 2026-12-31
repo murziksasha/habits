@@ -22,8 +22,8 @@
     "chess.js": "^1.1.0"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "3.2.7",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

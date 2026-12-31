@@ -89,7 +89,7 @@ parentRoutes.post("/claim", authMiddleware, async (c) => {
   if (!rl.ok) {
     return c.json({ error: "rate_limited", retryAfterSec: rl.retryAfterSec }, 429);
   }
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const inviteCode = String(body.inviteCode ?? "")
     .trim()
     .toUpperCase();

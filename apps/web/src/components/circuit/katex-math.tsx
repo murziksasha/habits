@@ -44,7 +44,7 @@ export function FormattedFormulaText({
   const parts = useMemo(() => {
     if (!text) return [];
     // Match $$...$$, $...$, \[...\], \(...\)
-    const regex = /(\$\$[\s\S]+?\$\$|\$[^\$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g;
+    const regex = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g;
     const tokens: { type: "text" | "inline_math" | "display_math"; content: string }[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;

@@ -395,28 +395,37 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
       return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
     }
 
-    const body = await c.req.json().catch(() => null);
+    const body = await c.req.json<Record<string, unknown>>().catch(() => null);
     const answers = (body?.answers ?? []) as {
       exerciseId: string;
       answer: unknown;
     }[];
 
     const {
-      getIdempotentResponse,
+      getDurableIdempotentResponse,
+      hashIdempotencyPayload,
       normalizeIdempotencyKey,
-      setIdempotentResponse,
+      saveDurableIdempotentResponse,
     } = await import("../services/idempotency.js");
     const idem = normalizeIdempotencyKey(
       body?.idempotencyKey ?? c.req.header("idempotency-key"),
     );
+    const scope = `lesson-submit:${lessonId.slice(0, 48)}`;
+    const requestHash = idem
+      ? hashIdempotencyPayload({ lessonId, answers, usedHint: Boolean(body?.usedHint) })
+      : "";
     if (idem) {
-      const cacheKey = `lesson-submit:${user.id}:${lessonId}:${idem}`;
-      const cached = await getIdempotentResponse<{
-        status: number;
-        body: Record<string, unknown>;
-      }>(cacheKey);
-      if (cached?.body) {
-        return c.json({ ...cached.body, idempotentReplay: true }, cached.status as 200);
+      const lookup = await getDurableIdempotentResponse({
+        userId: user.id,
+        scope,
+        key: idem,
+        requestHash,
+      });
+      if (lookup.hit) {
+        if (lookup.conflict) {
+          return c.json({ error: "idempotency_conflict" }, 409);
+        }
+        return c.json({ ...lookup.body, idempotentReplay: true }, lookup.status as 200);
       }
     }
 
@@ -439,8 +448,14 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
     }
 
     if (idem) {
-      const cacheKey = `lesson-submit:${user.id}:${lessonId}:${idem}`;
-      await setIdempotentResponse(cacheKey, { status: 200, body: result.body }, 180);
+      await saveDurableIdempotentResponse({
+        userId: user.id,
+        scope,
+        key: idem,
+        requestHash,
+        status: 200,
+        body: result.body,
+      });
     }
     return c.json(result.body);
   }
@@ -465,7 +480,7 @@ courseRoutes.post("/:slug/lessons/:lessonId/submit", optionalAuth, async (c) => 
     return c.json({ error: "not_found" }, 404);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const answers = (body?.answers ?? []) as {
     exerciseId: string;
     answer: unknown;

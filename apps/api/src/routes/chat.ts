@@ -75,7 +75,7 @@ chatRoutes.post("/class/:classId", authMiddleware, async (c) => {
   if (!rl.ok) return c.json({ error: "rate_limited", retryAfterSec: rl.retryAfterSec }, 429);
   void ip;
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = postSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

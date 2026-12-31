@@ -233,7 +233,7 @@ playgroundRoutes.post("/log", authMiddleware, async (c) => {
   if (!rl.ok) {
     return c.json({ error: "rate_limited", retryAfter: rl.retryAfterSec }, 429);
   }
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = runLogSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -264,7 +264,7 @@ playgroundRoutes.post("/challenge/submit", authMiddleware, async (c) => {
     return c.json({ error: "rate_limited", retryAfter: rl.retryAfterSec }, 429);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = submitSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -479,7 +479,7 @@ playgroundRoutes.post("/class/:classId/assign", authMiddleware, async (c) => {
   if (!(await canTeachClass(user, classId))) {
     return c.json({ error: "forbidden" }, 403);
   }
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = assignSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

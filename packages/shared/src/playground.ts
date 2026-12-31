@@ -232,9 +232,9 @@ export function stripSimpleTypescript(src: string): string {
     .replace(/^\s*import\s+type[\s\S]*?;\s*$/gm, "")
     .replace(/\btype\s+\w+\s*=\s*[^;]+;/g, "")
     .replace(/\binterface\s+\w+\s*\{[\s\S]*?\}\s*/g, "")
-    .replace(/:\s*[A-Za-z0-9_<>\[\]|&'",\s]+(?=[,)=])/g, "")
-    .replace(/\)\s*:\s*[A-Za-z0-9_<>\[\]|&'"]+\s*\{/g, ") {")
-    .replace(/as\s+[A-Za-z0-9_<>\[\]]+/g, "");
+    .replace(/:\s*[A-Za-z0-9_<>[\]|&'",\s]+(?=[,)=])/g, "")
+    .replace(/\)\s*:\s*[A-Za-z0-9_<>[\]|&'"]+\s*\{/g, ") {")
+    .replace(/as\s+[A-Za-z0-9_<>[\]]+/g, "");
 }
 
 export type DomAssert = {

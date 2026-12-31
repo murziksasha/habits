@@ -113,7 +113,7 @@ characterRoutes.get("/progression", authMiddleware, async (c) => {
   });
   if (!ch) return c.json({ error: "no_character" }, 404);
 
-  let progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
+  const progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
   let character = ch;
   if (JSON.stringify(progression) !== JSON.stringify(normalizeProgression(ch.progression))) {
     const [updated] = await db
@@ -136,7 +136,7 @@ const spendSchema = z.object({
 
 characterRoutes.post("/talents/spend", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = spendSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -193,7 +193,7 @@ const archetypeSchema = z.object({
 /** Spend SP toward a build preset (partial apply until SP runs out). */
 characterRoutes.post("/archetypes/apply", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = archetypeSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -298,7 +298,7 @@ const equipSchema = z.object({
 
 characterRoutes.post("/cosmetics/equip", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = equipSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -307,7 +307,7 @@ characterRoutes.post("/cosmetics/equip", authMiddleware, async (c) => {
   });
   if (!ch) return c.json({ error: "no_character" }, 404);
 
-  let progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
+  const progression = applyLevelUps(normalizeProgression(ch.progression), ch.globalLevel);
   const result = equipCosmetic(progression, parsed.data.kind, parsed.data.id);
   if (!result.ok) return c.json({ error: result.error }, 400);
 

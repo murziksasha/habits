@@ -1,12 +1,16 @@
 import { Hono } from "hono";
+import { streamSSE } from "hono/streaming";
 import { and, desc, eq } from "drizzle-orm";
-import { activityEvents, tutorMessages } from "@eduforge/db";
+import { activityEvents, lessons, tutorMessages } from "@eduforge/db";
 import { sanitizeUserText } from "@eduforge/shared";
 import { z } from "zod";
 import { authMiddleware, type AuthedUser } from "../auth.js";
 import { db } from "../db.js";
 import { rateLimit } from "../rate-limit.js";
-import { xaiChat, xaiConfigured } from "../xai.js";
+import { configuredTutorProviders, fallbackTutor, tutorTimeoutMs, xaiChat, xaiConfigured } from "../xai.js";
+import { consumeTutorBudget, isTutorBudgetEnforced } from "../services/tutor-budget.js";
+import { buildLessonTutorContext } from "../services/tutor-context.js";
+import { gradeExplainWithOptionalAi } from "../services/explain-grade.js";
 
 type Vars = { user: AuthedUser };
 
@@ -78,8 +82,11 @@ On call: керований Postgres або StatefulSet, сумісні expand-c
 tutorRoutes.get("/status", authMiddleware, async (c) => {
   return c.json({
     aiEnabled: xaiConfigured(),
-    model: process.env.XAI_MODEL ?? "grok-4.5",
+    model: process.env.XAI_MODEL ?? "grok-4.7",
     provider: "spacexai-xai",
+    providers: configuredTutorProviders(),
+    timeoutMs: tutorTimeoutMs(),
+    budgetEnforced: isTutorBudgetEnforced(),
   });
 });
 
@@ -103,6 +110,8 @@ const chatSchema = z.object({
   message: z.string().min(1).max(4000),
   courseSlug: z.string().max(32).optional().nullable(),
   locale: z.enum(["uk", "en"]).optional(),
+  lessonId: z.string().uuid().optional().nullable(),
+  exerciseId: z.string().max(128).optional().nullable(),
 });
 
 tutorRoutes.post("/chat", authMiddleware, async (c) => {
@@ -116,7 +125,7 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
     return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = chatSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -186,10 +195,27 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
       ? "User asked for a full solution dump — refuse full answers; give a scaffold, 1–2 hints, and ask them to try first."
       : "Do not dump full solutions on the first ask; prefer Socratic hints and partial scaffolding.";
 
+  let lessonContextHint = "";
+  let lessonRef: { id: string; titleUk: string; titleEn: string | null } | null = null;
+  if (parsed.data.lessonId) {
+    const lesson = await db.query.lessons.findFirst({
+      where: eq(lessons.id, parsed.data.lessonId),
+    });
+    if (lesson) {
+      lessonContextHint = buildLessonTutorContext(lesson, {
+        exerciseId: parsed.data.exerciseId ?? null,
+        locale: parsed.data.locale ?? "uk",
+      });
+      lessonRef = { id: lesson.id, titleUk: lesson.titleUk, titleEn: lesson.titleEn ?? null };
+    }
+  }
+
   const messages = [
     {
       role: "system" as const,
-      content: `${baseSystem}\n${localeHint}\n${courseHint}\n${guard}\n${failHint}`,
+      content: [baseSystem, localeHint, courseHint, lessonContextHint, guard, failHint]
+        .filter(Boolean)
+        .join("\n"),
     },
     ...chronological.map((m) => ({
       role: (m.role === "assistant" ? "assistant" : "user") as "assistant" | "user",
@@ -197,7 +223,15 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
     })),
   ];
 
-  const result = await xaiChat(messages);
+  const budget = await consumeTutorBudget(user.id);
+  const result = budget.allowed
+    ? await xaiChat(messages)
+    : {
+        text: fallbackTutor(messages) + "\n\n_(Daily AI limit reached — local tutor)_",
+        model: "fallback-local",
+        source: "fallback" as const,
+        degraded: true,
+      };
 
   await db.insert(tutorMessages).values({
     userId: user.id,
@@ -211,5 +245,155 @@ tutorRoutes.post("/chat", authMiddleware, async (c) => {
     reply: result.text,
     model: result.model,
     source: result.source,
+    ...(result.degraded ? { degraded: true } : {}),
+    ...(!budget.allowed ? { budgetExceeded: true } : {}),
+    ...(lessonRef ? { lessonRef } : {}),
   });
+});
+
+tutorRoutes.post("/chat/stream", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const limited = await rateLimit({
+    key: `tutor:${user.id}`,
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (!limited.ok) {
+    return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
+  }
+
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
+  const parsed = chatSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
+
+  const cleanMessage = sanitizeUserText(parsed.data.message, 4000);
+  if (!cleanMessage) return c.json({ error: "invalid_input" }, 400);
+
+  await db.insert(tutorMessages).values({
+    userId: user.id,
+    role: "user",
+    content: cleanMessage,
+    courseSlug: parsed.data.courseSlug ?? null,
+  });
+
+  const history = await db.query.tutorMessages.findMany({
+    where: eq(tutorMessages.userId, user.id),
+    orderBy: [desc(tutorMessages.createdAt)],
+    limit: 12,
+  });
+  const chronological = history.reverse();
+
+  let lessonContextHint = "";
+  let lessonRef: { id: string; titleUk: string; titleEn: string | null } | null = null;
+  if (parsed.data.lessonId) {
+    const lesson = await db.query.lessons.findFirst({
+      where: eq(lessons.id, parsed.data.lessonId),
+    });
+    if (lesson) {
+      lessonContextHint = buildLessonTutorContext(lesson, {
+        exerciseId: parsed.data.exerciseId ?? null,
+        locale: parsed.data.locale ?? "uk",
+      });
+      lessonRef = { id: lesson.id, titleUk: lesson.titleUk, titleEn: lesson.titleEn ?? null };
+    }
+  }
+
+  const slug = parsed.data.courseSlug ?? "";
+  const baseSystem = SYSTEM_BY_COURSE[slug] ?? SYSTEM_UK;
+  const localeHint =
+    parsed.data.locale === "en"
+      ? "Respond in English."
+      : "Відповідай українською (якщо учень пише англійською — можна двомовно).";
+
+  const messages = [
+    {
+      role: "system" as const,
+      content: [baseSystem, localeHint, lessonContextHint].filter(Boolean).join("\n"),
+    },
+    ...chronological.map((m) => ({
+      role: (m.role === "assistant" ? "assistant" : "user") as "assistant" | "user",
+      content: m.content,
+    })),
+  ];
+
+  const budget = await consumeTutorBudget(user.id);
+  const result = budget.allowed
+    ? await xaiChat(messages)
+    : {
+        text: fallbackTutor(messages) + "\n\n_(Daily AI limit reached — local tutor)_",
+        model: "fallback-local",
+        source: "fallback" as const,
+        degraded: true,
+      };
+
+  await db.insert(tutorMessages).values({
+    userId: user.id,
+    role: "assistant",
+    content: result.text,
+    courseSlug: parsed.data.courseSlug ?? null,
+    model: result.model,
+  });
+
+  return streamSSE(c, async (stream) => {
+    await stream.writeSSE({
+      event: "meta",
+      data: JSON.stringify({
+        model: result.model,
+        source: result.source,
+        ...(result.degraded ? { degraded: true } : {}),
+        ...(!budget.allowed ? { budgetExceeded: true } : {}),
+        ...(lessonRef ? { lessonRef } : {}),
+      }),
+    });
+    // Stream in word-aligned chunks so clients render progressively
+    const tokens = result.text.match(/\S+\s*/g) ?? [result.text];
+    const chunkSize = 4;
+    for (let i = 0; i < tokens.length; i += chunkSize) {
+      await stream.writeSSE({
+        event: "delta",
+        data: JSON.stringify({ text: tokens.slice(i, i + chunkSize).join("") }),
+      });
+    }
+    await stream.writeSSE({ event: "done", data: "{}" });
+  });
+});
+
+const explainCheckSchema = z.object({
+  answer: z.string().min(1).max(2000),
+  prompt: z.string().max(500).optional(),
+  locale: z.enum(["uk", "en"]).optional(),
+  concepts: z
+    .array(
+      z.object({
+        labelUk: z.string().min(1).max(120),
+        labelEn: z.string().min(1).max(120),
+        anyOf: z.array(z.string().min(1).max(80)).min(1).max(12),
+      }),
+    )
+    .min(1)
+    .max(10),
+});
+
+tutorRoutes.post("/explain-check", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const limited = await rateLimit({
+    key: `tutor:explain:${user.id}`,
+    limit: 30,
+    windowMs: 60_000,
+  });
+  if (!limited.ok) {
+    return c.json({ error: "rate_limited", retryAfter: limited.retryAfterSec }, 429);
+  }
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
+  const parsed = explainCheckSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
+
+  const cleanAnswer = sanitizeUserText(parsed.data.answer, 2000);
+  if (!cleanAnswer) return c.json({ error: "invalid_input" }, 400);
+
+  const grade = await gradeExplainWithOptionalAi(cleanAnswer, parsed.data.concepts, {
+    prompt: parsed.data.prompt,
+    locale: parsed.data.locale ?? "uk",
+  });
+  return c.json(grade);
 });

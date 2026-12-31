@@ -64,7 +64,7 @@ circuitRoutes.get("/projects", authMiddleware, async (c) => {
 circuitRoutes.post("/projects", authMiddleware, async (c) => {
   const user = c.get("user" as never) as { id: string };
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createProjectSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input" }, 400);
@@ -133,7 +133,7 @@ circuitRoutes.patch("/projects/:id", authMiddleware, async (c) => {
     return c.json({ error: "not_found" }, 404);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = updateProjectSchema.safeParse(body);
   if (!parsed.success) {
     return c.json({ error: "invalid_input" }, 400);
@@ -216,7 +216,7 @@ circuitRoutes.delete("/projects/:id", authMiddleware, async (c) => {
 /** Authenticated server preview. Guests simulate locally in a worker. */
 circuitRoutes.post("/simulate", authMiddleware, async (c) => {
   const user = c.get("user" as never) as { id: string };
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   if (!body || typeof body !== "object") return c.json({ error: "invalid_body" }, 400);
   const circuit = (body as { circuit?: unknown; document?: unknown }).circuit
     ?? (body as { document?: unknown }).document;

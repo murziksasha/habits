@@ -9,6 +9,9 @@ import {
 } from "@eduforge/db";
 import {
   applySrsRating,
+  resolveUserScheduler,
+  reviewFsrsState,
+  type FsrsRating,
   defaultSrsState,
   levelFromXp,
   nextReviewDate,
@@ -118,7 +121,7 @@ const reviewSchema = z.object({
 
 flashcardRoutes.post("/review", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = reviewSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -144,8 +147,27 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
     : defaultSrsState();
 
   const next = applySrsRating(prev, parsed.data.rating as SrsRating);
+  const fsrsRolloutPct = Number(process.env.FSRS_ROLLOUT_PERCENT ?? 0) || 0;
+  const userScheduler = resolveUserScheduler(user.id, fsrsRolloutPct);
+  const computeFsrs = userScheduler === "fsrs" || process.env.FSRS_SHADOW_ENABLED === "1";
+  const fsrsShadow =
+    computeFsrs
+      ? reviewFsrsState(
+          state && state.fsrsStability != null && state.fsrsDifficulty != null
+            ? {
+                stability: state.fsrsStability,
+                difficulty: state.fsrsDifficulty,
+                reps: state.repetitions,
+                lapses: state.lapses,
+                lastReviewedAt: state.lastReviewedAt,
+              }
+            : null,
+          parsed.data.rating as FsrsRating,
+          { targetRetention: Number(process.env.FSRS_TARGET_RETENTION ?? 0.9) || 0.9 },
+        )
+      : null;
   const now = new Date();
-  const nextAt = nextReviewDate(now, next.nextIntervalDays);
+  const nextAt = userScheduler === "fsrs" && fsrsShadow ? fsrsShadow.dueAt : nextReviewDate(now, next.nextIntervalDays);
 
   if (state) {
     const [updated] = await db
@@ -158,6 +180,14 @@ flashcardRoutes.post("/review", authMiddleware, async (c) => {
         nextReviewAt: nextAt,
         lastReviewedAt: now,
         lastRating: parsed.data.rating,
+        ...(fsrsShadow
+          ? {
+              fsrsStability: fsrsShadow.stability,
+              fsrsDifficulty: fsrsShadow.difficulty,
+              fsrsDueAt: fsrsShadow.dueAt,
+              scheduler: userScheduler,
+            }
+          : {}),
       })
       .where(eq(flashcardStates.id, state.id))
       .returning();
@@ -250,7 +280,7 @@ const createCardSchema = z.object({
 
 flashcardRoutes.post("/cards", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createCardSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

@@ -28,7 +28,7 @@ speechRoutes.post("/pronounce-tip", authMiddleware, async (c) => {
     return c.json({ error: "rate_limited", retryAfter: rl.retryAfterSec }, 429);
   }
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = tipSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -80,7 +80,7 @@ const scoreSchema = z.object({
 });
 
 speechRoutes.post("/score", authMiddleware, async (c) => {
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = scoreSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

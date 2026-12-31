@@ -312,7 +312,7 @@ export function parseQuantity(raw: string | number): ParsedQuantity | null {
     let unitStr = match[2]!.trim();
     if (!unitStr) return { value: baseNum, scaledValue: baseNum };
 
-    unitStr = unitStr.replace(/^[\[(]\s*(.*?)\s*[\])]$/, "$1").trim();
+    unitStr = unitStr.replace(/^[[(]\s*(.*?)\s*[\])]$/, "$1").trim();
     if (!unitStr || /\s/.test(unitStr)) return null;
 
     const parsed = parseUnitToken(unitStr);
@@ -617,7 +617,7 @@ export function gradeSingleNumeric(
     const parsedUser = parseQuantity(userAnswer);
     if (!parsedUser) {
       const raw = typeof userAnswer === "string" ? userAnswer.trim() : "";
-      if (raw && /\d/.test(raw) && /[^\d\s.eE+\-]/.test(normalizeNumericString(raw))) {
+      if (raw && /\d/.test(raw) && /[^\d\s.eE+-]/.test(normalizeNumericString(raw))) {
         return { correct: false, error: "unknown_unit" };
       }
       return { correct: false, error: "invalid_number_format" };

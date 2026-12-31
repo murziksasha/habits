@@ -53,7 +53,7 @@ const createSchema = z.object({
 /** Teacher: create assignment + fan-out submissions to class members */
 homeworkRoutes.post("/", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -185,7 +185,7 @@ const bulkSchema = z.object({
 /** Assign multiple lessons (e.g. whole programming unit) */
 homeworkRoutes.post("/bulk", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = bulkSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   if (!(await canTeachClass(user, parsed.data.classId))) {

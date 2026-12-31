@@ -30,7 +30,7 @@ export function regenerateHearts(opts: {
 }): { hearts: number; heartsUpdatedAt: Date; changed: boolean } {
   const now = opts.now ?? new Date();
   const max = maxHearts(opts.progression);
-  let hearts = Math.min(max, Math.max(0, opts.hearts));
+  const hearts = Math.min(max, Math.max(0, opts.hearts));
   const updatedAt = opts.heartsUpdatedAt
     ? new Date(opts.heartsUpdatedAt)
     : now;

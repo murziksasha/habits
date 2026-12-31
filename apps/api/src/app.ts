@@ -6,6 +6,7 @@ import { captureException } from "./sentry.js";
 import { checkReady } from "./ready.js";
 import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
+import { passkeyRoutes } from "./routes/passkeys.js";
 
 import { bookmarkRoutes } from "./routes/bookmarks.js";
 import { certificateRoutes } from "./routes/certificates.js";
@@ -37,6 +38,7 @@ import { profileRoutes } from "./routes/profiles.js";
 import { questRoutes } from "./routes/quests.js";
 import { flashcardRoutes } from "./routes/flashcards.js";
 import { tutorRoutes } from "./routes/tutor.js";
+import { voiceDialogueRoutes } from "./routes/voice-dialogues.js";
 import { reportRoutes } from "./routes/reports.js";
 import { learningRoutes } from "./routes/learning.js";
 import { commentRoutes } from "./routes/comments.js";
@@ -157,7 +159,8 @@ export function createApp() {
 
   app.route("/", openapiRoutes);
   app.route("/public", publicBrandingRoutes);
-  app.route("/auth", authRoutes);
+  app.route("/auth/passkeys", passkeyRoutes);
+app.route("/auth", authRoutes);
   app.route("/auth/oauth", oauthRoutes);
   app.route("/family", familyRoutes);
   app.route("/courses", courseRoutes);
@@ -191,6 +194,7 @@ export function createApp() {
   app.route("/profiles", profileRoutes);
   app.route("/flashcards", flashcardRoutes);
   app.route("/tutor", tutorRoutes);
+app.route("/voice-dialogues", voiceDialogueRoutes);
   app.route("/reports", reportRoutes);
   app.route("/learning", learningRoutes);
   app.route("/comments", commentRoutes);

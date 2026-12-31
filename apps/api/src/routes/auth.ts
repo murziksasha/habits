@@ -142,7 +142,7 @@ function publicUser(user: {
 authRoutes.post("/register", async (c) => {
   const limited = await guardAuth(c, "register");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = registerSchema
     .extend({ referralCode: z.string().max(16).optional() })
     .safeParse(body);
@@ -180,7 +180,7 @@ authRoutes.post("/register", async (c) => {
 authRoutes.post("/login", async (c) => {
   const limited = await guardAuth(c, "login");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   const failKey = accountFailKey("login", parsed.data.email);
@@ -276,7 +276,7 @@ authRoutes.post("/logout-others", authMiddleware, async (c) => {
   const user = c.get("user");
   const token = c.get("sessionToken");
   if (!token) return c.json({ error: "unauthorized" }, 401);
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const revokeCurrent = Boolean((body as { all?: boolean }).all);
   const { revoked } = await destroyOtherSessions(user.id, token);
   if (revokeCurrent) {
@@ -355,7 +355,7 @@ authRoutes.get("/me", authMiddleware, async (c) => {
 authRoutes.post("/verify-email", async (c) => {
   const limited = await guardAuth(c, "verify_email");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const token = typeof body?.token === "string" ? body.token : "";
   if (token.length < 20) return c.json({ error: "invalid_input" }, 400);
 
@@ -401,7 +401,7 @@ authRoutes.post("/verify-email", async (c) => {
 authRoutes.post("/resend-verification", async (c) => {
   const limited = await guardAuth(c, "resend_verify");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const sessionUser = await userFromRequest(c);
   if (sessionUser && sessionUser.emailVerifiedAt) {
     return c.json({ ok: true, alreadyVerified: true });
@@ -483,7 +483,7 @@ authRoutes.post("/mfa/totp/confirm", authMiddleware, async (c) => {
   const user = c.get("user");
   const limited = await guardAuth(c, "mfa_confirm");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const code = typeof body?.code === "string" ? body.code : "";
   const {
     loadUserTotpSecret,
@@ -519,7 +519,7 @@ authRoutes.post("/mfa/totp/confirm", authMiddleware, async (c) => {
 authRoutes.post("/mfa/totp/verify", async (c) => {
   const limited = await guardAuth(c, "mfa_verify");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const mfaToken = typeof body?.mfaToken === "string" ? body.mfaToken : "";
   const code = typeof body?.code === "string" ? body.code : "";
   const { consumeMfaPending, verifyUserMfaCode } = await import("../mfa.js");
@@ -569,7 +569,7 @@ authRoutes.post("/mfa/step-up", authMiddleware, async (c) => {
   if (user.role !== "admin") return c.json({ error: "forbidden" }, 403);
   const limited = await guardAuth(c, "mfa_stepup");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const code = typeof body?.code === "string" ? body.code : "";
   const { verifyUserMfaCode, createStepUpToken } = await import("../mfa.js");
   if (!user.totpEnabled) {
@@ -593,7 +593,7 @@ authRoutes.post("/mfa/totp/disable", authMiddleware, async (c) => {
       return c.json({ error: "admin_mfa_required", message: "Cannot disable admin MFA in production" }, 403);
     }
   }
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const code = typeof body?.code === "string" ? body.code : "";
   const { verifyUserMfaCode } = await import("../mfa.js");
   if (!(await verifyUserMfaCode(user.id, code))) {
@@ -618,7 +618,7 @@ authRoutes.post("/mfa/backup-codes/regenerate", authMiddleware, async (c) => {
   if (!user.totpEnabled) return c.json({ error: "mfa_enroll_required" }, 403);
   const limited = await guardAuth(c, "mfa_backup_regen");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const code = typeof body?.code === "string" ? body.code : "";
   // TOTP only for regen (don't burn a backup code to replace backups)
   const {
@@ -655,7 +655,7 @@ authRoutes.post("/mfa/backup-codes/regenerate", authMiddleware, async (c) => {
 
 authRoutes.patch("/me/character", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const { sanitizeDisplayName } = await import("@eduforge/shared");
   const displayName =
     typeof body.displayName === "string" ? sanitizeDisplayName(body.displayName, 32) : null;
@@ -734,7 +734,7 @@ authRoutes.get("/onboarding", authMiddleware, async (c) => {
 
 authRoutes.post("/onboarding/complete", authMiddleware, async (c) => {
   const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const key = String(body.key ?? "");
   const allowed = [
     "viewedLearnMap",
@@ -788,7 +788,7 @@ const resetSchema = z.object({
 authRoutes.post("/forgot-password", async (c) => {
   const limited = await guardAuth(c, "forgot");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = forgotSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
   // Same limit whether or not the account exists (no enumeration).
@@ -834,7 +834,7 @@ authRoutes.post("/forgot-password", async (c) => {
 authRoutes.post("/reset-password", async (c) => {
   const limited = await guardAuth(c, "reset");
   if (limited) return limited;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = resetSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -869,7 +869,7 @@ authRoutes.post("/change-password", authMiddleware, async (c) => {
   const limited = await guardAuth(c, "change_password");
   if (limited) return limited;
   const user = c.get("user");
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = z
     .object({
       currentPassword: z.string().min(1),
@@ -916,7 +916,7 @@ authRoutes.post("/account/delete", authMiddleware, async (c) => {
       400,
     );
   }
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = z
     .object({
       password: z.string().min(1),

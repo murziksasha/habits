@@ -15,7 +15,8 @@ import { fileURLToPath } from "node:url";
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const nextBin = path.join(appRoot, "node_modules", "next", "dist", "bin", "next");
 
-const child = spawn(process.execPath, [nextBin, "build"], {
+// Use --webpack so custom JSCPP/WebContainer node: fallbacks and @next/bundle-analyzer stay active under Next.js 16.
+const child = spawn(process.execPath, [nextBin, "build", "--webpack"], {
   cwd: appRoot,
   stdio: "inherit",
   env: {

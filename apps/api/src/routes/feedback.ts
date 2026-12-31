@@ -34,7 +34,7 @@ feedbackRoutes.post("/", authMiddleware, async (c) => {
   });
   if (!limited.ok) return c.json({ error: "rate_limited" }, 429);
 
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = createSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 
@@ -123,7 +123,7 @@ feedbackRoutes.patch("/admin/:id", authMiddleware, async (c) => {
   if (user.role !== "admin") return c.json({ error: "forbidden" }, 403);
 
   const id = c.req.param("id") as string;
-  const body = await c.req.json().catch(() => null);
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
   const parsed = patchSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: "invalid_input" }, 400);
 

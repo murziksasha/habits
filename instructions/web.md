@@ -78,3 +78,9 @@ pnpm --filter @eduforge/web analyze     # next build с ANALYZE=true (работ
 Главные причины: словарь `en` больше не в общем бандле (−≈110 kB на всех страницах, где раньше вызывался `getUI`), упражнения грузятся по типам (урок, задачи, повторение ошибок), `jspdf`/`html-to-image` — только при экспорте сертификата.
 
 Полные таблицы: `/workspace/chess-notes/work/next-build-before.txt` и `next-build-after.txt` (вне репозитория).
+
+## Next.js 16 и сборка через `--webpack`
+
+- `apps/web` работает на **Next.js 16.5.x** (Active LTS) и **React 19.3.x**.
+- В Next.js 16 сборщик по умолчанию — Turbopack, а опция `eslint` в `next.config.ts` удалена (линтинг идёт через корневой `pnpm lint`).
+- Скрипты `dev` и `scripts/production-build.mjs` явно передают `--webpack`, чтобы сохранить кастомные `node:`-fallback для `JSCPP` / `WebContainer` и совместимость с `@next/bundle-analyzer`. Перенос этих правил на Turbopack — отдельная необязательная задача.

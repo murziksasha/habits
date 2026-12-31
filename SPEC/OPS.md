@@ -107,6 +107,12 @@ Spans export OTLP/HTTP JSON when endpoint set (`apps/api/src/otel.ts`).
 4. Disable seed credentials in prod docs.
 5. Confirm judge mode and CSRF flags.
 
+## Repository hygiene & secret rotation
+
+- Never commit `.env.*` files (only `.env.example`), SQL dumps (`/backup_*.sql`, `*.dump`), or Playwright `test-results/`.
+- CI runs `gitleaks dir . --redact` on every push and PR.
+- If a backup or env file was ever committed with real credentials or user tokens, rotate `AUTH_SECRET`, SMTP credentials, `CRON_SECRET`, VAPID keys, OAuth secrets, and AI keys, and invalidate active rows in `sessions`, `password_reset_tokens`, and `email_verification_tokens`.
+
 ## Related
 
 - [CRON.md](./CRON.md)

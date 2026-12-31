@@ -3,7 +3,7 @@ name: E2E
 # Blocking on pushes to the main branches; informational (non-blocking) on pull requests.
 on:
   push:
-    branches: [main, master, dev]
+    branches: [main, master, dev, new2027feat]
   pull_request:
 
 concurrency:
@@ -57,7 +57,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Turbo cache
@@ -94,5 +94,9 @@ jobs:
         run: pnpm --filter @eduforge/web exec playwright install chromium --with-deps
       - name: E2E smoke
         run: pnpm --filter @eduforge/web exec playwright test e2e/smoke.spec.ts --grep "landing|pricing|courses catalog|register|login admin|review inbox|openapi"
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+      - name: E2E learning path (UK/EN, desktop + mobile)
+        run: pnpm --filter @eduforge/web exec playwright test e2e/learning-path.spec.ts
         env:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000

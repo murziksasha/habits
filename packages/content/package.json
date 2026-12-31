@@ -21,9 +21,9 @@
   "devDependencies": {
     "@eduforge/chess-core": "workspace:*",
     "@eduforge/shared": "workspace:*",
-    "@types/node": "^22.14.0",
-    "@vitest/coverage-v8": "3.2.7",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

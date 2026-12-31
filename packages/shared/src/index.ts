@@ -53,3 +53,9 @@ export * from "./ee-milestones.js";
 export * from "./session-plan.js";
 export * from "./chess-board-themes.js";
 export * from "./chess-bot-unlocks.js";
+export * from "./study-schedule.js";
+
+export * from "./fsrs.js";
+export * from "./fsrs-rollout.js";
+
+export * from "./voice-dialogues.js";

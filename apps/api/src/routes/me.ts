@@ -12,9 +12,13 @@ import {
   normalizeProgression,
   regenerateHearts,
   resolveFeatureFlags,
+  DEFAULT_STUDY_PREFS,
+  HHMM_REGEX,
+  isValidIanaTimeZone,
   todayUtc,
 } from "@eduforge/shared";
-import { characters, courses, userDailyQuests, userCourseProgress } from "@eduforge/db";
+import { characters, courses, userDailyQuests, userCourseProgress, userStudyPrefs } from "@eduforge/db";
+import { z } from "zod";
 import { authMiddleware, optionalAuth, type AuthedUser } from "../auth.js";
 import { db } from "../db.js";
 import { buildHomePayload } from "../services/home.js";
@@ -200,6 +204,107 @@ meRoutes.get("/flags", optionalAuth, async (c) => {
       emailVerify: flags.email_verify,
       requireEmailVerify: flags.require_email_verify,
 
+    },
+  });
+});
+
+const studyPrefsPatchSchema = z.object({
+  timezone: z.string().min(1).max(64).refine(isValidIanaTimeZone, "invalid_timezone").optional(),
+  studyDays: z
+    .array(z.number().int().min(1).max(7))
+    .min(1)
+    .max(7)
+    .transform((arr) => [...new Set(arr)].sort((a, b) => a - b))
+    .optional(),
+  reminderTime: z.string().regex(HHMM_REGEX).nullable().optional(),
+  quietHoursStart: z.string().regex(HHMM_REGEX).nullable().optional(),
+  quietHoursEnd: z.string().regex(HHMM_REGEX).nullable().optional(),
+  remindersEnabled: z.boolean().optional(),
+});
+
+meRoutes.get("/study-prefs", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const row = await db.query.userStudyPrefs.findFirst({
+    where: eq(userStudyPrefs.userId, user.id),
+  });
+  if (!row) return c.json(DEFAULT_STUDY_PREFS);
+  return c.json({
+    timezone: row.timezone,
+    studyDays: row.studyDays,
+    reminderTime: row.reminderTime,
+    quietHoursStart: row.quietHoursStart,
+    quietHoursEnd: row.quietHoursEnd,
+    remindersEnabled: row.remindersEnabled,
+  });
+});
+
+meRoutes.put("/study-prefs", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json<Record<string, unknown>>().catch(() => null);
+  const parsed = studyPrefsPatchSchema.safeParse(body);
+  if (!parsed.success) {
+    return c.json({ error: "invalid_input", details: parsed.error.flatten() }, 400);
+  }
+
+  const existing = await db.query.userStudyPrefs.findFirst({
+    where: eq(userStudyPrefs.userId, user.id),
+  });
+  const next = {
+    timezone: parsed.data.timezone ?? existing?.timezone ?? DEFAULT_STUDY_PREFS.timezone,
+    studyDays: parsed.data.studyDays ?? existing?.studyDays ?? DEFAULT_STUDY_PREFS.studyDays,
+    reminderTime:
+      parsed.data.reminderTime !== undefined
+        ? parsed.data.reminderTime
+        : (existing?.reminderTime ?? DEFAULT_STUDY_PREFS.reminderTime),
+    quietHoursStart:
+      parsed.data.quietHoursStart !== undefined
+        ? parsed.data.quietHoursStart
+        : (existing?.quietHoursStart ?? DEFAULT_STUDY_PREFS.quietHoursStart),
+    quietHoursEnd:
+      parsed.data.quietHoursEnd !== undefined
+        ? parsed.data.quietHoursEnd
+        : (existing?.quietHoursEnd ?? DEFAULT_STUDY_PREFS.quietHoursEnd),
+    remindersEnabled:
+      parsed.data.remindersEnabled ??
+      existing?.remindersEnabled ??
+      DEFAULT_STUDY_PREFS.remindersEnabled,
+    updatedAt: new Date(),
+  };
+
+  await db
+    .insert(userStudyPrefs)
+    .values({ userId: user.id, ...next })
+    .onConflictDoUpdate({
+      target: userStudyPrefs.userId,
+      set: next,
+    });
+
+  return c.json({
+    timezone: next.timezone,
+    studyDays: next.studyDays,
+    reminderTime: next.reminderTime,
+    quietHoursStart: next.quietHoursStart,
+    quietHoursEnd: next.quietHoursEnd,
+    remindersEnabled: next.remindersEnabled,
+  });
+});
+
+meRoutes.get("/study-prefs/calendar.ics", authMiddleware, async (c) => {
+  const user = c.get("user");
+  const row = await db.query.userStudyPrefs.findFirst({
+    where: eq(userStudyPrefs.userId, user.id),
+  });
+  const { buildStudyScheduleIcs } = await import("../services/study-reminders.js");
+  const ics = buildStudyScheduleIcs({
+    timezone: row?.timezone ?? DEFAULT_STUDY_PREFS.timezone,
+    studyDays: row?.studyDays ?? DEFAULT_STUDY_PREFS.studyDays,
+    reminderTime: row?.reminderTime ?? "19:00",
+  });
+  return new Response(ics, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/calendar; charset=utf-8",
+      "Content-Disposition": 'attachment; filename="eduforge-study-schedule.ics"',
     },
   });
 });
