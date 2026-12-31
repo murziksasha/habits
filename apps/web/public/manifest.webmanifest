@@ -9,7 +9,10 @@
   "background_color": "#f8fafc",
   "theme_color": "#58CC02",
   "lang": "uk",
-  "categories": ["education", "games"],
+  "categories": [
+    "education",
+    "games"
+  ],
   "icons": [
     {
       "src": "/icon-192.svg",
@@ -22,6 +25,20 @@
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Продовжити навчання",
+      "short_name": "Продовжити",
+      "description": "Перейти до наступного уроку",
+      "url": "/learn"
+    },
+    {
+      "name": "Повторити матеріал",
+      "short_name": "Повторити",
+      "description": "Відкрити чергу повторень",
+      "url": "/review"
     }
   ]
 }
