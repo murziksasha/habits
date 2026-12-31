@@ -6,6 +6,7 @@ import { captureException } from "./sentry.js";
 import { checkReady } from "./ready.js";
 import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
+import { passkeyRoutes } from "./routes/passkeys.js";
 
 import { bookmarkRoutes } from "./routes/bookmarks.js";
 import { certificateRoutes } from "./routes/certificates.js";
@@ -157,7 +158,8 @@ export function createApp() {
 
   app.route("/", openapiRoutes);
   app.route("/public", publicBrandingRoutes);
-  app.route("/auth", authRoutes);
+  app.route("/auth/passkeys", passkeyRoutes);
+app.route("/auth", authRoutes);
   app.route("/auth/oauth", oauthRoutes);
   app.route("/family", familyRoutes);
   app.route("/courses", courseRoutes);

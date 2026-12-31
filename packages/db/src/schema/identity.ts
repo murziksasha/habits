@@ -275,3 +275,24 @@ export const userStudyPrefs = pgTable(
   },
   (t) => [index("user_study_prefs_reminders_idx").on(t.remindersEnabled)],
 );
+
+export const webauthnCredentials = pgTable(
+  "webauthn_credentials",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    credentialId: text("credential_id").notNull(),
+    publicKey: text("public_key").notNull(),
+    counter: integer("counter").notNull().default(0),
+    transports: jsonb("transports").$type<string[]>().notNull().default([]),
+    deviceName: varchar("device_name", { length: 120 }).notNull().default("Passkey"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("webauthn_credentials_cred_id_uniq").on(t.credentialId),
+    index("webauthn_credentials_user_idx").on(t.userId),
+  ],
+);
