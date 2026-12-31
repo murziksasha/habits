@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master, dev, deepImprovements, seedFeat]
+    branches: [main, master, dev, new2027feat, deepImprovements, seedFeat]
   # Every pull request, whatever its base branch (feature → feature PRs included).
   pull_request:
 
@@ -182,3 +182,14 @@ jobs:
       - run: pnpm exec turbo run build --filter=@eduforge/chess-core --filter=@eduforge/shared --filter=@eduforge/content
       - run: pnpm --filter @eduforge/db test
       - run: node scripts/verify-labs.mjs
+
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run gitleaks on working tree
+        run: |
+          GITLEAKS_VER=8.24.2
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks dir . --redact --verbose --no-banner

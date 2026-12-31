@@ -3,7 +3,7 @@ name: E2E
 # Blocking on pushes to the main branches; informational (non-blocking) on pull requests.
 on:
   push:
-    branches: [main, master, dev]
+    branches: [main, master, dev, new2027feat]
   pull_request:
 
 concurrency:
