@@ -61,15 +61,19 @@ async function setupSocketAdapter() {
   if (!REDIS_URL) return;
   try {
     const { createAdapter } = await import("@socket.io/redis-adapter");
-    const { createClient } = await import("redis");
-    const pubClient = createClient({ url: REDIS_URL });
+    const { default: Redis } = await import("ioredis");
+    const pubClient = new Redis(REDIS_URL, {
+      lazyConnect: true,
+      maxRetriesPerRequest: null,
+      enableReadyCheck: true,
+    });
     const subClient = pubClient.duplicate();
     await Promise.all([pubClient.connect(), subClient.connect()]);
     io.adapter(createAdapter(pubClient, subClient));
-    console.log("[realtime] socket.io redis adapter enabled");
+    console.log("[realtime] socket.io redis adapter enabled (ioredis)");
   } catch (e) {
     console.warn(
-      "[realtime] redis adapter unavailable (install @socket.io/redis-adapter + redis):",
+      "[realtime] redis adapter unavailable:",
       e instanceof Error ? e.message : e,
     );
   }
