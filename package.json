@@ -26,6 +26,7 @@
     "db:check": "node scripts/db/check-migrations.mjs",
     "content:sync": "pnpm --filter @eduforge/db content:sync",
     "content:audit": "pnpm --filter @eduforge/chess-core build && pnpm --filter @eduforge/shared build && pnpm --filter @eduforge/content build && node scripts/course-depth-audit.mjs",
+    "content:qa": "pnpm --filter @eduforge/chess-core build && pnpm --filter @eduforge/shared build && pnpm --filter @eduforge/content build && node scripts/content-qa.mjs",
     "db:studio": "pnpm --filter @eduforge/db studio",
     "docker:up": "docker compose up --build -d",
     "docker:down": "docker compose down",

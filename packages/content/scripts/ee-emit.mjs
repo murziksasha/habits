@@ -169,6 +169,24 @@ function emitChecks(code, index, lesson) {
   return lines;
 }
 
+function lowerFirst(text) {
+  const first = text.charAt(0);
+  const second = text.charAt(1);
+  // Keep acronyms and symbols ("RC", "SPICE") capitalised. Mirrors explain-ideas.ts.
+  if (second && second === second.toUpperCase() && second !== second.toLowerCase()) return text;
+  return first.toLowerCase() + text.slice(1);
+}
+
+/** Lesson-specific explain prompt from the lesson title and its concept question (UK/EN). */
+function generatedExplainPrompt(lesson) {
+  const qUk = String(lesson.qUk).trim().replace(/[?？]+$/u, "").trim();
+  const qEn = String(lesson.qEn).trim().replace(/[?？]+$/u, "").trim();
+  return {
+    uk: `Поясніть своїми словами тему «${lesson.titleUk}»: ${lowerFirst(qUk)}? Назвіть характерну помилку та межу моделі цього уроку.`,
+    en: `Explain the topic “${lesson.titleEn}” in your own words: ${lowerFirst(qEn)}? Name the characteristic mistake and the model limit of this lesson.`,
+  };
+}
+
 function emitLesson(code, index, lesson, bodies) {
   const slug = `${code}-l${index}`;
   const { uk, en } = lessonBody(lesson);
@@ -184,8 +202,8 @@ function emitLesson(code, index, lesson, bodies) {
   if (!sampleUk.toLowerCase().includes(lesson.tokenUk.toLowerCase())) throw new Error(`token uk ${slug}`);
   if (!sampleEn.toLowerCase().includes(lesson.tokenEn.toLowerCase())) throw new Error(`token en ${slug}`);
   const id = `${slug}-c-v2`;
-  const xUk = lesson.xUk ?? `Поясніть своїми словами, як отримано результат і де межа моделі.`;
-  const xEn = lesson.xEn ?? `Explain in your own words how the result was obtained and where the model stops.`;
+  const xUk = lesson.xUk ?? generatedExplainPrompt(lesson).uk;
+  const xEn = lesson.xEn ?? generatedExplainPrompt(lesson).en;
   if (xUk === xEn) throw new Error(`explain prompt ${slug}`);
   return `      taught(${js(slug)}, ${js(lesson.titleUk)}, ${js(lesson.titleEn)}, ${lesson.d ?? 2}, [
         concept(${js(id)}, ${js(lesson.qUk)}, ${js(lesson.qEn)}, ${js(uk)}, ${js(en)}, ${js(lesson.kpUk)}, ${js(lesson.kpEn)}),

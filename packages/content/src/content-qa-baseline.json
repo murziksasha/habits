@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "courses": {
+    "agentic_systems": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "ai_development": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 8,
+      "unitsWithoutExam": 0
+    },
+    "ai_product": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "ai_security": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "applied_algorithms": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 7,
+      "lessonsWithFewExercises": 6,
+      "unitsWithoutExam": 0
+    },
+    "browser_web_apis": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "chess": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 164,
+      "lessonsWithFewExercises": 5,
+      "unitsWithoutExam": 11
+    },
+    "css_layout": {
+      "exactDuplicateExercises": 3,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 19,
+      "unitsWithoutExam": 0
+    },
+    "devops": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 89,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "electrical_engineering": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "embedded_cpp": {
+      "exactDuplicateExercises": 4,
+      "lessonsWithoutConcept": 54,
+      "lessonsWithFewExercises": 7,
+      "unitsWithoutExam": 0
+    },
+    "english": {
+      "exactDuplicateExercises": 1,
+      "lessonsWithoutConcept": 23,
+      "lessonsWithFewExercises": 11,
+      "unitsWithoutExam": 15
+    },
+    "express_fundamentals": {
+      "exactDuplicateExercises": 2,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 1,
+      "unitsWithoutExam": 0
+    },
+    "frontend_performance": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "git_workflows": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 8,
+      "unitsWithoutExam": 0
+    },
+    "go_fundamentals": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "html_semantics": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 1,
+      "lessonsWithFewExercises": 15,
+      "unitsWithoutExam": 0
+    },
+    "js_fundamentals": {
+      "exactDuplicateExercises": 1,
+      "lessonsWithoutConcept": 1,
+      "lessonsWithFewExercises": 6,
+      "unitsWithoutExam": 0
+    },
+    "llmops": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "logic": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 74,
+      "lessonsWithFewExercises": 39,
+      "unitsWithoutExam": 12
+    },
+    "nextjs_fullstack": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 8,
+      "lessonsWithFewExercises": 7,
+      "unitsWithoutExam": 0
+    },
+    "node_fundamentals": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 2,
+      "unitsWithoutExam": 0
+    },
+    "postgresql_apps": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 12,
+      "lessonsWithFewExercises": 10,
+      "unitsWithoutExam": 0
+    },
+    "programming": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 54,
+      "lessonsWithFewExercises": 19,
+      "unitsWithoutExam": 0
+    },
+    "python_for_ai": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 12,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "qa_theory": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "react_fundamentals": {
+      "exactDuplicateExercises": 2,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 10,
+      "unitsWithoutExam": 0
+    },
+    "rest_api_design": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "software_testing": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 11,
+      "unitsWithoutExam": 0
+    },
+    "speed_reading": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 9,
+      "lessonsWithFewExercises": 50,
+      "unitsWithoutExam": 6
+    },
+    "sql_fundamentals": {
+      "exactDuplicateExercises": 2,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 1,
+      "unitsWithoutExam": 0
+    },
+    "sysadmin": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 51,
+      "lessonsWithFewExercises": 1,
+      "unitsWithoutExam": 0
+    },
+    "typescript": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 1,
+      "lessonsWithFewExercises": 14,
+      "unitsWithoutExam": 0
+    },
+    "typing": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 78,
+      "lessonsWithFewExercises": 78,
+      "unitsWithoutExam": 5
+    },
+    "web_accessibility": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 0,
+      "unitsWithoutExam": 0
+    },
+    "web_security": {
+      "exactDuplicateExercises": 0,
+      "lessonsWithoutConcept": 0,
+      "lessonsWithFewExercises": 3,
+      "unitsWithoutExam": 0
+    }
+  }
+}
